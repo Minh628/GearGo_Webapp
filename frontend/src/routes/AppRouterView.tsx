@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import type { CurrentUserProfile } from "../hooks/useAppStoreState";
 import { PermissionsProvider } from "../features/permissions/PermissionsContext";
 import { PublicLayout, AuthLayout } from "../layouts";
@@ -8,6 +8,7 @@ import Icon from "../components/Icon";
 // Tách bundle theo từng khu vực giao diện để giảm kích thước tải ban đầu
 const LandingView = lazy(() => import("../modules/marketing/LandingView"));
 const ProductsView = lazy(() => import("../modules/catalog/ProductsView"));
+const CombosView = lazy(() => import("../modules/combos/CombosView"));
 const CartView = lazy(() =>
   import("../modules/orders/CartView").then((m) => ({ default: m.CartView }))
 );
@@ -43,24 +44,6 @@ function RouteLoadingFallback() {
     >
       Đang tải giao diện…
     </div>
-  );
-}
-
-// Trang đích tạm thời cho /combos trong TASK-03 trước khi TASK-04 xây đủ 2 khối Combo kho & Preset
-function CombosComingSoonView() {
-  return (
-    <section className="max-w-4xl mx-auto px-4 py-12 text-center">
-      <h1 className="text-2xl md:text-3xl font-extrabold text-[var(--color-bark)] mb-3">
-        Combo Dã Ngoại GearGo
-      </h1>
-      <p className="text-sm text-[var(--color-sage)] max-w-xl mx-auto mb-6">
-        Bộ sưu tập gói Combo cắm trại tiết kiệm và bộ đồ mẫu tùy chỉnh theo số người đang được hoàn thiện.
-      </p>
-      <Link to="/products" className="btn btn-primary btn-md inline-flex items-center gap-2">
-        <Icon name="tent" size={16} />
-        Xem danh mục đồ thuê
-      </Link>
-    </section>
   );
 }
 
@@ -160,7 +143,7 @@ export function AppRouterView({
             <Route path="/" element={<LandingView />} />
             <Route path="/products" element={<ProductsView />} />
             <Route path="/products/:id" element={<ProductsView />} />
-            <Route path="/combos" element={<CombosComingSoonView />} />
+            <Route path="/combos" element={<CombosView />} />
             <Route path="/cart" element={<CartView />} />
             <Route path="/checkout" element={<CheckoutView />} />
             <Route path="/order-confirmed" element={<OrderConfirmedView />} />

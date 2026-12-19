@@ -45,6 +45,20 @@ export interface GioThueBackend {
   baoGia?: BaoGiaBackend | null;
 }
 
+export type XuLyXungDotLich = "ThayThe" | "GiuHienTai";
+
+export interface DongThemBoDoPayload {
+  maSanPham: number;
+  soLuong: number;
+}
+
+export interface ThemBoDoPayload {
+  cacDong: DongThemBoDoPayload[];
+  gioNhan?: string;
+  gioTra?: string;
+  xuLyXungDotLich?: XuLyXungDotLich;
+}
+
 export const rentalCartApi = {
   async layGio(): Promise<GioThueBackend> {
     const res = await apiClient.get<unknown>("/api/gio-thue");
@@ -53,6 +67,11 @@ export const rentalCartApi = {
 
   async themVaoGio(maSanPham: number, soLuong: number): Promise<GioThueBackend> {
     const res = await apiClient.post<unknown>("/api/gio-thue/them", { maSanPham, soLuong });
+    return unwrapResult<GioThueBackend>(res.data);
+  },
+
+  async themBoDoVaoGio(payload: ThemBoDoPayload): Promise<GioThueBackend> {
+    const res = await apiClient.post<unknown>("/api/gio-thue/them-bo-do", payload);
     return unwrapResult<GioThueBackend>(res.data);
   },
 

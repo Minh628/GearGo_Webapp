@@ -44,7 +44,7 @@ export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingPr
                 Khám phá đồ thuê →
               </button>
               <button onClick={() => navigate("/combos")} className="lp-hero-btn-secondary">
-                <span className="icon-label"><Icon name="sparkles" size={18} /> Khám phá Combo trọn bộ</span>
+                <span className="icon-label"><Icon name="sparkles" size={18} /> Xem Combo</span>
               </button>
             </div>
           </div>
