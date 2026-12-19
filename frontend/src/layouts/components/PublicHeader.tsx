@@ -1,10 +1,23 @@
 import { useState } from "react";
-import { useApp, type Page } from "../../context/AppContext";
+import { Link, NavLink, useNavigate } from "react-router";
+import { useApp } from "../../context/AppContext";
 import Icon from "../../components/Icon";
 import ConfirmModal from "../../components/ui/ConfirmModal";
 import { notificationApi } from "../../services/api";
 import type { AppNotification } from "../../types";
 import { resolveAssetUrl } from "../../utils";
+
+const LEGACY_PAGE_TARGET_TO_PATH: Record<string, string> = {
+  landing: "/",
+  products: "/products",
+  combos: "/combos",
+  cart: "/cart",
+  checkout: "/checkout",
+  "order-confirmed": "/order-confirmed",
+  "my-orders": "/orders",
+  profile: "/profile",
+  workspace: "/staff",
+};
 
 export interface PublicHeaderProps {
   onOpenMobileMenu: () => void;
@@ -18,11 +31,9 @@ export default function PublicHeader({
   onOpenResetConfirm
 }: PublicHeaderProps) {
   const app = useApp();
+  const navigate = useNavigate();
   const {
-    page,
-    setPage,
     role,
-    setRole,
     cart,
     currentUser,
     notifications,
@@ -37,11 +48,11 @@ export default function PublicHeader({
   const [loggingOut, setLoggingOut] = useState(false);
 
   const customerNavigation = [
-    { label: "Thuê đồ", p: "products" as Page },
-    { label: "Cách thuê", p: "landing" as Page },
-    { label: "Tư vấn AI", p: "ai-advisor" as Page },
-    { label: "Đơn thuê", p: "my-orders" as Page },
-    { label: "Tài khoản", p: "profile" as Page },
+    { label: "Thuê đồ", to: "/products", end: false },
+    { label: "Cách thuê", to: "/", end: true },
+    { label: "Combo", to: "/combos", end: false },
+    { label: "Đơn thuê", to: "/orders", end: false },
+    { label: "Tài khoản", to: "/profile", end: false },
   ];
 
   const totalCartQty = cart.reduce((sum, item) => sum + item.qty, 0);
@@ -70,12 +81,14 @@ export default function PublicHeader({
         sessionStorage.setItem("geargo_open_order_id", n.actionLink.targetId);
         window.dispatchEvent(new CustomEvent("geargo:open-order", { detail: { orderId: n.actionLink.targetId } }));
       }
-      setPage("my-orders");
+      navigate("/orders");
     } else if (n.actionLink.type === "reviews") {
       sessionStorage.setItem("geargo_profile_section", "reviews");
-      setPage("profile");
+      navigate("/profile");
     } else if (n.actionLink.type === "page") {
-      setPage((n.actionLink.targetId as any) || "products");
+      const target = n.actionLink.targetId ?? "";
+      const nextPath = target.startsWith("/") ? target : (LEGACY_PAGE_TARGET_TO_PATH[target] ?? "/products");
+      navigate(nextPath);
     }
   };
 
@@ -85,11 +98,9 @@ export default function PublicHeader({
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Brand Logo */}
         <div className="flex items-center gap-4 lg:gap-6 min-w-0">
-          <button
-            onClick={() => {
-              setPage("landing");
-            }}
-            className="flex items-center gap-2 sm:gap-2.5 bg-transparent border-0 cursor-pointer p-0 text-left select-none min-w-0"
+          <Link
+            to="/"
+            className="flex items-center gap-2 sm:gap-2.5 p-0 text-left select-none min-w-0 no-underline"
             aria-label="Về trang chủ GearGo"
           >
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--color-amber)] to-[#D46931] text-white flex items-center justify-center shadow-md shrink-0">
@@ -104,33 +115,26 @@ export default function PublicHeader({
                 Outdoor Rental & Gear
               </div>
             </div>
-          </button>
+          </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1">
-            {customerNavigation.map((item) => {
-              const isActive = page === item.p;
-              const requiresAuth = item.p === "my-orders" || item.p === "profile";
-              return (
-                <button
-                  key={item.label}
-                  onClick={() => {
-                    if (requiresAuth && !currentUser) {
-                      setPage("login");
-                      return;
-                    }
-                    setPage(item.p);
-                  }}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+          <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+            {customerNavigation.map((item) => (
+              <NavLink
+                key={item.label}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all no-underline ${
                     isActive
                       ? "bg-white/15 text-white"
                       : "text-[#C7D5CC] hover:text-white hover:bg-white/5"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
+                  }`
+                }
+              >
+                {item.label}
+              </NavLink>
+            ))}
           </nav>
         </div>
 
@@ -234,7 +238,7 @@ export default function PublicHeader({
           {/* Cart Button */}
           {totalCartQty > 0 && (
             <button
-              onClick={() => setPage("cart")}
+              onClick={() => navigate("/cart")}
               aria-label="Giỏ thuê"
               className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--color-amber)] to-[#D46931] text-white font-bold text-xs shadow-md cursor-pointer hover:brightness-105 active:scale-95 transition-all whitespace-nowrap"
             >
@@ -247,7 +251,7 @@ export default function PublicHeader({
           {currentUser && (currentUser.role === "admin" || currentUser.role === "staff") && (
             <button
               type="button"
-              onClick={() => setPage("workspace")}
+              onClick={() => navigate("/staff")}
               className="flex items-center gap-1.5 text-xs font-bold text-[#11231B] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-400 shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Quay lại cổng vận hành nhân viên (/staff)"
             >
@@ -292,13 +296,13 @@ export default function PublicHeader({
           ) : (
             <div className="flex items-center gap-1.5 shrink-0">
               <button
-                onClick={() => setPage("login")}
+                onClick={() => navigate("/login")}
                 className="text-xs font-semibold text-white px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Đăng nhập
               </button>
               <button
-                onClick={() => setPage("register")}
+                onClick={() => navigate("/register")}
                 className="hidden sm:inline-block text-xs font-bold text-white px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--color-amber)] to-[#D46931] shadow-xs cursor-pointer hover:brightness-105 whitespace-nowrap shrink-0"
               >
                 Đăng ký

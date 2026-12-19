@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import Icon from "../../components/Icon";
 import Pagination from "../../components/ui/Pagination";
 import { usePagination } from "../../hooks/usePagination";
@@ -11,12 +12,33 @@ import { ProductCard } from "./products/ProductCard";
  */
 export default function ProductsView() {
   const vm = useProductsCatalog();
-  const { app } = vm;
+  const { app, routeProductId } = vm;
+  const navigate = useNavigate();
   const paging = usePagination(vm.filtered, 6);
 
-  if (app.page === "product-detail" && app.selectedProductId) {
-    const p = app.products.find((prod) => prod.id === app.selectedProductId);
-    if (!p) return null;
+  if (routeProductId) {
+    const p = app.products.find((prod) => prod.id === routeProductId);
+    if (!p) {
+      if (app.realApi && app.products.length === 0) {
+        return (
+          <div role="status" className="min-h-[40vh] flex items-center justify-center text-sm text-[var(--color-sage)]">
+            Đang tải chi tiết sản phẩm…
+          </div>
+        );
+      }
+      return (
+        <div className="lp-catalog-container">
+          <div className="lp-empty-card">
+            <div className="lp-empty-icon"><Icon name="search" size={24} /></div>
+            <h2 className="lp-empty-title">Không tìm thấy sản phẩm</h2>
+            <p className="lp-empty-desc">Sản phẩm bạn tìm không tồn tại hoặc đã ngừng kinh doanh.</p>
+            <button type="button" onClick={() => navigate("/products")} className="lp-empty-btn">
+              Quay lại danh sách sản phẩm
+            </button>
+          </div>
+        </div>
+      );
+    }
     return (
       <ProductDetailView
         app={app}

@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import DashboardLayout from "../src/layouts/DashboardLayout";
 import PublicLayout from "../src/layouts/PublicLayout";
 import { AppContext, type AppState } from "../src/context";
@@ -8,7 +9,6 @@ import { AppContext, type AppState } from "../src/context";
 function createMinimalAppState(overrides: Partial<AppState> = {}): AppState {
   return {
     role: "customer",
-    page: "landing",
     selectedProductId: null,
     categories: [],
     products: [],
@@ -36,7 +36,6 @@ function createMinimalAppState(overrides: Partial<AppState> = {}): AppState {
     appliedPromoCode: "",
     realApi: true,
     setRole: () => {},
-    setPage: () => {},
     setSelectedProduct: () => {},
     setPickupDate: () => {},
     setReturnDate: () => {},
@@ -57,12 +56,14 @@ function createMinimalAppState(overrides: Partial<AppState> = {}): AppState {
 describe("Mobile Drawer behavior", () => {
   it("PublicLayout opens #mobile-nav-drawer when clicking Mở menu", () => {
     const state = createMinimalAppState();
-    const { container } = render(
-      <AppContext.Provider value={state}>
-        <PublicLayout>
-          <div>Content</div>
-        </PublicLayout>
-      </AppContext.Provider>
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <AppContext.Provider value={state}>
+          <PublicLayout>
+            <div>Content</div>
+          </PublicLayout>
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(document.body.querySelector("#mobile-nav-drawer")).toBeNull();
     fireEvent.click(screen.getByLabelText("Mở menu"));
@@ -70,19 +71,21 @@ describe("Mobile Drawer behavior", () => {
   });
 
   it("DashboardLayout opens mobile drawer via Portal when clicking Mở menu quản trị", () => {
-    const state = createMinimalAppState({ role: "admin", page: "admin" });
+    const state = createMinimalAppState({ role: "admin" });
     render(
-      <AppContext.Provider value={state}>
-        <DashboardLayout
-          title="Tổng quan"
-          subtitle="Admin"
-          navItems={[{ key: "dashboard", label: "Tổng quan", icon: "grid" }]}
-          activeKey="dashboard"
-          onSelectNav={() => {}}
-        >
-          <div>Content</div>
-        </DashboardLayout>
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/staff/dashboard"]}>
+        <AppContext.Provider value={state}>
+          <DashboardLayout
+            title="Tổng quan"
+            subtitle="Admin"
+            navItems={[{ key: "dashboard", label: "Tổng quan", icon: "grid" }]}
+            activeKey="dashboard"
+            onSelectNav={() => {}}
+          >
+            <div>Content</div>
+          </DashboardLayout>
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(document.body.querySelector('[data-open="true"]')).toBeNull();
     fireEvent.click(screen.getByLabelText("Mở menu quản trị"));

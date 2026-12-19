@@ -1,5 +1,5 @@
 import type { Dispatch, MutableRefObject, SetStateAction } from "react";
-import type { Page } from "../../context";
+import type { NavigateFunction } from "react-router";
 import type {
   AppNotification,
   AuditLogEntry,
@@ -26,10 +26,10 @@ export interface UseBootstrapDataParams {
   role: Role;
   // [BOOT-02]/[BOOT-03]: fingerprint quyền và kiểm permission trước khi gọi API quản trị.
   currentUser: { id?: string; name: string; permissions?: string[] } | null;
-  pageRef: MutableRefObject<Page>;
+  pathnameRef: MutableRefObject<string>;
   categoriesRef: MutableRefObject<Category[]>;
   setRole: Dispatch<SetStateAction<Role>>;
-  setPage: Dispatch<SetStateAction<Page>>;
+  navigate: NavigateFunction;
   setCurrentUser: Dispatch<
     SetStateAction<{
       id?: string;

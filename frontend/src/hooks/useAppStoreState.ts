@@ -1,8 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router";
 import { getAuthToken } from "../services/apiClient";
-import { PAGE_TO_PATH, resolveRouteFromPath } from "../routes/routeMap";
-import type { Page } from "../context";
 import {
   DEMO_ORDER_COMPLETED,
   INITIAL_AUDIT_LOGS,
@@ -114,25 +112,12 @@ function normalizeDemoImportReceipts(suppliers: Supplier[]): ImportReceipt[] {
 export function useAppStoreState() {
   const location = useLocation();
   const navigate = useNavigate();
-  const resolvedRoute = resolveRouteFromPath(location.pathname);
-  const page = resolvedRoute.page;
 
   const [role, setRole] = useState<Role>("customer");
-  const [selectedProductId, setSelectedProductId] = useState<string | null>(resolvedRoute.productId);
-  const pageRef = useRef<Page>(page);
-  pageRef.current = page;
-
-  // Đồng bộ hàm chuyển trang với React Router
-  const setPage = useCallback(
-    (next: Page | ((prev: Page) => Page)) => {
-      const target = typeof next === "function" ? next(pageRef.current) : next;
-      const targetPath = PAGE_TO_PATH[target] ?? "/";
-      if (location.pathname !== targetPath) {
-        navigate(targetPath);
-      }
-    },
-    [location.pathname, navigate]
-  );
+  const [selectedProductId, setSelectedProductId] = useState<string | null>(null);
+  // Lưu pathname hiện tại qua ref để các async loader kiểm tra route mà không làm thay đổi dependency
+  const pathnameRef = useRef<string>(location.pathname);
+  pathnameRef.current = location.pathname;
 
   const [categories, setCategories] = useState<Category[]>(
     REAL_MODE ? [] : (persistedState?.categories ?? INITIAL_CATEGORIES)
@@ -220,10 +205,7 @@ export function useAppStoreState() {
 
   return {
     navigate,
-    resolvedRoute,
-    page,
-    pageRef,
-    setPage,
+    pathnameRef,
     role,
     setRole,
     selectedProductId,

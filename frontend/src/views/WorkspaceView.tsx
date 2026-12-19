@@ -1,7 +1,6 @@
 import { useState, useCallback, useEffect, type ReactNode } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router";
 import { useApp } from "../context/AppContext";
-import { resolveRouteFromPath } from "../routes/routeMap";
 import { orderApi } from "../services/api";
 import { mapDonVanHanhChiTietToOrder } from "../services/mappers";
 import { type IconName } from "../components/Icon";
@@ -136,7 +135,8 @@ export default function WorkspaceView() {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const urlTab = resolveRouteFromPath(location.pathname).staffTab as WorkspaceTabKey | null;
+  const { tab: routeTab } = useParams<{ tab?: string }>();
+  const urlTab = (routeTab as WorkspaceTabKey | undefined) ?? null;
 
   // Tab Phân quyền chỉ dành riêng cho Quản trị viên; mọi tab khác lọc theo quyền DB
   const visibleTabs = allTabs.filter((t) =>

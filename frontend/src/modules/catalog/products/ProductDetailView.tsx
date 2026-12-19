@@ -1,4 +1,5 @@
 import type React from "react";
+import { useNavigate } from "react-router";
 import type { AppState } from "../../../context/AppContext";
 import { fmt, type Product } from "../../../store";
 import type { Review } from "../../../types";
@@ -42,6 +43,7 @@ export function ProductDetailView({
   setQty,
   handleAddToCartRealAware,
 }: ProductDetailViewProps) {
+  const navigate = useNavigate();
   const avail = app.realApi && detailAvail !== null ? detailAvail : app.getAvailable(p.id);
   const days = app.getDays();
   const inCart = app.cart.find((c) => c.productId === p.id);
@@ -62,7 +64,7 @@ export function ProductDetailView({
 
   return (
     <div className="lp-detail-container">
-      <button onClick={() => app.setPage("products")} className="lp-detail-back">
+      <button onClick={() => navigate("/products")} className="lp-detail-back">
         ← Quay lại danh sách
       </button>
       <div className="responsive-two-column grid gap-8 lp-detail-grid">

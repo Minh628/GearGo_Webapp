@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { AppContext, type AppState } from "../src/context/AppContext";
 import {
   INITIAL_AUDIT_LOGS,
@@ -36,7 +37,6 @@ function makeAdminMockApp(): AppState {
   const ok = <T = void>(data?: T) => ({ ok: true, message: "OK", data });
   return {
     role: "admin",
-    page: "admin",
     selectedProductId: null,
     categories: INITIAL_CATEGORIES,
     products: INITIAL_PRODUCTS,
@@ -74,7 +74,6 @@ function makeAdminMockApp(): AppState {
     appliedPromoCode: "",
     realApi: false,
     setRole: vi.fn(),
-    setPage: vi.fn(),
     setSelectedProduct: vi.fn(),
     setPickupDate: vi.fn(),
     setReturnDate: vi.fn(),
@@ -164,55 +163,55 @@ function makeAdminMockApp(): AppState {
 describe("Phân hệ 6–10 (Sản phẩm/Thiết bị, NCC/Nhập hàng, Chính sách/KM, Đánh giá/TB, Báo cáo/Nhật ký)", () => {
   it("Phân hệ 6 (UC6.1–UC6.15): CategoriesTab, ProductsTab, EquipmentTab hiển thị đúng dữ liệu", () => {
     const app = makeAdminMockApp();
-    const { unmount: u1 } = render(<AppContext.Provider value={app}><CategoriesTab app={app} /></AppContext.Provider>);
+    const { unmount: u1 } = render(<MemoryRouter><AppContext.Provider value={app}><CategoriesTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(INITIAL_CATEGORIES[0].name).length).toBeGreaterThan(0);
     u1();
 
-    const { unmount: u2 } = render(<AppContext.Provider value={app}><ProductsTab app={app} /></AppContext.Provider>);
+    const { unmount: u2 } = render(<MemoryRouter><AppContext.Provider value={app}><ProductsTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(INITIAL_PRODUCTS[0].name).length).toBeGreaterThan(0);
     u2();
 
-    render(<AppContext.Provider value={app}><EquipmentTab app={app} /></AppContext.Provider>);
+    render(<MemoryRouter><AppContext.Provider value={app}><EquipmentTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(INITIAL_EQUIPMENT[0].id).length).toBeGreaterThan(0);
   });
 
   it("Phân hệ 7 (UC7.1–UC7.10): SuppliersTab và InventoryTab hiển thị NCC và phiếu nhập", () => {
     const app = makeAdminMockApp();
-    const { unmount } = render(<AppContext.Provider value={app}><SuppliersTab app={app} /></AppContext.Provider>);
+    const { unmount } = render(<MemoryRouter><AppContext.Provider value={app}><SuppliersTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(INITIAL_SUPPLIERS[0].name).length).toBeGreaterThan(0);
     unmount();
 
-    render(<AppContext.Provider value={app}><InventoryTab app={app} /></AppContext.Provider>);
+    render(<MemoryRouter><AppContext.Provider value={app}><InventoryTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(INITIAL_IMPORT_RECEIPTS[0].id).length).toBeGreaterThan(0);
   });
 
   it("Phân hệ 8 (UC8.1–UC8.5): PoliciesTab và PromotionsTab hiển thị chính sách và khuyến mãi", () => {
     const app = makeAdminMockApp();
-    const { unmount } = render(<AppContext.Provider value={app}><PoliciesTab app={app} /></AppContext.Provider>);
+    const { unmount } = render(<MemoryRouter><AppContext.Provider value={app}><PoliciesTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(/Chính sách/i).length).toBeGreaterThan(0);
     unmount();
 
-    render(<AppContext.Provider value={app}><PromotionsTab app={app} /></AppContext.Provider>);
+    render(<MemoryRouter><AppContext.Provider value={app}><PromotionsTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(INITIAL_PROMOTIONS[0].code).length).toBeGreaterThan(0);
   });
 
   it("Phân hệ 9 (UC9.2, UC9.4): ReviewsTab và NotificationsTab hiển thị kiểm duyệt đánh giá và thông báo", () => {
     const app = makeAdminMockApp();
-    const { unmount } = render(<AppContext.Provider value={app}><ReviewsTab app={app} /></AppContext.Provider>);
+    const { unmount } = render(<MemoryRouter><AppContext.Provider value={app}><ReviewsTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(/Kiểm duyệt/i).length).toBeGreaterThan(0);
     unmount();
 
-    render(<AppContext.Provider value={app}><NotificationsTab app={app} /></AppContext.Provider>);
+    render(<MemoryRouter><AppContext.Provider value={app}><NotificationsTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(/Thông báo/i).length).toBeGreaterThan(0);
   });
 
   it("Phân hệ 10 (UC10.1–UC10.4): ReportsTab và AuditLogTab hiển thị báo cáo và nhật ký hệ thống", () => {
     const app = makeAdminMockApp();
-    const { unmount } = render(<AppContext.Provider value={app}><ReportsTab app={app} /></AppContext.Provider>);
+    const { unmount } = render(<MemoryRouter><AppContext.Provider value={app}><ReportsTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(/Báo cáo/i).length).toBeGreaterThan(0);
     unmount();
 
-    render(<AppContext.Provider value={app}><AuditLogTab app={app} /></AppContext.Provider>);
+    render(<MemoryRouter><AppContext.Provider value={app}><AuditLogTab app={app} /></AppContext.Provider></MemoryRouter>);
     expect(screen.getAllByText(/Audit Log|Nhật ký/i).length).toBeGreaterThan(0);
   });
 });

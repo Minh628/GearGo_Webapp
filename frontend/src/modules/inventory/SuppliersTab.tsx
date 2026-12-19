@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate, useInRouterContext } from "react-router-dom";
+import { useNavigate, useInRouterContext } from "react-router";
 import { useApp } from "../../context/AppContext";
 import { isRealApiEnabled } from "../../services/apiClient";
 

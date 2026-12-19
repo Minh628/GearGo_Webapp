@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import type { AppState } from "../../../context/AppContext";
 import Icon from "../../../components/Icon";
 import { LANDING_BOOKING_HOURS } from "./landingData";
@@ -12,6 +13,7 @@ interface LandingHeroBookingProps {
  * Phần Hero trang chủ và thanh chọn lịch thuê nổi (Floating Booking Bar).
  */
 export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingProps) {
+  const navigate = useNavigate();
   const todayStr = getTodayDateStr();
   const minReturnDate = addDaysToDateStr(app.pickupDate && app.pickupDate >= todayStr ? app.pickupDate : todayStr, 1);
 
@@ -38,11 +40,11 @@ export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingPr
               Thuê thiết bị chính hãng, bảo dưỡng nghiêm ngặt theo tiêu chuẩn an toàn. Nhận đồ nhanh chóng tại cửa hàng và hoàn cọc minh bạch sau chuyến đi.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <button onClick={() => app.setPage("products")} className="lp-hero-btn-primary">
+              <button onClick={() => navigate("/products")} className="lp-hero-btn-primary">
                 Khám phá đồ thuê →
               </button>
-              <button onClick={() => app.setPage("ai-advisor")} className="lp-hero-btn-secondary">
-                <span className="icon-label"><Icon name="sparkles" size={18} /> Tư vấn bộ đồ với AI</span>
+              <button onClick={() => navigate("/combos")} className="lp-hero-btn-secondary">
+                <span className="icon-label"><Icon name="sparkles" size={18} /> Khám phá Combo trọn bộ</span>
               </button>
             </div>
           </div>
@@ -140,7 +142,7 @@ export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingPr
             </div>
           </div>
 
-          <button onClick={() => app.setPage("products")} className="lp-booking-submit">
+          <button onClick={() => navigate("/products")} className="lp-booking-submit">
             Kiểm tra khả dụng →
           </button>
         </div>

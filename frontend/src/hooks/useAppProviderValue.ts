@@ -19,13 +19,6 @@ export function useAppProviderValue() {
   const store = useAppStoreState();
 
   useAppEffects({
-    page: store.page,
-    resolvedPage: store.resolvedRoute.page,
-    resolvedProductId: store.resolvedRoute.productId,
-    authLoading: store.authLoading,
-    currentUser: store.currentUser,
-    navigate: store.navigate,
-    setSelectedProductId: store.setSelectedProductId,
     orders: store.orders,
     setOrders: store.setOrders,
     setPromotionUsages: store.setPromotionUsages,
@@ -57,10 +50,10 @@ export function useAppProviderValue() {
   const bootstrap = useBootstrapData({
     role: store.role,
     currentUser: store.currentUser,
-    pageRef: store.pageRef,
+    pathnameRef: store.pathnameRef,
     categoriesRef: store.categoriesRef,
     setRole: store.setRole,
-    setPage: store.setPage,
+    navigate: store.navigate,
     setCurrentUser: store.setCurrentUser,
     setAuthLoading: store.setAuthLoading,
     setPermissionNotice: store.setPermissionNotice,
@@ -176,7 +169,7 @@ export function useAppProviderValue() {
   const authActions = useAuthActions({
     role: store.role,
     setRole: store.setRole,
-    setPage: store.setPage,
+    navigate: store.navigate,
     currentUser: store.currentUser,
     setCurrentUser: store.setCurrentUser,
     setPermissionNotice: store.setPermissionNotice,
@@ -213,7 +206,6 @@ export function useAppProviderValue() {
 
   const state: AppState = {
     role: store.role,
-    page: store.page,
     selectedProductId: store.selectedProductId,
     categories: store.categories,
     products: store.products,
@@ -242,10 +234,9 @@ export function useAppProviderValue() {
     appliedPromoCode: store.appliedPromoCode,
     setRole: (r: Role) => {
       store.setRole(r);
-      if (r === "staff" || r === "admin") store.setPage("workspace");
-      else store.setPage("landing");
+      if (r === "staff" || r === "admin") store.navigate("/staff");
+      else store.navigate("/");
     },
-    setPage: store.setPage,
     setSelectedProduct: store.setSelectedProduct,
     setPickupDate: store.setPickupDate,
     setReturnDate: store.setReturnDate,
@@ -274,8 +265,8 @@ export function useAppProviderValue() {
 
   return {
     state,
-    page: store.page,
     currentUser: store.currentUser,
+    authLoading: store.authLoading,
     permissionNotice: store.permissionNotice,
     dismissPermissionNotice,
   };

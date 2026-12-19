@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Page } from "../../context";
+import type { NavigateFunction } from "react-router";
 import { getAuthToken, setAuthToken } from "../../services/apiClient";
 import { authApi, profileApi } from "../../services/api";
 import type {
@@ -30,7 +30,7 @@ export interface AuthSessionUser {
 interface Params {
   role: Role;
   setRole: Dispatch<SetStateAction<Role>>;
-  setPage: Dispatch<SetStateAction<Page>>;
+  navigate: NavigateFunction;
   currentUser: AuthSessionUser | null;
   setCurrentUser: Dispatch<SetStateAction<AuthSessionUser | null>>;
   staffAccounts: StaffAccount[];
@@ -122,7 +122,7 @@ export function useProfilePasswordActions(p: Params) {
         setAuthToken(null);
         p.setCurrentUser(null);
         p.setRole("customer");
-        p.setPage("login");
+        p.navigate("/login", { replace: true });
         return { ok: true };
       } catch (err) {
         return { ok: false, message: err instanceof Error ? err.message : "Đổi mật khẩu thất bại." };
@@ -163,7 +163,7 @@ export function useProfilePasswordActions(p: Params) {
 
     p.setCurrentUser(null);
     p.setRole("customer");
-    p.setPage("login");
+    p.navigate("/login", { replace: true });
     return { ok: true };
   };
 

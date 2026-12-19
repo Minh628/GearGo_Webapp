@@ -1,6 +1,4 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
-import type { NavigateFunction } from "react-router-dom";
-import type { Page } from "../context";
 import type {
   AuditLogEntry,
   CartItem,
@@ -23,16 +21,8 @@ import type {
 import { parseServerTimestamp } from "../modules/orders/customerUtils";
 import { getAuthToken } from "../services/apiClient";
 import { PREFS_STORAGE_KEY, REAL_MODE, STORAGE_KEY, type PersistedState } from "./appStateStorage";
-import type { CurrentUserProfile } from "./useAppStoreState";
 
 interface UseAppEffectsParams {
-  page: Page;
-  resolvedPage: Page;
-  resolvedProductId: string | null;
-  authLoading: boolean;
-  currentUser: CurrentUserProfile | null;
-  navigate: NavigateFunction;
-  setSelectedProductId: Dispatch<SetStateAction<string | null>>;
   orders: Order[];
   setOrders: Dispatch<SetStateAction<Order[]>>;
   setPromotionUsages: Dispatch<SetStateAction<PromotionUsage[]>>;
@@ -63,39 +53,16 @@ interface UseAppEffectsParams {
 }
 
 /**
- * Hook quản lý các side-effects toàn cục: đồng bộ route, bảo vệ cổng staff,
- * tự động hết hạn đơn giữ chỗ (chuẩn UTC) và lưu trạng thái localStorage.
+ * Hook quản lý các side-effects toàn cục: tự động hết hạn đơn giữ chỗ (chuẩn UTC),
+ * giải phóng mã khuyến mãi hết hạn và lưu trạng thái localStorage.
  */
 export function useAppEffects(params: UseAppEffectsParams) {
   const {
-    page,
-    resolvedPage,
-    resolvedProductId,
-    authLoading,
-    currentUser,
-    navigate,
-    setSelectedProductId,
     orders,
     setOrders,
     setPromotionUsages,
     persistedDeps,
   } = params;
-
-  // Đồng bộ productId khi truy cập trực tiếp URL /products/:id
-  useEffect(() => {
-    if (resolvedPage === "product-detail" && resolvedProductId) {
-      setSelectedProductId(resolvedProductId);
-    }
-  }, [resolvedPage, resolvedProductId, setSelectedProductId]);
-
-  // Bảo vệ cổng vận hành /staff: chưa đăng nhập hoặc tài khoản khách -> chuyển về /staff/login
-  useEffect(() => {
-    if (authLoading) return;
-    const isStaffRoute = page === "workspace" || page === "staff" || page === "admin";
-    if (isStaffRoute && (!currentUser || currentUser.role === "customer")) {
-      navigate("/staff/login", { replace: true });
-    }
-  }, [authLoading, page, currentUser, navigate]);
 
   // Tự động hết hạn các đơn giữ chỗ quá thời hạn thanh toán (dùng parseServerTimestamp chuẩn UTC)
   useEffect(() => {

@@ -43,8 +43,11 @@ export function useAuthActions(params: UseAuthActionsParams) {
       });
     }
     if (isProfileRefresh) return;
-    if (user.role !== "customer" || (user.permissions && user.permissions.length > 0)) params.setPage("workspace");
-    else params.setPage("landing");
+    if (user.role !== "customer" || (user.permissions && user.permissions.length > 0)) {
+      params.navigate("/staff", { replace: true });
+    } else {
+      params.navigate("/", { replace: true });
+    }
   };
 
   const logout = async () => {
@@ -68,7 +71,7 @@ export function useAuthActions(params: UseAuthActionsParams) {
     setAuthToken(null);
     params.setCurrentUser(null);
     params.setRole("customer");
-    params.setPage("landing");
+    params.navigate("/", { replace: true });
   };
 
   return { login, updateCurrentUserProfile, changeCurrentUserPassword, logout, resetDemo };

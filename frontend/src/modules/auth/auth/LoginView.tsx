@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import Icon from "../../../components/Icon";
 import { useLoginView } from "./useLoginView";
 
@@ -9,6 +10,7 @@ export interface LoginViewProps {
 // ─── Đăng nhập (LoginView - UC1.2, UC1.2.1) ───────────────────────────────────
 export function LoginView({ portal = "customer" }: LoginViewProps) {
   const vm = useLoginView(portal);
+  const navigate = useNavigate();
 
   return (
     <div className="auth-page">
@@ -87,7 +89,7 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
                 {vm.wrongPortalHint === "staff" && (
                   <button
                     type="button"
-                    onClick={() => vm.app.setPage("staff-login")}
+                    onClick={() => navigate("/staff/login")}
                     className="auth-link text-xs font-bold mt-1 underline"
                   >
                     Chuyển tới cổng Nhân viên (/staff/login) →
@@ -96,7 +98,7 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
                 {vm.wrongPortalHint === "customer" && (
                   <button
                     type="button"
-                    onClick={() => vm.app.setPage("login")}
+                    onClick={() => navigate("/login")}
                     className="auth-link text-xs font-bold mt-1 underline"
                   >
                     Chuyển tới cổng Khách hàng (/login) →
@@ -108,7 +110,7 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
             <div className="flex justify-end">
               <button
                 type="button"
-                onClick={() => vm.app.setPage("forgot-password")}
+                onClick={() => navigate("/forgot-password")}
                 className="auth-link text-xs font-semibold"
               >
                 Quên mật khẩu?
@@ -126,14 +128,14 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
             {!vm.isStaffPortal ? (
               <p className="text-center text-sm text-gray-500 mt-2">
                 Chưa có tài khoản?{" "}
-                <button type="button" onClick={() => vm.app.setPage("register")} className="auth-link">
+                <button type="button" onClick={() => navigate("/register")} className="auth-link">
                   Đăng ký ngay
                 </button>
               </p>
             ) : (
               <p className="text-center text-sm text-gray-500 mt-2">
                 Bạn là khách thuê đồ?{" "}
-                <button type="button" onClick={() => vm.app.setPage("login")} className="auth-link">
+                <button type="button" onClick={() => navigate("/login")} className="auth-link">
                   Về trang đăng nhập khách
                 </button>
               </p>

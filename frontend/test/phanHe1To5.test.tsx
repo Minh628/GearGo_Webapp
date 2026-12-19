@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { AppContext, type AppState } from "../src/context/AppContext";
 import {
   INITIAL_AUDIT_LOGS,
@@ -32,7 +33,6 @@ function makeMockApp(overrides: Partial<AppState> = {}): AppState {
   const ok = <T = void>(data?: T) => ({ ok: true, message: "OK", data });
   return {
     role: "customer",
-    page: "landing",
     selectedProductId: null,
     categories: INITIAL_CATEGORIES,
     products: INITIAL_PRODUCTS,
@@ -70,7 +70,6 @@ function makeMockApp(overrides: Partial<AppState> = {}): AppState {
     appliedPromoCode: "",
     realApi: false,
     setRole: vi.fn(),
-    setPage: vi.fn(),
     setSelectedProduct: vi.fn(),
     setPickupDate: vi.fn(),
     setReturnDate: vi.fn(),
@@ -162,17 +161,21 @@ describe("Phân hệ 1–5 (Tài khoản, Tra cứu, Đặt thuê, Giao nhận, 
   it("Phân hệ 1 (UC1.1, UC1.2, UC1.4): hiển thị Login, Register, ForgotPassword và kiểm tra mật khẩu không khớp", () => {
     const app = makeMockApp();
     const { unmount } = render(
-      <AppContext.Provider value={app}>
-        <LoginView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/login"]}>
+        <AppContext.Provider value={app}>
+          <LoginView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getByRole("button", { name: /Đăng nhập/i })).toBeInTheDocument();
     unmount();
 
     const { unmount: unmountReg, container: regContainer } = render(
-      <AppContext.Provider value={app}>
-        <RegisterView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/register"]}>
+        <AppContext.Provider value={app}>
+          <RegisterView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     fireEvent.change(screen.getByPlaceholderText(/Nguyễn Văn A/i), { target: { value: "Trần B" } });
     fireEvent.change(screen.getByPlaceholderText(/example@email.com/i), { target: { value: "b@geargo.vn" } });
@@ -186,9 +189,11 @@ describe("Phân hệ 1–5 (Tài khoản, Tra cứu, Đặt thuê, Giao nhận, 
     unmountReg();
 
     render(
-      <AppContext.Provider value={app}>
-        <ForgotPasswordView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/forgot-password"]}>
+        <AppContext.Provider value={app}>
+          <ForgotPasswordView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getAllByText(/Khôi phục mật khẩu/i).length).toBeGreaterThan(0);
   });
@@ -196,9 +201,11 @@ describe("Phân hệ 1–5 (Tài khoản, Tra cứu, Đặt thuê, Giao nhận, 
   it("Phân hệ 1 & 9 (UC1.5, UC1.6, UC1.12, UC9.1.2): ProfileView hiển thị hồ sơ, đổi mật khẩu và tab đánh giá có nút tải ảnh", () => {
     const app = makeMockApp();
     render(
-      <AppContext.Provider value={app}>
-        <ProfileView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/profile"]}>
+        <AppContext.Provider value={app}>
+          <ProfileView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getAllByText(/Hồ sơ cá nhân/i).length).toBeGreaterThan(0);
     fireEvent.click(screen.getByRole("button", { name: /Đổi mật khẩu/i }));
@@ -210,9 +217,11 @@ describe("Phân hệ 1–5 (Tài khoản, Tra cứu, Đặt thuê, Giao nhận, 
   it("Phân hệ 2 (UC2.1, UC2.3): ProductsView lọc tìm kiếm sản phẩm theo từ khóa", () => {
     const app = makeMockApp();
     render(
-      <AppContext.Provider value={app}>
-        <ProductsView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/products"]}>
+        <AppContext.Provider value={app}>
+          <ProductsView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     const searchInput = screen.getByPlaceholderText(/Tìm tên, thương hiệu/i) as HTMLInputElement;
     fireEvent.change(searchInput, { target: { value: INITIAL_PRODUCTS[0].name } });
@@ -222,17 +231,21 @@ describe("Phân hệ 1–5 (Tài khoản, Tra cứu, Đặt thuê, Giao nhận, 
   it("Phân hệ 3 (UC3.1, UC3.3): CartView và MyOrdersView hiển thị giỏ thuê và danh sách đơn", () => {
     const app = makeMockApp();
     const { unmount } = render(
-      <AppContext.Provider value={app}>
-        <CartView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/cart"]}>
+        <AppContext.Provider value={app}>
+          <CartView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getAllByText(INITIAL_PRODUCTS[0].name).length).toBeGreaterThan(0);
     unmount();
 
     render(
-      <AppContext.Provider value={app}>
-        <MyOrdersView />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/orders"]}>
+        <AppContext.Provider value={app}>
+          <MyOrdersView />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getByText(/Đơn thuê của tôi/i)).toBeInTheDocument();
   });
@@ -249,23 +262,27 @@ describe("Phân hệ 1–5 (Tài khoản, Tra cứu, Đặt thuê, Giao nhận, 
       orders: [orderForReconcile, ...INITIAL_ORDERS],
     });
     const { unmount } = render(
-      <AppContext.Provider value={app}>
-        <OrdersTab
-          app={app}
-          selectedOrderId={null}
-          setSelectedOrderId={vi.fn()}
-          openOrder={vi.fn()}
-          hydrateOperationalOrder={vi.fn()}
-        />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/staff/orders"]}>
+        <AppContext.Provider value={app}>
+          <OrdersTab
+            app={app}
+            selectedOrderId={null}
+            setSelectedOrderId={vi.fn()}
+            openOrder={vi.fn()}
+            hydrateOperationalOrder={vi.fn()}
+          />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getByText(/DH-REC-1/)).toBeInTheDocument();
     unmount();
 
     render(
-      <AppContext.Provider value={app}>
-        <ReconciliationSheet app={app} order={orderForReconcile} onClose={vi.fn()} />
-      </AppContext.Provider>
+      <MemoryRouter initialEntries={["/staff/orders"]}>
+        <AppContext.Provider value={app}>
+          <ReconciliationSheet app={app} order={orderForReconcile} onClose={vi.fn()} />
+        </AppContext.Provider>
+      </MemoryRouter>
     );
     expect(screen.getAllByText(/Đối soát/i).length).toBeGreaterThan(0);
   });

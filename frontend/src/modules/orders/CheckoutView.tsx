@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { useCheckoutFlow } from "./cart/useCheckoutFlow";
 import { CheckoutReceiverSection } from "./cart/CheckoutReceiverSection";
 import { CheckoutOrderSummary } from "./cart/CheckoutOrderSummary";
@@ -9,12 +10,13 @@ import { CheckoutQuoteModal } from "./cart/CheckoutQuoteModal";
 export function CheckoutView() {
   const vm = useCheckoutFlow();
   const { app } = vm;
+  const navigate = useNavigate();
   const holdMinutes = app.policies?.holdMinutes ?? 15;
 
   return (
     <div className="customer-container cp-container cp-container--1040">
       <button
-        onClick={() => app.setPage("cart")}
+        onClick={() => navigate("/cart")}
         className="btn btn-ghost btn-sm mb-4 cp-checkout-back-btn"
       >
         ← Quay lại giỏ hàng

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import { useApp } from "../../../context/AppContext";
 import { ApiError } from "../../../services/apiClient";
 import { rentalCartApi, orderApi, type GioThueBackend, type BaoGiaThayDoiDetail } from "../../../services/api";
@@ -21,6 +22,7 @@ export interface QuoteChangeModalState {
  */
 export function useCheckoutFlow() {
   const app = useApp();
+  const navigate = useNavigate();
   const [checkoutError, setCheckoutError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [backendQuote, setBackendQuote] = useState<GioThueBackend | null>(null);
@@ -140,7 +142,7 @@ export function useCheckoutFlow() {
         app.setNewOrderId(mappedOrder.id);
         void app.refreshCatalog?.();
         sessionStorage.setItem("geargo_checkout_payment_channel", paymentMethod === "store" ? "cash" : "vnpay");
-        app.setPage("order-confirmed");
+        navigate("/order-confirmed");
       } catch (error) {
         if (error instanceof ApiError && error.code === "BAO_GIA_THAY_DOI") {
           const detailQuote =
@@ -196,7 +198,7 @@ export function useCheckoutFlow() {
     try {
       app.createOrder(promoCode);
       sessionStorage.setItem("geargo_checkout_payment_channel", paymentMethod === "store" ? "cash" : "vnpay");
-      app.setPage("order-confirmed");
+      navigate("/order-confirmed");
     } catch (error) {
       setCheckoutError(error instanceof Error ? error.message : "Không thể tạo đơn thuê.");
     }

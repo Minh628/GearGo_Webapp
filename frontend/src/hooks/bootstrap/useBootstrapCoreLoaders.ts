@@ -1,4 +1,4 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { getAuthToken, setAuthToken } from "../../services/apiClient";
 import { authApi, catalogApi, orderApi, profileApi, rentalCartApi } from "../../services/api";
 import {
@@ -20,10 +20,10 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
   const {
     role,
     currentUser,
-    pageRef,
+    pathnameRef,
     categoriesRef,
     setRole,
-    setPage,
+    navigate,
     setCurrentUser,
     setAuthLoading,
     setPermissionNotice,
@@ -36,18 +36,17 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
     setOrders,
   } = params;
 
+  // Giữ role mới nhất qua ref để refreshCatalog chạy ngay sau hydrateSession đọc đúng vai trò thật (không phụ thuộc URL /staff/*)
+  const roleRef = useRef(role);
+  roleRef.current = role;
+
   const refreshCatalog = useCallback(
     async (range?: { gioNhan?: string; gioTra?: string; tuKhoa?: string; maDanhMuc?: number }) => {
       if (!REAL_MODE) return;
-      // [BOOT-01] / [PN-01]: dùng Boolean(getAuthToken()) thay cho closure `role !== "customer"`.
-      // Lúc F5 tại /staff/*, setRole() là bất đồng bộ; nếu dựa vào closure cũ (role === "customer"),
-      // adminLayDanhSachDanhMuc/adminLayDanhSachSanPham bị bỏ qua, khiến danh mục/sản phẩm quản trị
-      // (bao gồm dòng Tạm ngưng/Ngừng kinh doanh) không bao giờ được nạp cho tới khi F5 lần hai.
+      // [BOOT-01] / [PN-01]: đọc roleRef.current (được hydrateSession cập nhật đồng bộ trước khi gọi refreshCatalog)
+      // để F5 tại /staff/* vẫn nạp đủ danh mục/sản phẩm quản trị, đồng thời tuyệt đối không bắn API quản trị gây 403 khi khách truy cập /staff/*.
       const token = getAuthToken();
-      const isStaffRoute =
-        typeof window !== "undefined" &&
-        (window.location.pathname.startsWith("/staff") || window.location.pathname.startsWith("/admin"));
-      const laStaffHoacAdmin = Boolean(token) && (role !== "customer" || isStaffRoute);
+      const laStaffHoacAdmin = Boolean(token) && roleRef.current !== "customer";
       try {
         const [tree, adminCats, publicItems, adminItems] = await Promise.all([
           catalogApi.layCayDanhMuc().catch(() => []),
@@ -218,6 +217,7 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
       if (!REAL_MODE) return;
       const token = getAuthToken();
       if (!token) {
+        roleRef.current = "customer";
         setCurrentUser(null);
         setRole("customer");
         setAuthLoading(false);
@@ -233,11 +233,12 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
         if (!getAuthToken()) return;
         if (meRes.status !== "fulfilled") {
           setAuthToken(null);
+          roleRef.current = "customer";
           setCurrentUser(null);
           setRole("customer");
           if (fromPermissionChange) {
             setPermissionNotice("Phiên đăng nhập đã hết hiệu lực do thay đổi quyền hạn. Vui lòng đăng nhập lại.");
-            setPage("login");
+            navigate("/login", { replace: true });
           }
           return;
         }
@@ -245,6 +246,7 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
         const profile = profileRes.status === "fulfilled" ? profileRes.value : null;
         const perms = permsRes.status === "fulfilled" ? permsRes.value : null;
         const nextRole = mapBackendRoleToFrontend(perms?.vaiTro ?? me.vaiTro);
+        roleRef.current = nextRole;
         setRole(nextRole);
         setCurrentUser({
           id: String(me.maTaiKhoan),
@@ -258,16 +260,17 @@ export function useBootstrapCoreLoaders(params: UseBootstrapDataParams) {
         });
         if (fromPermissionChange) {
           setPermissionNotice("Quyền hoặc vai trò tài khoản vừa được quản trị viên cập nhật. Hệ thống đã đồng bộ lại quyền hiện tại.");
-          const currentPage = pageRef.current;
-          if ((currentPage === "workspace" || currentPage === "admin" || currentPage === "staff") && nextRole === "customer") {
-            setPage("landing");
+          const currentPath = pathnameRef.current;
+          // Khi tài khoản bị hạ vai trò về khách trong lúc đang mở khu vực quản trị thì đẩy về trang chủ
+          if ((currentPath.startsWith("/staff") || currentPath.startsWith("/admin")) && nextRole === "customer") {
+            navigate("/", { replace: true });
           }
         }
       } finally {
         setAuthLoading(false);
       }
     },
-    [pageRef, setAuthLoading, setCurrentUser, setPage, setPermissionNotice, setRole]
+    [navigate, pathnameRef, setAuthLoading, setCurrentUser, setPermissionNotice, setRole]
   );
 
   return { refreshCatalog, refreshCart, refreshOrders, upsertOrder, hydrateSession };

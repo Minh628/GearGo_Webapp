@@ -1,4 +1,5 @@
-﻿import Icon from "../../components/Icon";
+import { useNavigate } from "react-router";
+import Icon from "../../components/Icon";
 import { useCartFlow } from "./cart/useCartFlow";
 import { CartScheduleBar } from "./cart/CartScheduleBar";
 import { CartItemRow } from "./cart/CartItemRow";
@@ -11,6 +12,7 @@ import { CartAuthModal } from "./cart/CartAuthModal";
 export function CartView() {
   const vm = useCartFlow();
   const { app } = vm;
+  const navigate = useNavigate();
 
   if (app.cart.length === 0) {
     return (
@@ -22,7 +24,7 @@ export function CartView() {
         <p className="text-gray-500 mb-6 text-sm max-w-sm mx-auto">
           Khám phá danh mục trang thiết bị cắm trại và dã ngoại chất lượng cao để lên đường.
         </p>
-        <button onClick={() => app.setPage("products")} className="btn btn-primary btn-md">
+        <button onClick={() => navigate("/products")} className="btn btn-primary btn-md">
           Khám phá thiết bị ngay
         </button>
       </div>
@@ -98,7 +100,7 @@ export function CartView() {
         <CartAuthModal
           onLogin={() => {
             vm.setShowAuthModal(false);
-            app.setPage("login");
+            navigate("/login");
           }}
           onClose={() => vm.setShowAuthModal(false)}
         />

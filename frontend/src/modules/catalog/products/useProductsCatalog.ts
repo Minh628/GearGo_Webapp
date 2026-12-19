@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate, useParams } from "react-router";
 import { useApp } from "../../../context/AppContext";
 import type { Review } from "../../../types";
 import { getAuthToken } from "../../../services/apiClient";
@@ -19,6 +20,8 @@ function toIsoRange(pickupDate: string, pickupHour: string, returnDate: string, 
  */
 export function useProductsCatalog() {
   const app = useApp();
+  const navigate = useNavigate();
+  const { id: routeProductId } = useParams<{ id?: string }>();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(() => {
     const initial = sessionStorage.getItem("geargo_catalog_category");
@@ -62,14 +65,14 @@ export function useProductsCatalog() {
 
   // Tải đánh giá công khai & khả dụng chi tiết của sản phẩm đang xem
   useEffect(() => {
-    if (!app.realApi || app.page !== "product-detail" || !app.selectedProductId) {
+    if (!app.realApi || !routeProductId) {
       setDetailReviews(null);
       setDetailSummary(null);
       setDetailAvail(null);
       return;
     }
-    if (!/^\d+$/.test(app.selectedProductId)) return;
-    const spId = Number(app.selectedProductId);
+    if (!/^\d+$/.test(routeProductId)) return;
+    const spId = Number(routeProductId);
     let cancelled = false;
     setReviewsLoading(true);
 
@@ -101,7 +104,7 @@ export function useProductsCatalog() {
     return () => {
       cancelled = true;
     };
-  }, [app.realApi, app.page, app.selectedProductId, datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour]);
+  }, [app.realApi, routeProductId, datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour]);
 
   // Thêm sản phẩm vào giỏ cục bộ và đồng bộ lên backend khi đã đăng nhập ở chế độ API thật
   const handleAddToCartRealAware = async (productId: string, quantity: number, redirectToCart: boolean) => {
@@ -127,7 +130,7 @@ export function useProductsCatalog() {
         return;
       }
     }
-    if (redirectToCart) app.setPage("cart");
+    if (redirectToCart) navigate("/cart");
   };
 
   // Giữ danh sách thương hiệu đầy đủ từ lần tải chưa lọc để không bị mất option khi lọc danh mục
@@ -177,6 +180,7 @@ export function useProductsCatalog() {
 
   return {
     app,
+    routeProductId,
     search,
     setSearch,
     category,

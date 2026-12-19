@@ -1,9 +1,7 @@
-import { useApp } from "../../context/AppContext";
+import { Link } from "react-router";
 import Icon from "../../components/Icon";
 
 export default function PublicFooter() {
-  const { setPage } = useApp();
-
   return (
     <footer className="site-footer bg-[#132A1F] text-white pt-12 pb-8 border-t border-white/10 mt-auto">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8 text-sm">
@@ -37,19 +35,19 @@ export default function PublicFooter() {
           <h4 className="font-bold text-white text-sm mb-3">Khám phá</h4>
           <ul className="space-y-2 text-xs text-gray-300">
             <li>
-              <button onClick={() => setPage("products")} className="hover:text-white hover:underline cursor-pointer">
+              <Link to="/products" className="hover:text-white hover:underline">
                 Danh mục thiết bị thuê
-              </button>
+              </Link>
             </li>
             <li>
-              <button onClick={() => setPage("ai-advisor")} className="hover:text-white hover:underline cursor-pointer">
-                Tư vấn bộ đồ dã ngoại AI
-              </button>
+              <Link to="/combos" className="hover:text-white hover:underline">
+                Combo dã ngoại trọn bộ
+              </Link>
             </li>
             <li>
-              <button onClick={() => setPage("my-orders")} className="hover:text-white hover:underline cursor-pointer">
+              <Link to="/orders" className="hover:text-white hover:underline">
                 Tra cứu & theo dõi đơn thuê
-              </button>
+              </Link>
             </li>
           </ul>
         </div>
@@ -59,19 +57,19 @@ export default function PublicFooter() {
           <h4 className="font-bold text-white text-sm mb-3">Chính sách thuê</h4>
           <ul className="space-y-2 text-xs text-gray-300">
             <li>
-              <button onClick={() => setPage("landing")} className="hover:text-white hover:underline cursor-pointer">
+              <Link to="/" className="hover:text-white hover:underline">
                 Quy trình & hướng dẫn thuê đồ
-              </button>
+              </Link>
             </li>
             <li>
-              <button onClick={() => setPage("landing")} className="hover:text-white hover:underline cursor-pointer">
+              <Link to="/" className="hover:text-white hover:underline">
                 Chính sách cọc & bồi thường
-              </button>
+              </Link>
             </li>
             <li>
-              <button onClick={() => setPage("landing")} className="hover:text-white hover:underline cursor-pointer">
+              <Link to="/" className="hover:text-white hover:underline">
                 Quy định hủy đơn & hoàn tiền
-              </button>
+              </Link>
             </li>
           </ul>
         </div>

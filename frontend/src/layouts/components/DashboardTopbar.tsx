@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useNavigate } from "react-router";
 import { useApp } from "../../context/AppContext";
 import Icon from "../../components/Icon";
 import ConfirmModal from "../../components/ui/ConfirmModal";
@@ -16,13 +17,13 @@ export default function DashboardTopbar({
   subtitle,
   onToggleSidebar
 }: DashboardTopbarProps) {
+  const navigate = useNavigate();
   const {
     currentUser,
     role,
     notifications,
     setNotifications,
     markNotificationRead,
-    setPage,
     logout,
     updateCurrentUserProfile,
     changeCurrentUserPassword,
@@ -265,7 +266,7 @@ export default function DashboardTopbar({
           {/* Back to Customer Button */}
           <button
             type="button"
-            onClick={() => setPage("landing")}
+            onClick={() => navigate("/")}
             className="text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-xl border border-[var(--color-bone)] bg-white hover:bg-gray-50 text-[var(--color-bark)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             title="Xem giao diện người thuê (có thể quay lại cổng vận hành bất cứ lúc nào)"
           >

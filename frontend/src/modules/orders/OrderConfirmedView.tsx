@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { useOrderConfirmed } from "./orderConfirmed/useOrderConfirmed";
 import { OrderConfirmedQrBox } from "./orderConfirmed/OrderConfirmedQrBox";
 import { OrderConfirmedItemsAndReceipt } from "./orderConfirmed/OrderConfirmedItemsAndReceipt";
@@ -8,6 +9,7 @@ import { OrderConfirmedItemsAndReceipt } from "./orderConfirmed/OrderConfirmedIt
 export function OrderConfirmedView() {
   const vm = useOrderConfirmed();
   const { app, order, paid, cancelled, expired, seconds, latestPayment, displayOrderCode, totalAmount } = vm;
+  const navigate = useNavigate();
 
   if (!order) {
     return (
@@ -28,7 +30,7 @@ export function OrderConfirmedView() {
           )}
           <button
             type="button"
-            onClick={() => app.setPage("my-orders")}
+            onClick={() => navigate("/orders")}
             className="btn btn-secondary btn-md btn-full"
           >
             Quản lý danh sách đơn thuê của tôi →
@@ -241,7 +243,7 @@ export function OrderConfirmedView() {
           )}
 
           <button
-            onClick={() => app.setPage("my-orders")}
+            onClick={() => navigate("/orders")}
             className="btn btn-secondary btn-md btn-full mt-3 cp-confirmed-orders-btn"
           >
             Quản lý danh sách đơn thuê của tôi →

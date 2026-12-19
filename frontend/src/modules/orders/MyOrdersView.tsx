@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import Pagination from "../../components/ui/Pagination";
 import { usePagination } from "../../hooks/usePagination";
 import { MyOrdersModals } from "./MyOrdersModals";
@@ -11,6 +12,7 @@ import { OrderDetailPanel } from "./orders/OrderDetailPanel";
 export function MyOrdersView() {
   const vm = useMyOrders();
   const { app, detail } = vm;
+  const navigate = useNavigate();
   const paging = usePagination(vm.myOrders, 5);
   const holdMinutes = app.policies?.holdMinutes ?? 15;
 
@@ -95,7 +97,7 @@ export function MyOrdersView() {
                   onSelect={(id) => void vm.handleSelectOrder(id)}
                   onContinuePayment={(id) => {
                     app.setNewOrderId(id);
-                    app.setPage("order-confirmed");
+                    navigate("/order-confirmed");
                   }}
                 />
               ))}
@@ -132,7 +134,7 @@ export function MyOrdersView() {
             }}
             onPayNow={(id) => {
               app.setNewOrderId(id);
-              app.setPage("order-confirmed");
+              navigate("/order-confirmed");
             }}
             onViewRecord={vm.setViewingRecord}
             onExtraPay={vm.handleExtraPay}
@@ -141,13 +143,13 @@ export function MyOrdersView() {
               sessionStorage.setItem("geargo_profile_section", "reviews");
               sessionStorage.setItem("geargo_review_order_id", String(detail.backendId ?? detail.id));
               vm.setSelected(null);
-              app.setPage("profile");
+              navigate("/profile");
             }}
             onGoToProfile={() => {
               sessionStorage.setItem("geargo_profile_section", "reviews");
               sessionStorage.setItem("geargo_review_order_id", String(detail.backendId ?? detail.id));
               vm.setSelected(null);
-              app.setPage("profile");
+              navigate("/profile");
             }}
             onOpenCancel={vm.handleOpenCancel}
           />

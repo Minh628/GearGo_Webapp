@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { useNavigate } from "react-router";
 import type { AppState } from "../../../context/AppContext";
 import { fmt } from "../../../store";
 import { resolveAssetUrl } from "../../../utils/formatters";
@@ -42,6 +43,7 @@ function resolveCategoryVisual(name: string, fallbackDesc?: string): { image: st
  * Khối Danh mục phổ biến và Sản phẩm nổi bật trên trang chủ.
  */
 export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCategoriesFeaturedProps) {
+  const navigate = useNavigate();
   // Ưu tiên danh mục thật đang hoạt động từ app.categories (Backend/Seed), fallback sang LANDING_CATEGORIES
   const activeCategories = app.categories.filter((c) => c.status === "active");
   const displayCategories =
@@ -66,7 +68,7 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
 
   const handleOpenCategory = (catName: string) => {
     sessionStorage.setItem("geargo_catalog_category", catName);
-    app.setPage("products");
+    navigate("/products");
   };
 
   const scrollCategories = (dir: -1 | 1) => {
@@ -135,7 +137,7 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
             <span className="lp-section-eyebrow lp-section-eyebrow--moss">Lựa chọn hàng đầu</span>
             <h2 className="lp-section-title lp-section-title--featured">Sản phẩm nổi bật</h2>
           </div>
-          <button onClick={() => app.setPage("products")} className="lp-featured-link">
+          <button onClick={() => navigate("/products")} className="lp-featured-link">
             Xem tất cả {app.products.length} sản phẩm →
           </button>
         </div>

@@ -7,17 +7,8 @@ import type {
   ImportReceiptAdjustment,
 } from "../store";
 
-export type Page =
-  | "landing" | "products" | "product-detail"
-  | "cart" | "checkout" | "order-confirmed" | "my-orders"
-  | "profile"
-  | "ai-advisor"
-  | "login" | "staff-login" | "register" | "forgot-password" | "auth"
-  | "workspace" | "staff" | "admin";
-
 export interface AppState {
   role: Role;
-  page: Page;
   selectedProductId: string | null;
   categories: Category[];
   products: Product[];
@@ -47,7 +38,6 @@ export interface AppState {
   appliedPromoCode: string;
   // actions
   setRole: (r: Role) => void;
-  setPage: (p: Page) => void;
   setSelectedProduct: (id: string) => void;
   setPickupDate: (d: string) => void;
   setReturnDate: (d: string) => void;

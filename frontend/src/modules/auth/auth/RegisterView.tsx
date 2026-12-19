@@ -1,4 +1,5 @@
-﻿import { useState } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 import { useApp } from "../../../App";
 import Icon from "../../../components/Icon";
 import { ApiError, isRealApiEnabled } from "../../../services/apiClient";
@@ -6,6 +7,7 @@ import { authApi } from "../../../services/api/authApi";
 // ─── Đăng ký tài khoản (RegisterView) ──────────────────────────────────────────
 export function RegisterView() {
   const app = useApp();
+  const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", email: "", phone: "", pass: "", confirm: "", agree: false });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [success, setSuccess] = useState(false);
@@ -148,7 +150,7 @@ export function RegisterView() {
               </button>
               <button
                 type="button"
-                onClick={() => app.setPage("login")}
+                onClick={() => navigate("/login")}
                 className="btn btn-secondary btn-md btn-full"
               >
                 Quay về trang đăng nhập
@@ -242,7 +244,7 @@ export function RegisterView() {
               Đã có tài khoản?{" "}
               <button
                 type="button"
-                onClick={() => app.setPage("login")}
+                onClick={() => navigate("/login")}
                 className="auth-link"
               >
                 Đăng nhập

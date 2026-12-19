@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { useNavigate } from "react-router";
 import { useApp } from "../../../../context/AppContext";
 import { isRealApiEnabled } from "../../../../services/apiClient";
 import { authApi } from "../../../../services/api/authApi";
@@ -10,6 +11,7 @@ export type ForgotStep = "input" | "otp" | "reset" | "success";
  */
 export function useForgotPassword() {
   const app = useApp();
+  const navigate = useNavigate();
   const [step, setStep] = useState<ForgotStep>("input");
   const [contact, setContact] = useState("");
   const [otp, setOtp] = useState("");
@@ -193,6 +195,6 @@ export function useForgotPassword() {
     handleResendOtp,
     handleVerifyOtp,
     handleResetPassword,
-    goToLogin: () => app.setPage("login"),
+    goToLogin: () => navigate("/login"),
   };
 }

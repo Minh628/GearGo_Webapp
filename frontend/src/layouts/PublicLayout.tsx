@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { createPortal } from "react-dom";
-import { useApp, type Page } from "../context/AppContext";
+import { NavLink, Outlet, useNavigate } from "react-router";
+import { useApp } from "../context/AppContext";
 import DemoRoleBanner from "./components/DemoRoleBanner";
 import PublicHeader from "./components/PublicHeader";
 import PublicFooter from "./components/PublicFooter";
@@ -9,14 +10,13 @@ import ConfirmModal from "../components/ui/ConfirmModal";
 import UserProfileModal from "../components/UserProfileModal";
 
 export interface PublicLayoutProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export default function PublicLayout({ children }: PublicLayoutProps) {
   const app = useApp();
+  const navigate = useNavigate();
   const {
-    page,
-    setPage,
     role,
     setRole,
     cart,
@@ -29,15 +29,15 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
   const [showUserProfileModal, setShowUserProfileModal] = useState(false);
 
   const customerNavigation = [
-    { label: "Thuê đồ", p: "products" as Page },
-    { label: "Cách thuê", p: "landing" as Page },
-    { label: "Tư vấn AI", p: "ai-advisor" as Page },
-    { label: "Đơn thuê", p: "my-orders" as Page },
-    { label: "Tài khoản", p: "profile" as Page },
+    { label: "Thuê đồ", to: "/products", end: false },
+    { label: "Cách thuê", to: "/", end: true },
+    { label: "Combo", to: "/combos", end: false },
+    { label: "Đơn thuê", to: "/orders", end: false },
+    { label: "Tài khoản", to: "/profile", end: false },
   ];
 
-  const navigateCustomer = (target: Page) => {
-    setPage(target);
+  const navigateCustomer = (to: string) => {
+    navigate(to);
     setMobileMenuOpen(false);
   };
 
@@ -98,18 +98,21 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
 
               <div className="flex flex-col gap-1 flex-1">
                 {customerNavigation.map((item) => (
-                  <button
+                  <NavLink
                     key={item.label}
-                    type="button"
-                    onClick={() => navigateCustomer(item.p)}
-                    className={`w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
-                      page === item.p
-                        ? "bg-[var(--color-parchment)] text-[var(--color-forest)] font-bold"
-                        : "text-[var(--color-bark)] hover:bg-gray-50"
-                    }`}
+                    to={item.to}
+                    end={item.end}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors no-underline ${
+                        isActive
+                          ? "bg-[var(--color-parchment)] text-[var(--color-forest)] font-bold"
+                          : "text-[var(--color-bark)] hover:bg-gray-50"
+                      }`
+                    }
                   >
                     {item.label}
-                  </button>
+                  </NavLink>
                 ))}
 
                 <div className="h-px bg-[var(--color-bone)] my-2" />
@@ -117,7 +120,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                 {totalCartQty > 0 && (
                   <button
                     type="button"
-                    onClick={() => navigateCustomer("cart")}
+                    onClick={() => navigateCustomer("/cart")}
                     className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-50 text-[var(--color-bark)] text-xs font-bold border border-amber-200 cursor-pointer"
                   >
                     <span className="flex items-center gap-2">
@@ -132,7 +135,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                 {currentUser && (currentUser.role === "admin" || currentUser.role === "staff") && (
                   <button
                     type="button"
-                    onClick={() => navigateCustomer("workspace")}
+                    onClick={() => navigateCustomer("/staff")}
                     className="w-full mt-2 py-2.5 rounded-xl bg-amber-300 text-[#11231B] text-xs font-bold border border-amber-400 cursor-pointer"
                   >
                     Về cổng vận hành (/staff)
@@ -142,7 +145,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                 {!currentUser ? (
                   <button
                     type="button"
-                    onClick={() => navigateCustomer("login")}
+                    onClick={() => navigateCustomer("/login")}
                     className="w-full mt-2 py-2.5 rounded-xl bg-[var(--color-forest)] text-white text-xs font-bold cursor-pointer"
                   >
                     Đăng nhập tài khoản
@@ -191,7 +194,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
 
       {/* 4. Page Main Content — min-w-0 ngăn flex column cho phép nội dung con kéo giãn chiều ngang trên mobile */}
       <main className="flex-1 flex flex-col min-w-0">
-        {children}
+        {children ?? <Outlet />}
       </main>
 
       {/* 5. Public Footer */}

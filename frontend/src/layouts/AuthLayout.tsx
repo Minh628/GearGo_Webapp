@@ -1,21 +1,19 @@
 import React from "react";
-import { useApp } from "../context/AppContext";
+import { Link, Outlet } from "react-router";
 import Icon from "../components/Icon";
 
 export interface AuthLayoutProps {
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }
 
 export default function AuthLayout({ children }: AuthLayoutProps) {
-  const { setPage } = useApp();
-
   return (
     <div className="min-h-screen flex flex-col justify-between bg-gradient-to-br from-[#163528] via-[#10291F] to-[#0A1A13] text-white p-4 sm:p-6 font-[family-name:var(--font-body)]">
       {/* Top Header */}
       <div className="max-w-6xl w-full mx-auto flex items-center justify-between py-2">
-        <button
-          onClick={() => setPage("landing")}
-          className="flex items-center gap-2.5 bg-transparent border-0 cursor-pointer text-left"
+        <Link
+          to="/"
+          className="flex items-center gap-2.5 text-left no-underline"
         >
           <div className="w-9 h-9 rounded-xl bg-[var(--color-amber)] text-white flex items-center justify-center shadow-lg">
             <Icon name="tent" size={20} />
@@ -28,20 +26,20 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
               Outdoor Equipment
             </div>
           </div>
-        </button>
+        </Link>
 
-        <button
-          onClick={() => setPage("landing")}
-          className="flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors cursor-pointer"
+        <Link
+          to="/"
+          className="flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors no-underline"
         >
           <span>← Về trang chủ</span>
-        </button>
+        </Link>
       </div>
 
       {/* Main Form Center Slot */}
       <main className="flex-1 flex items-center justify-center py-8">
         <div className="w-full max-w-md">
-          {children}
+          {children ?? <Outlet />}
         </div>
       </main>
 

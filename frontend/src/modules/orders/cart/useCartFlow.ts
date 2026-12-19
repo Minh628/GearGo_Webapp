@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router";
 import { useApp } from "../../../context/AppContext";
 import { rentalCartApi, type GioThueBackend } from "../../../services/api";
 import { toIsoDateTime } from "../customerUtils";
@@ -15,6 +16,7 @@ export interface CartAvailabilityInfo {
  */
 export function useCartFlow() {
   const app = useApp();
+  const navigate = useNavigate();
   const [promoCode, setPromoCode] = useState(app.appliedPromoCode);
   const [promoApplied, setPromoApplied] = useState(Boolean(app.appliedPromoCode));
   const [promoError, setPromoError] = useState("");
@@ -254,7 +256,7 @@ export function useCartFlow() {
       return;
     }
     if (hasStockError || !datesValid) return;
-    app.setPage("checkout");
+    navigate("/checkout");
   };
 
   return {

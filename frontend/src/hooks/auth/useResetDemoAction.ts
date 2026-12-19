@@ -1,5 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
-import type { Page } from "../../context";
+import type { NavigateFunction } from "react-router";
 import {
   INITIAL_AUDIT_LOGS,
   INITIAL_CATEGORIES,
@@ -41,7 +41,7 @@ import { LEGACY_STORAGE_KEY, STORAGE_KEY } from "../appStateStorage";
 
 export interface ResetDemoParams {
   setRole: Dispatch<SetStateAction<Role>>;
-  setPage: Dispatch<SetStateAction<Page>>;
+  navigate: NavigateFunction;
   setCurrentUser: Dispatch<SetStateAction<any>>;
   setStaffAccounts: Dispatch<SetStateAction<StaffAccount[]>>;
   setCustomers: Dispatch<SetStateAction<CustomerAccount[]>>;
@@ -130,7 +130,7 @@ export function useResetDemoAction(p: ResetDemoParams) {
     p.setReturnDate("");
     p.setNewOrderId(null);
     p.setAppliedPromoCode("");
-    p.setPage("landing");
+    p.navigate("/", { replace: true });
     p.setRole("customer");
   };
 
