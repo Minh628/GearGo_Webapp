@@ -59,11 +59,13 @@ export function mapEquipmentStatusToBackend(status: EquipmentStatus): string {
 }
 
 export function mapDanhMucToCategory(dm: DanhMucBackend): Category {
+  const resolvedImage = resolveAssetUrl(dm.hinhAnh);
   return {
     id: String(dm.maDanhMuc),
     parentId: dm.maDanhMucCha != null ? String(dm.maDanhMucCha) : null,
     name: dm.tenDanhMuc,
     description: dm.moTa ?? "",
+    image: resolvedImage || undefined,
     displayOrder: dm.thuTuHienThi ?? 0,
     status: dm.trangThai === "TamAn" ? "inactive" : "active",
   };
@@ -135,7 +137,8 @@ export function mapSanPhamToProduct(sp: SanPhamBackend, categories: Category[] =
     : sp.hinhAnhChinh
       ? [sp.hinhAnhChinh]
       : [FALLBACK_PRODUCT_IMAGE];
-  const images = rawImages.map((u) => resolveAssetUrl(u) || u);
+  const resolvedList = rawImages.map((u) => resolveAssetUrl(u)).filter(Boolean);
+  const images = resolvedList.length > 0 ? resolvedList : [FALLBACK_PRODUCT_IMAGE];
   const normalizedStatus = normalizeTrangThaiKinhDoanh(sp.trangThaiKinhDoanh);
 
   return {

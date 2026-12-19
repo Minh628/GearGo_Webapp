@@ -2,7 +2,7 @@ import { apiClient } from "../apiClient";
 import { unwrapResult } from "./apiHelpers";
 import { readFileAsDataUrl, validateImageFile } from "../../utils/errorAndFileHelpers";
 
-export type UploadFolder = "avatars" | "reviews" | "evidence" | "maintenance" | "inventory" | "general";
+export type UploadFolder = "avatars" | "reviews" | "evidence" | "maintenance" | "inventory" | "categories" | "general";
 
 /**
  * Tải một tệp hình ảnh lên máy chủ (/api/tep-tin/upload) và trả về đường dẫn tương đối (/uploads/...).

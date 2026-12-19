@@ -9,6 +9,7 @@ namespace GearGo.Models.DTOs.Admin
         [Required] public string TenDanhMuc { get; set; } = string.Empty;
         public long? MaDanhMucCha { get; set; }
         public string? MoTa { get; set; }
+        [MaxLength(500)] public string? HinhAnh { get; set; }
         public int ThuTuHienThi { get; set; }
         public string TrangThai { get; set; } = "HienThi";
     }

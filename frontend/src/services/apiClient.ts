@@ -13,14 +13,22 @@ export const TOKEN_KEY = "geargo-token";
 
 /**
  * Ghép API_BASE cho các đường dẫn tài nguyên tương đối từ Backend (/uploads/...) để tránh 404 trên Vite dev server.
+ * Chặn các giao thức nguy hiểm (javascript:, data:, vbscript:, file:) trước khi trả ra <img src>.
  */
 export function resolveAssetUrl(url: string | undefined | null): string {
   if (!url) return "";
-  // Chỉ ghép API_BASE cho /uploads/ (file trên Backend); /images/ là static asset của Frontend (public/images)
-  if (url.startsWith("/uploads/")) {
-    return API_BASE ? `${API_BASE}${url}` : url;
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+  const compact = trimmed.replace(/[\u0000-\u001F\s]+/g, "");
+  if (/^(javascript|data|vbscript|file):/i.test(compact)) return "";
+  if (trimmed.startsWith("frontend/public/images/")) {
+    return "/" + trimmed.slice("frontend/public/".length);
   }
-  return url;
+  // Chỉ ghép API_BASE cho /uploads/ (file trên Backend); /images/ là static asset của Frontend (public/images)
+  if (trimmed.startsWith("/uploads/")) {
+    return API_BASE ? `${API_BASE}${trimmed}` : trimmed;
+  }
+  return trimmed;
 }
 
 /**

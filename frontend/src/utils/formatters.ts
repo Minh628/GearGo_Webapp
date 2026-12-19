@@ -2,26 +2,37 @@
 
 /**
  * Ghép API_BASE cho đường dẫn ảnh tương đối (/uploads/...) để không bị 404 trên Vite dev server.
+ * Chặn tuyệt đối các giao thức nguy hiểm (javascript:, data:, vbscript:, file:) trước khi gán vào <img src>.
  */
 export function resolveAssetUrl(url: string | undefined | null): string {
   if (!url) return "";
+  const trimmed = url.trim();
+  if (!trimmed) return "";
+  // Loại bỏ ký tự điều khiển ẩn trước khi kiểm tra scheme để chống bypass (VD: "java\tscript:").
+  const compact = trimmed.replace(/[\u0000-\u001F\s]+/g, "");
+  if (/^(javascript|data|vbscript|file):/i.test(compact)) return "";
+  // Phòng vệ thêm trường hợp dữ liệu cũ còn prefix frontend/public/images/...
+  if (trimmed.startsWith("frontend/public/images/")) {
+    return "/" + trimmed.slice("frontend/public/".length);
+  }
   // Chỉ ghép API_BASE cho /uploads/ (file trên Backend); /images/ là static asset của Frontend (public/images)
-  if (url.startsWith("/uploads/")) {
+  if (trimmed.startsWith("/uploads/")) {
     const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
     const normalized = (env.VITE_API_BASE_URL ?? env.VITE_API_URL ?? "").replace(/\/+$/, "");
-    return normalized ? `${normalized}${url}` : url;
+    return normalized ? `${normalized}${trimmed}` : trimmed;
   }
-  return url;
+  return trimmed;
 }
 
 /**
- * Chuẩn hóa URL đã ghép API_BASE về dạng tương đối (/uploads/...) trước khi gửi lại Backend.
+ * Chuẩn hóa URL đã ghép API_BASE về dạng tương đối (/uploads/... hoặc /images/...) trước khi gửi lại Backend.
  */
 export function toRelativeAssetUrl(url: string): string {
   const trimmed = url.trim();
-  const envBase = (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_API_URL ?? "";
+  const env = (import.meta as unknown as { env?: Record<string, string | undefined> }).env ?? {};
+  const envBase = env.VITE_API_BASE_URL ?? env.VITE_API_URL ?? "";
   const normalized = envBase.replace(/\/+$/, "");
-  if (normalized && trimmed.startsWith(`${normalized}/uploads/`)) {
+  if (normalized && (trimmed.startsWith(`${normalized}/uploads/`) || trimmed.startsWith(`${normalized}/images/`))) {
     return trimmed.slice(normalized.length);
   }
   return trimmed;

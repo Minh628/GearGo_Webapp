@@ -376,9 +376,17 @@ else
 
  app.UseMiddleware<GearGo.Middleware.ExceptionHandlingMiddleware>();
 
-// RC-1 / [SP-03]: phục vụ ảnh upload sản phẩm tại /uploads/san-pham/*
-// Thiếu UseStaticFiles() làm mọi ảnh sản phẩm trả 404 ở Real API.
-app.UseStaticFiles();
+// RC-1 / [SP-03] + [SEC-07]: phục vụ ảnh upload tại /uploads/* kèm X-Content-Type-Options: nosniff chống MIME sniffing.
+app.UseStaticFiles(new StaticFileOptions
+{
+    OnPrepareResponse = ctx =>
+    {
+        if (ctx.Context.Request.Path.StartsWithSegments("/uploads", StringComparison.OrdinalIgnoreCase))
+        {
+            ctx.Context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+        }
+    }
+});
 
 // CORS phải đặt trước Authentication & Authorization
 app.UseCors("ReactApp");

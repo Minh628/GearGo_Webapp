@@ -5,6 +5,7 @@ import { isRealApiEnabled } from "../../services/apiClient";
 import { catalogApi } from "../../services/api/catalogApi";
 
 import { fmt, type Category } from "../../store";
+import { resolveAssetUrl } from "../../utils/formatters";
 import Icon from "../../components/Icon";
 
 import { CategoryForm } from "./forms/CategoryForm";
@@ -21,6 +22,7 @@ export function CategoriesTab({ app }: { app: ReturnType<typeof useApp> }) {
   const [togglingId, setTogglingId] = useState<string | null>(null);
   // [DM-02] Hỗ trợ nút Xóa danh mục (UC48 / UC6.4)
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
   const catData = [...app.categories]
     .sort((a, b) => a.displayOrder - b.displayOrder)
     .filter((category) => {
@@ -77,11 +79,24 @@ export function CategoriesTab({ app }: { app: ReturnType<typeof useApp> }) {
       <div className="adm-cat-grid">
         {paging.pagedItems.map((c) => {
           const avail = c.equipment.filter((e) => e.equipmentStatus === "Sẵn sàng").length;
+          const catImageUrl = resolveAssetUrl(c.category.image);
+          const showThumb = Boolean(catImageUrl) && !brokenImages[`${c.category.id}:${catImageUrl}`];
           return (
             /* Làm mờ thẻ danh mục khi đang ở trạng thái tạm ẩn */
             <div key={c.category.id} className={`adm-cat-card ${c.category.status === "inactive" ? "is-inactive" : ""}`}>
               <div className="adm-cat-banner">
-                <span className="adm-cat-icon"><Icon name="tag" size={22} /></span>
+                {showThumb ? (
+                  <img
+                    src={catImageUrl}
+                    alt={c.category.name}
+                    className="adm-cat-thumb"
+                    onError={() =>
+                      setBrokenImages((prev) => ({ ...prev, [`${c.category.id}:${catImageUrl}`]: true }))
+                    }
+                  />
+                ) : (
+                  <span className="adm-cat-icon"><Icon name="tag" size={22} /></span>
+                )}
                 <div>
                   <div className="adm-cat-name">{c.category.name}</div>
                   <div className="adm-cat-meta">{c.products.length} sản phẩm · {c.equipment.length} thiết bị</div>

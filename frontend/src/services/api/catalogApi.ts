@@ -1,15 +1,17 @@
-﻿/**
+/**
  * catalogApi.ts - Quản trị Danh mục và Sản phẩm (WP-M06: UC44 - UC53 / UC6.1 - UC6.8)
  * Kết nối trực tiếp tới ASP.NET Core Backend qua apiClient.
  */
 
 import { apiClient } from "../apiClient";
+import { uploadImageFile } from "./uploadApi";
 
 export interface DanhMucBackend {
   maDanhMuc: number;
   tenDanhMuc: string;
   maDanhMucCha?: number | null;
   moTa?: string;
+  hinhAnh?: string | null;
   thuTuHienThi: number;
   trangThai: string; // "HienThi" | "TamAn"
   danhMucCon?: DanhMucBackend[];
@@ -19,6 +21,7 @@ export interface TaoDanhMucDto {
   tenDanhMuc: string;
   maDanhMucCha?: number | null;
   moTa?: string;
+  hinhAnh?: string | null;
   thuTuHienThi?: number;
   trangThai?: string;
 }
@@ -103,6 +106,7 @@ export const catalogApi = {
       tenDanhMuc: dto.tenDanhMuc,
       maDanhMucCha: dto.maDanhMucCha ?? null,
       moTa: dto.moTa ?? "",
+      hinhAnh: dto.hinhAnh?.trim() ? dto.hinhAnh.trim() : null,
       thuTuHienThi: dto.thuTuHienThi ?? 0,
       trangThai: dto.trangThai ?? "HienThi",
     });
@@ -114,10 +118,18 @@ export const catalogApi = {
       tenDanhMuc: dto.tenDanhMuc,
       maDanhMucCha: dto.maDanhMucCha ?? null,
       moTa: dto.moTa ?? "",
+      hinhAnh: dto.hinhAnh?.trim() ? dto.hinhAnh.trim() : null,
       thuTuHienThi: dto.thuTuHienThi ?? 0,
       trangThai: dto.trangThai ?? "HienThi",
     });
     return res.data;
+  },
+
+  /**
+   * Tải ảnh đại diện danh mục lên máy chủ (yêu cầu quyền DanhMuc.Quan, SEC-06).
+   */
+  async uploadCategoryImage(file: File): Promise<string> {
+    return uploadImageFile(file, "categories");
   },
 
   async adminDoiTrangThaiDanhMuc(id: number, trangThaiMoi: "HienThi" | "TamAn" | string): Promise<{ message: string }> {

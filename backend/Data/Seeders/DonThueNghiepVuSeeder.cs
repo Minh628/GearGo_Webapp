@@ -237,7 +237,7 @@ internal static class DonThueNghiepVuSeeder
             {
                 MaChiTietDon = ctd1.MaChiTietDon, SoSao = 5,
                 NoiDung = "Lều rất tốt, chống gió chống mưa tuyệt vời, đầy đủ phụ kiện!",
-                DanhSachAnh = "[\"https://storage.geargo.vn/reviews/tent_camp.jpg\"]",
+                DanhSachAnh = "[\"/images/categories/tent.jpg\"]",
                 NgayTao = DateTime.UtcNow, TrangThaiHienThi = "HienThi"
             });
             await context.SaveChangesAsync();

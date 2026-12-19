@@ -5,6 +5,7 @@ export interface Category {
   parentId: string | null;
   name: string;
   description: string;
+  image?: string;
   displayOrder: number;
   status: "active" | "inactive";
 }

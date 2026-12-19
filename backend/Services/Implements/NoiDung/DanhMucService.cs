@@ -21,7 +21,7 @@ public class DanhMucService : IDanhMucService
 
         var dict = tatCa.ToDictionary(d => d.MaDanhMuc, d => new DanhMucResponse
         {
-            MaDanhMuc = d.MaDanhMuc, TenDanhMuc = d.TenDanhMuc, MoTa = d.MoTa,
+            MaDanhMuc = d.MaDanhMuc, TenDanhMuc = d.TenDanhMuc, MoTa = d.MoTa, HinhAnh = d.HinhAnh,
             ThuTuHienThi = d.ThuTuHienThi, MaDanhMucCha = d.MaDanhMucCha, DanhMucCon = new()
         });
 
@@ -54,7 +54,7 @@ public class DanhMucService : IDanhMucService
 
         return Result<DanhMucResponse>.Ok(new DanhMucResponse
         {
-            MaDanhMuc = d.MaDanhMuc, TenDanhMuc = d.TenDanhMuc, MoTa = d.MoTa,
+            MaDanhMuc = d.MaDanhMuc, TenDanhMuc = d.TenDanhMuc, MoTa = d.MoTa, HinhAnh = d.HinhAnh,
             ThuTuHienThi = d.ThuTuHienThi, MaDanhMucCha = d.MaDanhMucCha
         });
     }

@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import type { AppState } from "../../../context/AppContext";
 import { fmt } from "../../../store";
+import { resolveAssetUrl } from "../../../utils/formatters";
 import { LANDING_CATEGORIES } from "./landingData";
 
 interface LandingCategoriesFeaturedProps {
@@ -47,10 +48,12 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
     activeCategories.length > 0
       ? activeCategories.map((c) => {
           const visual = resolveCategoryVisual(c.name, c.description);
+          // Ưu tiên ảnh thật từ DB (DANH_MUC_SAN_PHAM.hinh_anh); chỉ fallback theo tên khi rỗng.
+          const dbImage = resolveAssetUrl(c.image);
           const count = app.products.filter(
             (p) => p.categoryId === c.id || p.category.toLowerCase() === c.name.toLowerCase()
           ).length;
-          return { name: c.name, subtitle: visual.subtitle, image: visual.image, count };
+          return { name: c.name, subtitle: visual.subtitle, image: dbImage || visual.image, count };
         })
       : LANDING_CATEGORIES.map((cat) => ({
           name: cat.name,

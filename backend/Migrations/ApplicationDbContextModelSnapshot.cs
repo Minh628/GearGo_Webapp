@@ -480,6 +480,11 @@ namespace GearGo.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("MaDanhMuc"));
 
+                    b.Property<string>("HinhAnh")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)")
+                        .HasColumnName("hinh_anh");
+
                     b.Property<long?>("MaDanhMucCha")
                         .HasColumnType("bigint")
                         .HasColumnName("ma_danh_muc_cha");

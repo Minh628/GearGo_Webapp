@@ -23,10 +23,10 @@ internal static class DanhMucSanPhamSeeder
 {
     public static async Task<SeedCatalog> SeedAsync(ApplicationDbContext context, NhanVien nhanVien1)
     {
-        var dmLeu = await EnsureDanhMucAsync(context, "Lều & Bạt dã ngoại", "Lều cắm trại 2-6 người, tăng che mưa nắng, bạt trải dã ngoại cao cấp.", 1);
-        var dmBep = await EnsureDanhMucAsync(context, "Bếp & Dụng cụ nấu nướng", "Bếp ga dã ngoại gấp gọn, bộ nồi nhôm Anodized, bình giữ nhiệt.", 2);
-        var dmBanGhe = await EnsureDanhMucAsync(context, "Bàn ghế & Đèn cắm trại", "Bàn cuộn nhôm, ghế xếp Kermit, đèn LED vintage dã ngoại.", 3);
-        var dmSleep = await EnsureDanhMucAsync(context, "Túi ngủ & Đệm hơi", "Túi ngủ lông vũ mùa đông, đệm tự bơm hơi cách nhiệt", 4);
+        var dmLeu = await EnsureDanhMucAsync(context, "Lều & Bạt dã ngoại", "Lều cắm trại 2-6 người, tăng che mưa nắng, bạt trải dã ngoại cao cấp.", 1, "/images/categories/tent.jpg");
+        var dmBep = await EnsureDanhMucAsync(context, "Bếp & Dụng cụ nấu nướng", "Bếp ga dã ngoại gấp gọn, bộ nồi nhôm Anodized, bình giữ nhiệt.", 2, "/images/categories/cooking.jpg");
+        var dmBanGhe = await EnsureDanhMucAsync(context, "Bàn ghế & Đèn cắm trại", "Bàn cuộn nhôm, ghế xếp Kermit, đèn LED vintage dã ngoại.", 3, "/images/categories/lantern.jpg");
+        var dmSleep = await EnsureDanhMucAsync(context, "Túi ngủ & Đệm hơi", "Túi ngủ lông vũ mùa đông, đệm tự bơm hơi cách nhiệt", 4, "/images/categories/sleeping.jpg");
         await context.SaveChangesAsync();
 
         var spLeu4 = await EnsureSanPhamAsync(context, dmLeu.MaDanhMuc, "SP-LEU-001", "Lều Cắm Trại 4 Người Naturehike P-Series",
@@ -71,12 +71,19 @@ internal static class DanhMucSanPhamSeeder
         return new SeedCatalog(dmLeu, spLeu4, spBepGa, spDen, spTui, tbLeu1, tbLeu2, tbBep1, tbHong, tbDen1, tbTui1);
     }
 
-    private static async Task<DanhMucSanPham> EnsureDanhMucAsync(ApplicationDbContext context, string ten, string moTa, int thuTu)
+    private static async Task<DanhMucSanPham> EnsureDanhMucAsync(
+        ApplicationDbContext context, string ten, string moTa, int thuTu, string hinhAnh)
     {
         var dm = await context.DanhMucSanPhams.FirstOrDefaultAsync(d => d.TenDanhMuc == ten);
-        if (dm != null) return dm;
+        if (dm != null)
+        {
+            // Backfill ảnh mặc định cho DB đã tồn tại trước khi thêm cột hinh_anh (chỉ ghi khi đang rỗng).
+            if (string.IsNullOrWhiteSpace(dm.HinhAnh))
+                dm.HinhAnh = hinhAnh;
+            return dm;
+        }
         // Dùng chuẩn "HienThi" để đồng bộ với bộ lọc công khai của DanhMucService và SanPhamService
-        dm = new DanhMucSanPham { TenDanhMuc = ten, MoTa = moTa, ThuTuHienThi = thuTu, TrangThai = "HienThi" };
+        dm = new DanhMucSanPham { TenDanhMuc = ten, MoTa = moTa, HinhAnh = hinhAnh, ThuTuHienThi = thuTu, TrangThai = "HienThi" };
         context.DanhMucSanPhams.Add(dm);
         return dm;
     }

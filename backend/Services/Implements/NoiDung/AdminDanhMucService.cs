@@ -1,5 +1,6 @@
 using GearGo.Data;
 using GearGo.Exceptions;
+using GearGo.Helpers;
 using GearGo.Models.DTOs.Admin;
 using GearGo.Models.Entities;
 using GearGo.Services.Interfaces;
@@ -27,10 +28,18 @@ public class AdminDanhMucService : IAdminDanhMucService
         if (await _context.Set<DanhMucSanPham>().AnyAsync(d => d.MaDanhMucCha == req.MaDanhMucCha && d.TenDanhMuc == tenTrim))
             throw new XungDotDuLieuException("DANH_MUC_TRUNG_TEN", "Đã tồn tại danh mục cùng tên trong cấp cha này.");
 
+        // [TASK-01] Allowlist trạng thái, thứ tự hiển thị và URL ảnh danh mục ở tầng biên dịch vụ.
+        if (req.ThuTuHienThi < 0)
+            throw new DuLieuKhongHopLeException("THU_TU_KHONG_HOP_LE", "Thứ tự hiển thị phải lớn hơn hoặc bằng 0.");
+        if (req.TrangThai is not ("HienThi" or "TamAn"))
+            throw new DuLieuKhongHopLeException("TRANG_THAI_KHONG_HOP_LE", "Trạng thái danh mục không hợp lệ (chỉ chấp nhận HienThi hoặc TamAn).");
+        if (!ImageUrlValidator.TryNormalizeAndValidate(req.HinhAnh, out var hinhAnhHopLe, out var loiAnh))
+            throw new DuLieuKhongHopLeException("HINH_ANH_KHONG_HOP_LE", loiAnh);
+
         var danhMuc = new DanhMucSanPham
         {
             TenDanhMuc = tenTrim, MaDanhMucCha = req.MaDanhMucCha,
-            MoTa = req.MoTa, ThuTuHienThi = req.ThuTuHienThi, TrangThai = req.TrangThai
+            MoTa = req.MoTa, HinhAnh = hinhAnhHopLe, ThuTuHienThi = req.ThuTuHienThi, TrangThai = req.TrangThai
         };
         _context.Add(danhMuc);
         await _context.SaveChangesAsync();
@@ -51,9 +60,18 @@ public class AdminDanhMucService : IAdminDanhMucService
         if (await _context.Set<DanhMucSanPham>().AnyAsync(d => d.MaDanhMucCha == req.MaDanhMucCha && d.TenDanhMuc == tenTrim && d.MaDanhMuc != id))
             throw new XungDotDuLieuException("DANH_MUC_TRUNG_TEN", "Đã tồn tại danh mục cùng tên trong cấp cha này.");
 
+        // [TASK-01] Allowlist trạng thái, thứ tự hiển thị và URL ảnh danh mục trước khi ghi DB.
+        if (req.ThuTuHienThi < 0)
+            throw new DuLieuKhongHopLeException("THU_TU_KHONG_HOP_LE", "Thứ tự hiển thị phải lớn hơn hoặc bằng 0.");
+        if (req.TrangThai is not ("HienThi" or "TamAn"))
+            throw new DuLieuKhongHopLeException("TRANG_THAI_KHONG_HOP_LE", "Trạng thái danh mục không hợp lệ (chỉ chấp nhận HienThi hoặc TamAn).");
+        if (!ImageUrlValidator.TryNormalizeAndValidate(req.HinhAnh, out var hinhAnhHopLe, out var loiAnh))
+            throw new DuLieuKhongHopLeException("HINH_ANH_KHONG_HOP_LE", loiAnh);
+
         danhMuc.TenDanhMuc = tenTrim;
         danhMuc.MaDanhMucCha = req.MaDanhMucCha;
         danhMuc.MoTa = req.MoTa;
+        danhMuc.HinhAnh = hinhAnhHopLe;
         danhMuc.ThuTuHienThi = req.ThuTuHienThi;
         danhMuc.TrangThai = req.TrangThai;
 

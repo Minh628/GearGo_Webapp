@@ -1,3 +1,4 @@
+using GearGo.Exceptions;
 using GearGo.Models.DTOs.Admin;
 using GearGo.Models.DTOs.BaoTri;
 using GearGo.Models.DTOs.Kho;
@@ -63,5 +64,60 @@ public class PhanHe6_SanPhamThietBiKhoBaoTriTests
             new XacNhanBaoTriRequest { KetQuaKiemTra = "Đạt chuẩn sử dụng lại" },
             seed.AdminTk.MaTaiKhoan);
         Assert.True(nghiemThu.ThanhCong);
+    }
+
+    [Fact]
+    public async Task Task01_DanhMucHinhAnh_TaoCapNhatXoaVaChanUrlDocHai()
+    {
+        await using var db = TestDbFactory.CreateDb();
+        var adminDmSvc = new AdminDanhMucService(db);
+        var publicDmSvc = new DanhMucService(db);
+
+        // Chặn XSS/SSRF ở tầng Service khi tạo danh mục
+        var exCreate = await Assert.ThrowsAsync<DuLieuKhongHopLeException>(() =>
+            adminDmSvc.TaoMoiAsync(new TaoDanhMucRequest
+            {
+                TenDanhMuc = "Danh mục XSS",
+                HinhAnh = "javascript:alert(1)"
+            }));
+        Assert.Equal("HINH_ANH_KHONG_HOP_LE", exCreate.MaLoi);
+
+        // Tạo mới với đường dẫn upload nội bộ hợp lệ
+        var created = (GearGo.Models.Entities.DanhMucSanPham)await adminDmSvc.TaoMoiAsync(new TaoDanhMucRequest
+        {
+            TenDanhMuc = "Phụ kiện Glamping",
+            ThuTuHienThi = 10,
+            TrangThai = "HienThi",
+            HinhAnh = "  /uploads/categories/glamping.png  "
+        });
+        Assert.Equal("/uploads/categories/glamping.png", created.HinhAnh);
+
+        // Public DanhMucService trả đủ HinhAnh ở cả LayCayDanhMucAsync & LayChiTietAsync
+        var tree = await publicDmSvc.LayCayDanhMucAsync();
+        Assert.True(tree.ThanhCong);
+        Assert.Contains(tree.DuLieu!, d => d.MaDanhMuc == created.MaDanhMuc && d.HinhAnh == "/uploads/categories/glamping.png");
+
+        var detail = await publicDmSvc.LayChiTietAsync(created.MaDanhMuc);
+        Assert.True(detail.ThanhCong);
+        Assert.Equal("/uploads/categories/glamping.png", detail.DuLieu!.HinhAnh);
+
+        // Cập nhật sang HTTPS public hợp lệ, rồi xóa ảnh (chuỗi rỗng -> null)
+        var updated = (GearGo.Models.Entities.DanhMucSanPham)await adminDmSvc.CapNhatAsync(created.MaDanhMuc, new CapNhatDanhMucRequest
+        {
+            TenDanhMuc = "Phụ kiện Glamping",
+            ThuTuHienThi = 10,
+            TrangThai = "HienThi",
+            HinhAnh = "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600"
+        });
+        Assert.Equal("https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=600", updated.HinhAnh);
+
+        var cleared = (GearGo.Models.Entities.DanhMucSanPham)await adminDmSvc.CapNhatAsync(created.MaDanhMuc, new CapNhatDanhMucRequest
+        {
+            TenDanhMuc = "Phụ kiện Glamping",
+            ThuTuHienThi = 10,
+            TrangThai = "HienThi",
+            HinhAnh = "   "
+        });
+        Assert.Null(cleared.HinhAnh);
     }
 }

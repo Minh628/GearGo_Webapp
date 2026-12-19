@@ -21,3 +21,4 @@ Document/OOAD_Nhóm 12.docx
 .env
 backend/.env
 backend/wwwroot/images
+tests/evidence/videos/
