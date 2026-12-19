@@ -11,5 +11,6 @@ namespace GearGo.Services.Interfaces
         Task<GioThueResponse> DatThoiGianAsync(long maKhachHang, DatThoiGianRequest req);
         Task<GioThueResponse> ApMaKhuyenMaiAsync(long maKhachHang, ApKhuyenMaiRequest req);
         Task<GioThueResponse> BoMaKhuyenMaiAsync(long maKhachHang);
+        Task<GioThueResponse> ThemBoDoAsync(long maTaiKhoan, ThemBoDoRequest req, CancellationToken ct = default);
     }
 }

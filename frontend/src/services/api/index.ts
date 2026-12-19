@@ -4,7 +4,6 @@ export * from "./authApi";
 export * from "./profileApi";
 export * from "./staffApi";
 export * from "./catalogApi";
-export * from "./aiAdvisorApi";
 export * from "./rentalCartApi";
 export * from "./orderApi";
 export * from "./handoverApi";

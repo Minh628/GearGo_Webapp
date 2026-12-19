@@ -3,12 +3,52 @@ import { authHeaders, loginApi } from "../../helpers/auth.js";
 import { getFutureRentalDates } from "../../helpers/testData.js";
 
 /**
- * Deep test PH2 (Backend): Catalog, Khả dụng, Tư vấn AI.
- * (a) Negative / (b) Cross-screen / (c) RBAC (Tư vấn AI cấp quyền động) / (e) Idempotency.
+ * Deep test PH2 (Backend): Catalog, Khả dụng, xóa /api/tu-van/* và POST /api/gio-thue/them-bo-do.
+ * (a) Negative / (b) Cross-screen & Atomic Stock / (c) RBAC / (e) Conflict & Idempotency.
  */
 
-function deepSuffix(): string {
-  return `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+interface ProductSummary {
+  maSanPham: number;
+  soLuongKhaDung?: number;
+}
+
+async function clearCart(request: Parameters<typeof loginApi>[0], token: string) {
+  const res = await request.get("/api/gio-thue", { headers: authHeaders(token) });
+  if (!res.ok()) return;
+  const body = (await res.json()) as {
+    duLieu?: { chiTiet?: Array<{ maChiTietGio: number }> };
+    chiTiet?: Array<{ maChiTietGio: number }>;
+  };
+  const items = body.duLieu?.chiTiet ?? body.chiTiet ?? [];
+  for (const item of items) {
+    await request.delete(`/api/gio-thue/${item.maChiTietGio}`, { headers: authHeaders(token) });
+  }
+}
+
+async function getAvailableProduct(
+  request: Parameters<typeof loginApi>[0],
+  gioNhanIso: string,
+  gioTraIso: string,
+  minQty = 1
+): Promise<ProductSummary> {
+  const listRes = await request.get("/api/san-pham?soMoiTrang=30");
+  expect(listRes.ok()).toBeTruthy();
+  const listBody = (await listRes.json()) as { duLieu?: { items?: ProductSummary[] }; items?: ProductSummary[] };
+  const items = listBody.duLieu?.items ?? listBody.items ?? [];
+  expect(items.length).toBeGreaterThan(0);
+
+  for (const it of items) {
+    const detailRes = await request.get(
+      `/api/san-pham/${it.maSanPham}?gioNhan=${encodeURIComponent(gioNhanIso)}&gioTra=${encodeURIComponent(gioTraIso)}`
+    );
+    if (!detailRes.ok()) continue;
+    const detailBody = (await detailRes.json()) as { duLieu?: ProductSummary } & ProductSummary;
+    const prod = detailBody.duLieu ?? detailBody;
+    if ((prod.soLuongKhaDung ?? 0) >= minQty) {
+      return prod;
+    }
+  }
+  throw new Error(`Không tìm thấy sản phẩm nào còn ít nhất ${minQty} thiết bị khả dụng trong DB`);
 }
 
 test.describe("PH2 Deep Backend: Negative / Cross / RBAC / Recovery", () => {
@@ -57,13 +97,13 @@ test.describe("PH2 Deep Backend: Negative / Cross / RBAC / Recovery", () => {
     expect(res.ok()).toBeFalsy();
   });
 
-  test("(a) UC2.3 - Khoảng ngày ngược (gioTra < gioNhan) bị từ chối", async ({ request }) => {
-    const listBody = await (await request.get("/api/san-pham?soMoiTrang=5")).json() as {
-      duLieu?: { items?: Array<{ maSanPham: number }> };
-      items?: Array<{ maSanPham: number }>;
+  test("(a) UC2.3 - Khoảng ngày ngược (gioTra < gioNhan) bị từ chối hoặc xử lý an toàn", async ({ request }) => {
+    const listBody = (await (await request.get("/api/san-pham?soMoiTrang=5")).json()) as {
+      duLieu?: { items?: ProductSummary[] };
+      items?: ProductSummary[];
     };
     const items = listBody.duLieu?.items ?? listBody.items ?? [];
-    if (items.length === 0) test.skip(true, "Không có sản phẩm để test");
+    expect(items.length).toBeGreaterThan(0);
     const id = items[0].maSanPham;
 
     const now = new Date();
@@ -75,48 +115,58 @@ test.describe("PH2 Deep Backend: Negative / Cross / RBAC / Recovery", () => {
     const res = await request.get(
       `/api/san-pham/${id}?gioNhan=${encodeURIComponent(future.toISOString())}&gioTra=${encodeURIComponent(past.toISOString())}`
     );
-    // Phải xử lý gracefully, không 500
     expect(res.status()).toBeLessThan(500);
   });
 
-  test("(a) UC2.4 - Tư vấn AI không auth: BE xử lý graceful (public endpoint hoặc 401/403)", async ({ request }) => {
+  test("(a) TASK-02 - Endpoint cũ /api/tu-van/bo-do trả 404 cho cả guest và customer", async ({ request }) => {
     const { gioNhanIso, gioTraIso } = getFutureRentalDates(10, 2);
-    const res = await request.post("/api/tu-van/bo-do", {
-      data: { diemDen: "Đà Lạt", soNguoi: 2, gioNhan: gioNhanIso, gioTra: gioTraIso, nganSach: 1000000, loaiNganSach: "TienThue" },
-    });
-    // Endpoint có thể public (200/201), hoặc yêu cầu auth (401/403); miễn không 500
-    expect(res.status()).toBeLessThan(500);
-    expect([200, 201, 204, 400, 401, 403]).toContain(res.status());
+    const payload = { diemDen: "Đà Lạt", soNguoi: 2, gioNhan: gioNhanIso, gioTra: gioTraIso };
+
+    const guestRes = await request.post("/api/tu-van/bo-do", { data: payload });
+    expect(guestRes.status()).toBe(404);
+
+    const { token } = await loginApi(request, "customer2");
+    const custRes = await request.post("/api/tu-van/bo-do", { headers: authHeaders(token), data: payload });
+    expect(custRes.status()).toBe(404);
   });
 
-  test("(a) UC2.4 - Tư vấn AI với soNguoi âm / nganSach âm bị từ chối hoặc kẹp", async ({ request }) => {
+  test("(a) UC2.4 - POST /api/gio-thue/them-bo-do từ chối dữ liệu âm/rỗng/allowlist sai với 400", async ({ request }) => {
     const { token } = await loginApi(request, "customer2");
     const { gioNhanIso, gioTraIso } = getFutureRentalDates(10, 2);
-    const res = await request.post("/api/tu-van/bo-do", {
-      headers: authHeaders(token),
-      data: { diemDen: "Đà Lạt", soNguoi: -3, gioNhan: gioNhanIso, gioTra: gioTraIso, nganSach: -500, loaiNganSach: "TienThue" },
-    });
-    expect(res.status()).toBeLessThan(500);
-  });
 
-  test("(a) UC2.4 - Tư vấn AI thiếu gioNhan/gioTra: BE xử lý graceful (chấp nhận hoặc từ chối, không 500)", async ({ request }) => {
-    const { token } = await loginApi(request, "customer2");
-    const res = await request.post("/api/tu-van/bo-do", {
+    const negativeQty = await request.post("/api/gio-thue/them-bo-do", {
       headers: authHeaders(token),
-      data: { diemDen: "Đà Lạt", soNguoi: 2, nganSach: 1000000, loaiNganSach: "TienThue" },
+      data: { gioNhan: gioNhanIso, gioTra: gioTraIso, cacDong: [{ maSanPham: 1, soLuong: -2 }] },
     });
-    // BE có thể auto-fill ngày mặc định (200) hoặc trả 400/422; miễn không 500
-    expect(res.status()).toBeLessThan(500);
+    expect(negativeQty.status()).toBe(400);
+
+    const emptyLines = await request.post("/api/gio-thue/them-bo-do", {
+      headers: authHeaders(token),
+      data: { gioNhan: gioNhanIso, gioTra: gioTraIso, cacDong: [] },
+    });
+    expect(emptyLines.status()).toBe(400);
+
+    const badConflictMode = await request.post("/api/gio-thue/them-bo-do", {
+      headers: authHeaders(token),
+      data: { gioNhan: gioNhanIso, gioTra: gioTraIso, cacDong: [{ maSanPham: 1, soLuong: 1 }], xuLyXungDotLich: "DropTable" },
+    });
+    expect(badConflictMode.status()).toBe(400);
+
+    const reversedDates = await request.post("/api/gio-thue/them-bo-do", {
+      headers: authHeaders(token),
+      data: { gioNhan: gioTraIso, gioTra: gioNhanIso, cacDong: [{ maSanPham: 1, soLuong: 1 }] },
+    });
+    expect(reversedDates.status()).toBe(400);
   });
 
   // =========================
-  // (b) Cross-screen cascade
+  // (b) Cross-screen & Atomic stock check
   // =========================
 
   test("(b) UC2.1 → UC2.2 - Sản phẩm trong list cũng gọi detail được", async ({ request }) => {
-    const list = await (await request.get("/api/san-pham?soMoiTrang=5")).json() as {
-      duLieu?: { items?: Array<{ maSanPham: number }> };
-      items?: Array<{ maSanPham: number }>;
+    const list = (await (await request.get("/api/san-pham?soMoiTrang=5")).json()) as {
+      duLieu?: { items?: ProductSummary[] };
+      items?: ProductSummary[];
     };
     const items = list.duLieu?.items ?? list.items ?? [];
     expect(items.length).toBeGreaterThan(0);
@@ -127,12 +177,12 @@ test.describe("PH2 Deep Backend: Negative / Cross / RBAC / Recovery", () => {
   });
 
   test("(b) UC2.2 → UC2.3 - Chi tiết với khoảng ngày trả soLuongKhaDung phù hợp", async ({ request }) => {
-    const list = await (await request.get("/api/san-pham?soMoiTrang=3")).json() as {
-      duLieu?: { items?: Array<{ maSanPham: number }> };
-      items?: Array<{ maSanPham: number }>;
+    const list = (await (await request.get("/api/san-pham?soMoiTrang=3")).json()) as {
+      duLieu?: { items?: ProductSummary[] };
+      items?: ProductSummary[];
     };
     const items = list.duLieu?.items ?? list.items ?? [];
-    if (items.length === 0) test.skip(true, "Không có sản phẩm");
+    expect(items.length).toBeGreaterThan(0);
     const id = items[0].maSanPham;
 
     const { gioNhanIso, gioTraIso } = getFutureRentalDates(20, 2);
@@ -140,38 +190,42 @@ test.describe("PH2 Deep Backend: Negative / Cross / RBAC / Recovery", () => {
       `/api/san-pham/${id}?gioNhan=${encodeURIComponent(gioNhanIso)}&gioTra=${encodeURIComponent(gioTraIso)}`
     );
     expect(detail.ok()).toBeTruthy();
-    const body = await detail.json() as { duLieu?: { soLuongKhaDung?: number }; soLuongKhaDung?: number };
+    const body = (await detail.json()) as { duLieu?: { soLuongKhaDung?: number }; soLuongKhaDung?: number };
     const data = body.duLieu ?? body;
-    expect(typeof data.soLuongKhaDung === "number" || data.soLuongKhaDung === undefined).toBeTruthy();
+    expect(typeof data.soLuongKhaDung).toBe("number");
   });
 
-  test("(b) UC2.4 → UC2.4.2 - Combo AI có sản phẩm thực đưa vào giỏ OK", async ({ request }) => {
+  test("(b) UC2.4 - Vượt tồn kho (kể cả tách 2 dòng trùng maSanPham) trả 409 và không thêm dở dang", async ({ request }) => {
     const { token } = await loginApi(request, "customer2");
     const { gioNhanIso, gioTraIso } = getFutureRentalDates(18, 2);
+    await clearCart(request, token);
 
-    const aiRes = await request.post("/api/tu-van/bo-do", {
-      headers: authHeaders(token),
-      data: { diemDen: `Đà Lạt ${deepSuffix()}`, soNguoi: 2, gioNhan: gioNhanIso, gioTra: gioTraIso, nganSach: 2000000, loaiNganSach: "TienThue" },
-    });
-    expect(aiRes.ok()).toBeTruthy();
-    const body = await aiRes.json() as { duLieu?: { cacDong?: Array<{ maSanPham: number; soLuong: number }> }; cacDong?: Array<{ maSanPham: number; soLuong: number }> };
-    const data = body.duLieu ?? body;
-    const lines = (data.cacDong ?? []).filter((d) => d.maSanPham > 0);
+    const prod = await getAvailableProduct(request, gioNhanIso, gioTraIso, 1);
+    const overQty = Math.min(99, (prod.soLuongKhaDung ?? 1) + 5);
 
-    if (lines.length === 0) {
-      test.skip(true, "AI không trả line khả dụng — môi trường có thể thiếu seed");
-    }
-
-    const addRes = await request.post("/api/tu-van/bo-do/them-vao-gio", {
+    const conflictRes = await request.post("/api/gio-thue/them-bo-do", {
       headers: authHeaders(token),
       data: {
         gioNhan: gioNhanIso,
         gioTra: gioTraIso,
-        cacDong: [{ maSanPham: lines[0].maSanPham, soLuong: 1 }],
         xuLyXungDotLich: "ThayThe",
+        cacDong: [
+          { maSanPham: prod.maSanPham, soLuong: Math.max(1, Math.floor(overQty / 2)) },
+          { maSanPham: prod.maSanPham, soLuong: overQty - Math.max(1, Math.floor(overQty / 2)) + 1 },
+        ],
       },
     });
-    expect(addRes.status()).toBeLessThan(500);
+    expect(conflictRes.status()).toBe(409);
+
+    // Kiểm tra giỏ hàng vẫn trống, không thêm dở dang
+    const cartRes = await request.get("/api/gio-thue", { headers: authHeaders(token) });
+    expect(cartRes.ok()).toBeTruthy();
+    const cartBody = (await cartRes.json()) as {
+      duLieu?: { chiTiet?: unknown[] };
+      chiTiet?: unknown[];
+    };
+    const lines = cartBody.duLieu?.chiTiet ?? cartBody.chiTiet ?? [];
+    expect(lines.length).toBe(0);
   });
 
   // =========================
@@ -189,98 +243,115 @@ test.describe("PH2 Deep Backend: Negative / Cross / RBAC / Recovery", () => {
     }
   });
 
-  test("(c) UC2.4 - Tư vấn AI theo role: customer/staff/guest đều xử lý graceful", async ({ request }) => {
+  test("(c) UC2.4 - POST /api/gio-thue/them-bo-do: guest bị chặn 401, customer/staff được phép", async ({ request }) => {
     const { gioNhanIso, gioTraIso } = getFutureRentalDates(22, 2);
-    const payload = { diemDen: "Hồ Trị An", soNguoi: 2, gioNhan: gioNhanIso, gioTra: gioTraIso, nganSach: 1500000, loaiNganSach: "TienThue" };
+    const prod = await getAvailableProduct(request, gioNhanIso, gioTraIso, 1);
+    const payload = {
+      gioNhan: gioNhanIso,
+      gioTra: gioTraIso,
+      xuLyXungDotLich: "ThayThe",
+      cacDong: [{ maSanPham: prod.maSanPham, soLuong: 1 }],
+    };
 
-    // Guest: endpoint có thể public (200) hoặc yêu cầu auth (401/403)
-    const guestRes = await request.post("/api/tu-van/bo-do", { data: payload });
-    expect(guestRes.status()).toBeLessThan(500);
-    expect([200, 201, 400, 401, 403]).toContain(guestRes.status());
+    const guestRes = await request.post("/api/gio-thue/them-bo-do", { data: payload });
+    expect(guestRes.status()).toBe(401);
 
     const { token: custToken } = await loginApi(request, "customer2");
-    const custRes = await request.post("/api/tu-van/bo-do", { headers: authHeaders(custToken), data: payload });
-    expect(custRes.ok()).toBeTruthy();
+    await clearCart(request, custToken);
+    const custRes = await request.post("/api/gio-thue/them-bo-do", { headers: authHeaders(custToken), data: payload });
+    expect(custRes.status()).toBe(200);
+    await clearCart(request, custToken);
 
-    // Staff: theo commit ddfda6d, Tư vấn AI mở quyền cho nhân viên → OK (hoặc 403 nếu role base chưa gán)
     const { token: staffToken } = await loginApi(request, "staff");
-    const staffRes = await request.post("/api/tu-van/bo-do", { headers: authHeaders(staffToken), data: payload });
-    expect(staffRes.status()).toBeLessThan(500);
-    expect([200, 201, 403]).toContain(staffRes.status());
-  });
-
-  test("(c) UC2.4.2 - Thêm vào giỏ qua tư vấn: admin cấp quyền động cho staff rồi staff dùng được", async ({ request }) => {
-    const { token: adminToken } = await loginApi(request, "admin");
-    const { token: staffToken } = await loginApi(request, "staff");
-
-    // Admin xem được endpoint quyền
-    const permsRes = await request.get("/api/phan-quyen/vai-tro", { headers: authHeaders(adminToken) });
-    expect(permsRes.ok()).toBeTruthy();
-
-    // Staff tự xem quyền của mình (không bị 500)
-    const meRes = await request.get("/api/auth/quyen-cua-toi", { headers: authHeaders(staffToken) });
-    expect(meRes.status()).toBeLessThan(500);
-  });
-
-  test("(c) UC2.4 - Kiểm tra bộ đồ: customer OK, guest xử lý graceful", async ({ request }) => {
-    const { gioNhanIso, gioTraIso } = getFutureRentalDates(24, 2);
-    const payload = { diemDen: "Bảo Lộc", soNguoi: 2, gioNhan: gioNhanIso, gioTra: gioTraIso, nganSach: 1000000, loaiNganSach: "TienThue" };
-
-    const guestRes = await request.post("/api/tu-van/bo-do/kiem-tra", { data: payload });
-    // Endpoint kiểm tra có thể public (200) hoặc yêu cầu auth
-    expect(guestRes.status()).toBeLessThan(500);
-    expect([200, 201, 400, 401, 403, 404]).toContain(guestRes.status());
-
-    const { token } = await loginApi(request, "customer2");
-    const custRes = await request.post("/api/tu-van/bo-do/kiem-tra", { headers: authHeaders(token), data: payload });
-    expect(custRes.status()).toBeLessThan(500);
+    await clearCart(request, staffToken);
+    const staffRes = await request.post("/api/gio-thue/them-bo-do", { headers: authHeaders(staffToken), data: payload });
+    expect(staffRes.status()).toBe(200);
+    await clearCart(request, staffToken);
   });
 
   // =========================
-  // (e) Recovery / idempotency
+  // (e) Recovery / Schedule Conflict
   // =========================
 
   test("(e) UC2.1 - List sản phẩm nhiều lần liên tiếp ổn định về count", async ({ request }) => {
     const r1 = await request.get("/api/san-pham?soMoiTrang=10");
     const r2 = await request.get("/api/san-pham?soMoiTrang=10");
     expect(r1.ok() && r2.ok()).toBeTruthy();
-    const b1 = await r1.json() as { duLieu?: { items?: unknown[] }; items?: unknown[] };
-    const b2 = await r2.json() as { duLieu?: { items?: unknown[] }; items?: unknown[] };
+    const b1 = (await r1.json()) as { duLieu?: { items?: unknown[] }; items?: unknown[] };
+    const b2 = (await r2.json()) as { duLieu?: { items?: unknown[] }; items?: unknown[] };
     const c1 = (b1.duLieu?.items ?? b1.items ?? []).length;
     const c2 = (b2.duLieu?.items ?? b2.items ?? []).length;
     expect(c1).toBe(c2);
   });
 
-  test("(e) UC2.4 - Gọi AI 2 lần liên tiếp cùng input: không 500, kết quả xác định", async ({ request }) => {
+  test("(e) UC2.4 - Xung đột lịch giỏ hàng trả 409, hỗ trợ GiuHienTai và ThayThe", async ({ request }) => {
     const { token } = await loginApi(request, "customer2");
-    const { gioNhanIso, gioTraIso } = getFutureRentalDates(26, 2);
-    const payload = { diemDen: `Đà Lạt ${deepSuffix()}`, soNguoi: 2, gioNhan: gioNhanIso, gioTra: gioTraIso, nganSach: 1200000, loaiNganSach: "TienThue" };
+    await clearCart(request, token);
 
-    const r1 = await request.post("/api/tu-van/bo-do", { headers: authHeaders(token), data: payload });
-    const r2 = await request.post("/api/tu-van/bo-do", { headers: authHeaders(token), data: payload });
-    expect(r1.status()).toBeLessThan(500);
-    expect(r2.status()).toBeLessThan(500);
-  });
+    const dateA = getFutureRentalDates(25, 2);
+    const dateB = getFutureRentalDates(32, 2);
+    const prod = await getAvailableProduct(request, dateA.gioNhanIso, dateA.gioTraIso, 2);
 
-  test("(e) UC2.4.2 - Thêm 2 lần cùng line vào giỏ: không nhân đôi hoặc 400 rõ lý do", async ({ request }) => {
-    const { token } = await loginApi(request, "customer2");
-    const { gioNhanIso, gioTraIso } = getFutureRentalDates(28, 2);
-    const list = await (await request.get("/api/san-pham?soMoiTrang=3")).json() as {
-      duLieu?: { items?: Array<{ maSanPham: number }> };
-      items?: Array<{ maSanPham: number }>;
+    // 1. Tạo giỏ với lịch A
+    const r1 = await request.post("/api/gio-thue/them-bo-do", {
+      headers: authHeaders(token),
+      data: {
+        gioNhan: dateA.gioNhanIso,
+        gioTra: dateA.gioTraIso,
+        xuLyXungDotLich: "ThayThe",
+        cacDong: [{ maSanPham: prod.maSanPham, soLuong: 1 }],
+      },
+    });
+    expect(r1.status()).toBe(200);
+
+    // 2. Gửi lịch B không có XuLyXungDotLich -> 409 NGAY_GIO_KHAC_GIO_HIEN_TAI
+    const rConflict = await request.post("/api/gio-thue/them-bo-do", {
+      headers: authHeaders(token),
+      data: {
+        gioNhan: dateB.gioNhanIso,
+        gioTra: dateB.gioTraIso,
+        cacDong: [{ maSanPham: prod.maSanPham, soLuong: 1 }],
+      },
+    });
+    expect(rConflict.status()).toBe(409);
+
+    // 3. Gửi lịch B với GiuHienTai -> 200 và giữ nguyên lịch A
+    const rKeep = await request.post("/api/gio-thue/them-bo-do", {
+      headers: authHeaders(token),
+      data: {
+        gioNhan: dateB.gioNhanIso,
+        gioTra: dateB.gioTraIso,
+        xuLyXungDotLich: "GiuHienTai",
+        cacDong: [{ maSanPham: prod.maSanPham, soLuong: 1 }],
+      },
+    });
+    expect(rKeep.status()).toBe(200);
+    const keepBody = (await rKeep.json()) as {
+      duLieu?: { gioNhanDuKien?: string };
+      gioNhanDuKien?: string;
     };
-    const items = list.duLieu?.items ?? list.items ?? [];
-    if (items.length === 0) test.skip(true, "Không có sản phẩm");
+    const keepStart = (keepBody.duLieu ?? keepBody).gioNhanDuKien ?? "";
+    expect(keepStart.slice(0, 10)).toBe(dateA.gioNhanIso.slice(0, 10));
 
-    const r1 = await request.post("/api/tu-van/bo-do/them-vao-gio", {
+    // 4. Dọn giỏ và xác nhận ThayThe cập nhật sang lịch B
+    await clearCart(request, token);
+    const rReplace = await request.post("/api/gio-thue/them-bo-do", {
       headers: authHeaders(token),
-      data: { gioNhan: gioNhanIso, gioTra: gioTraIso, cacDong: [{ maSanPham: items[0].maSanPham, soLuong: 1 }], xuLyXungDotLich: "ThayThe" },
+      data: {
+        gioNhan: dateB.gioNhanIso,
+        gioTra: dateB.gioTraIso,
+        xuLyXungDotLich: "ThayThe",
+        cacDong: [{ maSanPham: prod.maSanPham, soLuong: 1 }],
+      },
     });
-    const r2 = await request.post("/api/tu-van/bo-do/them-vao-gio", {
-      headers: authHeaders(token),
-      data: { gioNhan: gioNhanIso, gioTra: gioTraIso, cacDong: [{ maSanPham: items[0].maSanPham, soLuong: 1 }], xuLyXungDotLich: "GiuGiaHien" },
-    });
-    expect(r1.status()).toBeLessThan(500);
-    expect(r2.status()).toBeLessThan(500);
+    expect(rReplace.status()).toBe(200);
+    const repBody = (await rReplace.json()) as {
+      duLieu?: { gioNhanDuKien?: string };
+      gioNhanDuKien?: string;
+    };
+    const repStart = (repBody.duLieu ?? repBody).gioNhanDuKien ?? "";
+    expect(repStart.slice(0, 10)).toBe(dateB.gioNhanIso.slice(0, 10));
+
+    await clearCart(request, token);
   });
 });

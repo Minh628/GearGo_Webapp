@@ -19,8 +19,7 @@ public static class TestHelpers
             .AddInMemoryCollection(new Dictionary<string, string?>
             {
                 ["Jwt:SecretKey"] = "GearGo_Super_Secret_Key_For_Testing_Only_1234567890!",
-                ["Jwt:ExpiryMinutes"] = "60",
-                ["TuVan:Provider"] = "Mock"
+                ["Jwt:ExpiryMinutes"] = "60"
             })
             .Build();
 

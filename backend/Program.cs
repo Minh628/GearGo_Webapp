@@ -293,13 +293,9 @@ builder.Services.AddScoped<IBaoCaoKhoService, BaoCaoKhoService>();
 // ── W6-T5 (Kim Xuyến): Báo cáo tài chính và số dư cần xử lý ──
 builder.Services.AddScoped<IBaoCaoTaiChinhService, BaoCaoTaiChinhService>();
 
-// ── W5-T7 (Kim Xuyến): Tư vấn bộ đồ bằng AI và gợi ý dự phòng ──
+// ── HTTP client & HttpContext dùng chung (Email n8n, Nhật ký hoạt động) ──
 builder.Services.AddHttpClient();
 builder.Services.AddHttpContextAccessor();
-builder.Services.Configure<GearGo.Configuration.TuVanOptions>(builder.Configuration.GetSection(GearGo.Configuration.TuVanOptions.Section));
-builder.Services.AddScoped<GearGo.Integrations.AI.IAIProvider, GearGo.Integrations.AI.AIProviderAdapter>();
-builder.Services.AddScoped<IGoiYBoDoService, GoiYBoDoService>();
-builder.Services.AddScoped<ITuVanAIService, TuVanAIService>();
 
 // ── W5-T1 (Thanh Tùng): Quản trị tài khoản & nhân viên ──
 builder.Services.AddScoped<IQuanTriTaiKhoanService, QuanTriTaiKhoanService>();

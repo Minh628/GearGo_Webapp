@@ -1,16 +1,15 @@
-using GearGo.Integrations.AI;
+using GearGo.Models.DTOs.GioThue;
 using GearGo.Models.DTOs.SanPham;
-using GearGo.Models.DTOs.TuVan;
+using GearGo.Services.Implements.DonThue;
 using GearGo.Services.Implements.Kho;
+using GearGo.Services.Implements.KhuyenMai;
 using GearGo.Services.Implements.NoiDung;
-using Microsoft.Extensions.Logging.Abstractions;
-using Microsoft.Extensions.Options;
 using Xunit;
 
 namespace GearGo.Tests;
 
 /// <summary>
-/// Kiểm thử Phân hệ 2: Tra cứu và tư vấn dụng cụ (UC2.1 – UC2.4.2).
+/// Kiểm thử Phân hệ 2: Tra cứu dụng cụ, kiểm tra khả dụng và thêm bộ đồ vào giỏ thuê (UC2.1 – UC2.4).
 /// </summary>
 public class PhanHe2_TraCuuTuVanAITests
 {
@@ -36,41 +35,32 @@ public class PhanHe2_TraCuuTuVanAITests
     }
 
     [Fact]
-    public async Task UC2_4_TuVanBoDoAI_FallbackMock_TraVeGoiYVaThemVaoGio()
+    public async Task UC2_4_ThemBoDoVaoGio_QuaGioThueService_TraVeGioThueVaBaoGia()
     {
         await using var db = TestDbFactory.CreateDb();
         var seed = await TestHelpers.SeedCoBanAsync(db);
         var khaDungSvc = new KhaDungService(db);
-        var aiProvider = new AIProviderAdapter(
-            Options.Create(new Configuration.TuVanOptions { Provider = "Mock" }),
-            new DummyHttpClientFactory(),
-            TestHelpers.CreateHttpContextAccessor(),
-            NullLogger<AIProviderAdapter>.Instance);
-        var goiYSvc = new GoiYBoDoService();
-        var tuVanSvc = new TuVanAIService(db, aiProvider, goiYSvc, khaDungSvc, NullLogger<TuVanAIService>.Instance);
+        var kmSvc = new KhuyenMaiService(db);
+        var baoGiaSvc = new BaoGiaService();
+        var gioSvc = new GioThueService(db, baoGiaSvc, kmSvc, khaDungSvc);
 
-        var res = await tuVanSvc.TuVanAsync(new TuVanBoDoRequest
+        var gioNhan = DateTime.UtcNow.AddDays(2);
+        var gioTra = DateTime.UtcNow.AddDays(4);
+
+        var res = await gioSvc.ThemBoDoAsync(seed.KhachTk.MaTaiKhoan, new ThemBoDoRequest
         {
-            SoNguoi = 4,
-            DiemDen = "Đà Lạt",
-            GioNhan = DateTime.UtcNow.AddDays(2),
-            GioTra = DateTime.UtcNow.AddDays(4)
+            GioNhan = gioNhan,
+            GioTra = gioTra,
+            CacDong = new List<DongThemBoDoRequest>
+            {
+                new() { MaSanPham = seed.SanPham.MaSanPham, SoLuong = 2 }
+            }
         });
 
         Assert.NotNull(res);
-        Assert.NotEmpty(res.CacDong);
-
-        var added = await tuVanSvc.ThemBoDoVaoGioAsync(seed.KhachTk.MaTaiKhoan, new ThemBoDoRequest
-        {
-            GioNhan = DateTime.UtcNow.AddDays(2),
-            GioTra = DateTime.UtcNow.AddDays(4),
-            CacDong = res.CacDong.Select(x => new DongThemBoDoRequest { MaSanPham = x.MaSanPham, SoLuong = x.SoLuong }).ToList()
-        });
-        Assert.True(added);
-    }
-
-    private sealed class DummyHttpClientFactory : IHttpClientFactory
-    {
-        public HttpClient CreateClient(string name) => new();
+        Assert.Single(res.ChiTiet);
+        Assert.Equal(2, res.ChiTiet[0].SoLuong);
+        Assert.NotNull(res.BaoGia);
+        Assert.True(res.BaoGia!.TongTienThueTruocGiam > 0);
     }
 }

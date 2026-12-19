@@ -108,7 +108,7 @@ public class PhanHe3_DatThueGioThueTests
         var baoGiaSvc = new BaoGiaService();
         var gioSvc = new GioThueService(db, baoGiaSvc, kmSvc, khaDungSvc);
 
-        // Giả lập TuVanAIService đã lưu trực tiếp giỏ thuê theo MaKhachHang thật (tra từ MaTaiKhoan)
+        // Giả lập GioThueService.ThemBoDoAsync đã lưu trực tiếp giỏ thuê theo MaKhachHang thật (tra từ MaTaiKhoan)
         var gioNhan = DateTime.UtcNow.AddDays(4);
         var gioTra = DateTime.UtcNow.AddDays(6);
         var gioThat = new GearGo.Models.Entities.GioThue

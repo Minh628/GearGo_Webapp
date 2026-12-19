@@ -23,6 +23,10 @@ public class GioThueController : BaseApiController
     public async Task<IActionResult> ThemVaoGio([FromBody] ThemVaoGioRequest req)
         => ModelState.IsValid ? Ok(await _gioThueService.ThemAsync(MaTaiKhoanHienTai, req)) : BadRequest(ModelState);
 
+    [HttpPost("them-bo-do")]
+    public async Task<IActionResult> ThemBoDo([FromBody] ThemBoDoRequest req, CancellationToken ct)
+        => ModelState.IsValid ? Ok(await _gioThueService.ThemBoDoAsync(MaTaiKhoanHienTai, req, ct)) : BadRequest(ModelState);
+
     [HttpPut("{maChiTiet}/so-luong")]
     public async Task<IActionResult> CapNhatSoLuong(long maChiTiet, [FromBody] CapNhatSoLuongRequest req)
         => ModelState.IsValid ? Ok(await _gioThueService.CapNhatSoLuongAsync(MaTaiKhoanHienTai, maChiTiet, req)) : BadRequest(ModelState);

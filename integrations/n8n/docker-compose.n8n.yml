@@ -13,7 +13,6 @@ services:
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
       # Cần encryption key cố định để n8n import:credentials chạy được ngay lần khởi tạo volume đầu tiên
       - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-geargo-local-n8n-encryption-key}
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - EMAIL_FROM=${EMAIL_FROM:-no-reply@geargo.vn}
       # Override giá trị credential "GearGo SMTP" lúc runtime bằng env var
       # Format: {"smtp":{"host":"smtp.gmail.com","port":587,"user":"you@gmail.com","password":"app-pass","secure":false}}
@@ -35,8 +34,6 @@ services:
           n8n import:credentials --input=/geargo/credentials/geargo-smtp.json
           echo "[GearGo] Importing workflows..."
           n8n import:workflow --input=/geargo/workflows/workflow_gui_email.json
-          n8n import:workflow --input=/geargo/workflows/workflow_tu_van_thiet_bi_gemini.json
-          n8n import:workflow --input=/geargo/workflows/workflow_faq_ngan_gemini.json
           touch /home/node/.n8n/.geargo_imported
           echo "[GearGo] Import done."
           wait $$N8N_PID
