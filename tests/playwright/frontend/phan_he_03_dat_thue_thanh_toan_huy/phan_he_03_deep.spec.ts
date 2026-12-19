@@ -42,13 +42,17 @@ test.describe.serial("PH3 deep FE (a) Negative UI - giỏ thuê & mã KM", () =>
 
   test("a2. Nhập mã KM dạng có ký tự lạ -> hiển thị thông báo lỗi, không crash", async () => {
     const page = getPage();
-    await page.getByRole("button", { name: /Giỏ thuê/i }).first().click().catch(() => {});
-    await page.waitForLoadState("networkidle").catch(() => {});
+    // Nút Giỏ thuê chỉ hiện khi giỏ có hàng; đặt timeout ngắn để không treo tới testTimeout khi giỏ rỗng
+    const cartBtn = page.getByRole("button", { name: /Giỏ thuê/i }).first();
+    if (await waitVisible(cartBtn, 3000)) {
+      await cartBtn.click({ timeout: 3000 }).catch(() => {});
+      await page.waitForLoadState("networkidle").catch(() => {});
+    }
 
     const promoInput = page.locator('input[placeholder*="CAMPGO"], input[placeholder*="khuyến mãi" i]').first();
     if (await waitVisible(promoInput, 3000)) {
       await promoInput.fill(`SAI###@@_${uniqueSuffix()}`);
-      await page.getByRole("button", { name: "Áp dụng", exact: true }).first().click().catch(() => {});
+      await page.getByRole("button", { name: "Áp dụng", exact: true }).first().click({ timeout: 3000 }).catch(() => {});
       await page.waitForLoadState("networkidle").catch(() => {});
       await pauseForViewer(page, 600);
       await promoInput.fill("");
@@ -60,7 +64,7 @@ test.describe.serial("PH3 deep FE (a) Negative UI - giỏ thuê & mã KM", () =>
     const promoInput = page.locator('input[placeholder*="CAMPGO"], input[placeholder*="khuyến mãi" i]').first();
     if (await waitVisible(promoInput, 3000)) {
       await promoInput.fill("");
-      await page.getByRole("button", { name: "Áp dụng", exact: true }).first().click().catch(() => {});
+      await page.getByRole("button", { name: "Áp dụng", exact: true }).first().click({ timeout: 3000 }).catch(() => {});
       await pauseForViewer(page, 500);
     }
   });
@@ -70,7 +74,7 @@ test.describe.serial("PH3 deep FE (a) Negative UI - giỏ thuê & mã KM", () =>
     const promoInput = page.locator('input[placeholder*="CAMPGO"], input[placeholder*="khuyến mãi" i]').first();
     if (await waitVisible(promoInput, 3000)) {
       await promoInput.fill(`KM_FAKE_${uniqueSuffix()}`);
-      await page.getByRole("button", { name: "Áp dụng", exact: true }).first().click().catch(() => {});
+      await page.getByRole("button", { name: "Áp dụng", exact: true }).first().click({ timeout: 3000 }).catch(() => {});
       await page.waitForLoadState("networkidle").catch(() => {});
       // Kiểm tra có bất kỳ phần tử lỗi/thông báo nào xuất hiện (toast / span error)
       const errorHint = page.locator("text=/không tồn tại|không hợp lệ|hết hạn|không áp dụng|sai/i").first();

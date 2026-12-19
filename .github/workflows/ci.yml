@@ -43,6 +43,9 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
+        with:
+          # Tải ảnh thật trong frontend/public/images đang lưu qua Git LFS
+          lfs: true
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -91,6 +94,9 @@ jobs:
     steps:
       - name: Checkout source code
         uses: actions/checkout@v4
+        with:
+          # Tải ảnh thật trong frontend/public/images đang lưu qua Git LFS để E2E kiểm tra naturalWidth > 0
+          lfs: true
 
       - name: Setup .NET 10 SDK
         uses: actions/setup-dotnet@v4

@@ -275,8 +275,9 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
     await expect(page.getByText(/cổng Nhân viên/i)).toHaveCount(0);
     await pauseForViewer(page, 700);
 
-    // Chuyển SPA sang cổng /staff/login
-    await page.getByRole("button", { name: /Cổng nội bộ nhân viên/i }).first().click();
+    // Cổng /login đã cố ý ẩn lối sang cổng nội bộ -> truy cập trực tiếp /staff/login
+    await page.goto("/staff/login", { waitUntil: "domcontentloaded" });
+    await expect(page).toHaveURL(/\/staff\/login$/);
     await expect(page.locator(".auth-quick-btn")).toHaveCount(0);
     await loginForm.locator("input").nth(0).fill("customer@geargo.vn");
     await loginForm.locator("input").nth(1).fill("GearGo@2026");

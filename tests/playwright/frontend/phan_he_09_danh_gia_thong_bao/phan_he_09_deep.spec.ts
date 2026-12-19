@@ -217,7 +217,8 @@ test.describe.serial("Frontend PH9 Deep: Đánh giá & Thông báo — Negative 
     const page = getPage();
     await page.goto("/staff/danh-gia/999999999", { waitUntil: "domcontentloaded" }).catch(() => {});
     await pauseForViewer(page, 800);
-    const hasBody = await page.locator("body").isVisible().catch(() => false);
-    expect(hasBody).toBeTruthy();
+    // Dùng auto-wait thay vì isVisible() tức thời để đợi React mount xong (kể cả khi CI=true không có pauseForViewer)
+    await expect(page.locator("#root")).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator("body")).toBeVisible({ timeout: 10_000 });
   });
 });
