@@ -1156,28 +1156,31 @@
 
 /* === Bảng dữ liệu & Danh sách đơn tổng quan === */
 .so-table-card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   border: 1px solid var(--color-bone);
-  overflow: auto;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .so-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .so-table thead tr {
   background: var(--color-parchment);
   text-align: left;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--color-bark);
+  border-bottom: 1px solid var(--color-bone);
 }
 
 .so-table th {
-  padding: 9px 12px;
+  padding: 10px 12px;
   text-align: left;
   white-space: nowrap;
 }
@@ -1188,6 +1191,11 @@
 
 .so-table tbody tr {
   border-top: 1px solid var(--color-bone);
+  transition: background-color 0.12s ease;
+}
+
+.so-table tbody tr:hover {
+  background: color-mix(in srgb, var(--color-parchment) 55%, white);
 }
 
 .so-table td {
@@ -1216,6 +1224,7 @@
 
 .so-td-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   color: var(--color-forest);
   font-weight: 700;
@@ -1223,6 +1232,7 @@
 
 .so-td-mono-md {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-forest);

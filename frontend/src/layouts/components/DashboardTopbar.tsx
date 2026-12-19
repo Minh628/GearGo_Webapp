@@ -82,7 +82,7 @@ export default function DashboardTopbar({
       <header className="bg-white border-b border-[var(--color-bone)] px-4 md:px-6 py-3 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30 max-w-full">
         {/* Title & Breadcrumb */}
         <div className="min-w-0 flex-1">
-          <div className="text-[0.68rem] sm:text-[0.7rem] font-semibold text-gray-400 uppercase tracking-wider truncate">
+          <div className="text-[0.7rem] font-semibold text-[var(--color-sage)] tracking-wide truncate">
             {subtitle}
           </div>
           <h2 className="font-[family-name:var(--font-display)] font-bold text-base sm:text-lg text-[var(--color-bark)] truncate">
@@ -104,17 +104,17 @@ export default function DashboardTopbar({
                   setUserMenuOpen((prev) => !prev);
                   setNotifOpen(false);
                 }}
-                className="flex items-center gap-2 px-2 sm:px-2.5 py-1.5 rounded-xl bg-[var(--color-parchment)] hover:bg-[#EFE9DC] border border-[var(--color-bone)] transition-colors cursor-pointer"
+                className="flex items-center gap-2 px-2 sm:px-2.5 py-1.5 rounded-[var(--radius-control)] bg-[var(--color-parchment)] hover:bg-[var(--color-bone)]/60 border border-[var(--color-bone)] transition-colors cursor-pointer"
                 title="Thông tin tài khoản & Đăng xuất"
               >
-                <div className="w-6 h-6 rounded-full bg-[var(--color-forest)] text-white text-[0.7rem] font-bold flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-[var(--radius-tag)] bg-[var(--color-forest)] text-white text-[0.7rem] font-bold flex items-center justify-center shrink-0">
                   {currentUser.name.charAt(0)}
                 </div>
                 <div className="text-left hidden sm:block max-w-[130px] lg:max-w-[160px] min-w-0">
                   <div className="text-xs font-bold text-[var(--color-bark)] leading-none truncate">
                     {currentUser.name}
                   </div>
-                  <div className="text-[0.65rem] text-gray-500 mt-0.5 truncate">
+                  <div className="text-[0.65rem] text-[var(--color-sage)] mt-0.5 truncate">
                     {roleLabel}
                   </div>
                 </div>
@@ -141,9 +141,9 @@ export default function DashboardTopbar({
                         </div>
                       </div>
                     </div>
-                    <div className="mt-2.5 flex items-center justify-between text-[0.72rem] text-gray-600 pt-2 border-t border-dashed border-[var(--color-bone)]">
+                  <div className="mt-2.5 flex items-center justify-between text-[0.72rem] text-gray-600 pt-2 border-t border-dashed border-[var(--color-bone)]">
                       <span>Vai trò: <strong className="text-[var(--color-bark)]">{roleLabel}</strong></span>
-                      {currentUser.phone && <span className="font-mono">{currentUser.phone}</span>}
+                      {currentUser.phone && <span className="font-mono-num">{currentUser.phone}</span>}
                     </div>
                   </div>
 
@@ -190,12 +190,12 @@ export default function DashboardTopbar({
                   void refreshNotifications?.();
                 }
               }}
-              className="relative w-9 h-9 rounded-xl border border-[var(--color-bone)] bg-white hover:bg-gray-50 flex items-center justify-center text-gray-600 transition-colors cursor-pointer"
+              className="relative w-9 h-9 rounded-[var(--radius-control)] border border-[var(--color-bone)] bg-white hover:bg-[var(--color-parchment)] flex items-center justify-center text-[var(--color-bark)] transition-colors cursor-pointer"
               aria-label="Thông báo hệ thống"
             >
               <Icon name="bell" size={18} />
               {unreadCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[0.62rem] font-bold flex items-center justify-center">
+                <span className="font-mono-num absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-[var(--radius-tag)] bg-[var(--color-amber)] text-white text-[0.62rem] font-bold flex items-center justify-center">
                   {unreadCount}
                 </span>
               )}
@@ -267,7 +267,7 @@ export default function DashboardTopbar({
           <button
             type="button"
             onClick={() => navigate("/")}
-            className="text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-xl border border-[var(--color-bone)] bg-white hover:bg-gray-50 text-[var(--color-bark)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-[var(--radius-control)] border border-[var(--color-bone)] bg-white hover:bg-[var(--color-parchment)] text-[var(--color-bark)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             title="Xem giao diện người thuê (có thể quay lại cổng vận hành bất cứ lúc nào)"
           >
             Trang khách →
@@ -279,7 +279,7 @@ export default function DashboardTopbar({
               type="button"
               data-testid="topbar-logout-btn"
               onClick={() => setLogoutConfirmOpen(true)}
-              className="flex items-center gap-1.5 text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-[var(--radius-control)] border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Đăng xuất khỏi phiên làm việc"
             >
               <Icon name="logout" size={14} />
@@ -291,7 +291,7 @@ export default function DashboardTopbar({
           <button
             type="button"
             onClick={onToggleSidebar}
-            className="lg:hidden w-9 h-9 rounded-xl border border-[var(--color-bone)] bg-white flex items-center justify-center text-[var(--color-bark)] cursor-pointer shrink-0"
+            className="lg:hidden w-9 h-9 rounded-[var(--radius-control)] border border-[var(--color-bone)] bg-white flex items-center justify-center text-[var(--color-bark)] cursor-pointer shrink-0"
             aria-label="Mở menu quản trị"
           >
             <Icon name="menu" size={20} />

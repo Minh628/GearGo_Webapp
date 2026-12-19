@@ -36,16 +36,16 @@ export default function DashboardSidebar({
       aria-label="Thanh điều hướng quản trị"
     >
       {/* Brand Header */}
-      <div className="flex items-center justify-between p-4 border-b border-[var(--color-bone)]">
+      <div className="flex items-center justify-between px-4 py-3.5 border-b border-[var(--color-bone)]">
         <div className="flex items-center gap-2.5">
-          <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--color-amber)] to-[#D46931] text-white flex items-center justify-center shadow-xs">
-            <Icon name="tent" size={20} />
+          <div className="w-9 h-9 rounded-[var(--radius-control)] bg-[var(--color-amber)] text-white flex items-center justify-center">
+            <Icon name="tent" size={19} />
           </div>
           <div>
-            <h1 className="font-[family-name:var(--font-display)] font-extrabold text-base text-[var(--color-bark)] leading-none">
+            <h1 className="font-[family-name:var(--font-display)] font-extrabold text-base text-[var(--color-bark)] leading-none tracking-tight">
               {brandTitle}
             </h1>
-            <span className="text-[0.68rem] font-medium text-gray-500 mt-0.5 block">
+            <span className="text-[0.68rem] font-medium text-[var(--color-sage)] mt-0.5 block">
               {brandSubtitle}
             </span>
           </div>
@@ -54,7 +54,7 @@ export default function DashboardSidebar({
         {/* Mobile close button */}
         <button
           onClick={onClose}
-          className="lg:hidden w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100"
+          className="lg:hidden w-8 h-8 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--color-sage)] hover:text-[var(--color-bark)] hover:bg-[var(--color-parchment)]"
           aria-label="Đóng thanh điều hướng"
         >
           <Icon name="close" size={18} />
@@ -70,20 +70,22 @@ export default function DashboardSidebar({
               key={item.key}
               data-tab={item.key}
               onClick={() => onSelect(item.key)}
-              className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+              className={`w-full flex items-center justify-between px-3 py-2.5 rounded-[var(--radius-control)] text-xs font-semibold transition-colors cursor-pointer ${
                 isActive
-                  ? "bg-[var(--color-forest)] text-white shadow-xs"
+                  ? "bg-[var(--color-forest)] text-white"
                   : "text-[var(--color-bark)] hover:bg-[var(--color-parchment)]"
               }`}
             >
               <div className="flex items-center gap-2.5 min-w-0">
-                <Icon name={item.icon} size={18} className="shrink-0" />
+                <Icon name={item.icon} size={17} className="shrink-0" />
                 <span className="whitespace-nowrap truncate">{item.label}</span>
               </div>
               {item.badge !== undefined && item.badge !== 0 && (
                 <span
-                  className={`text-[0.65rem] px-2 py-0.5 rounded-full font-bold ${
-                    isActive ? "bg-white/20 text-white" : "bg-amber-100 text-amber-800"
+                  className={`font-mono-num text-[0.65rem] px-1.5 py-0.5 rounded-[var(--radius-tag)] font-bold ${
+                    isActive
+                      ? "bg-[var(--color-amber)] text-white"
+                      : "bg-[var(--color-parchment)] text-[var(--color-bark)] border border-[var(--color-bone)]"
                   }`}
                 >
                   {item.badge}

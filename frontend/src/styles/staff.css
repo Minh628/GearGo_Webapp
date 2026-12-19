@@ -27,44 +27,47 @@
 }
 
 .staff-kpi-card {
-  border-radius: 14px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   padding: 16px;
   border: 1px solid var(--color-bone);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .staff-kpi-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(17, 35, 27, 0.05);
+  border-color: var(--color-border-subtle);
+  box-shadow: 0 2px 8px rgba(14, 34, 25, 0.05);
 }
 
 .staff-kpi-val {
   font-family: var(--font-mono);
-  font-size: 1.85rem;
+  font-variant-numeric: tabular-nums;
+  font-size: 1.75rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.1;
 }
 
 .staff-kpi-label {
   font-size: 0.78rem;
   font-weight: 600;
+  color: var(--color-sage);
 }
 
 /* ─── Cảnh báo đơn quá hạn ─────────────────────────────────────────────── */
 .staff-alert-banner {
   background: #FEF2F2;
   border: 1px solid #FECACA;
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   padding: 16px 20px;
   margin-bottom: 24px;
 }
 
 .staff-alert-item {
-  background: #ffffff;
-  border-radius: 10px;
+  background: var(--color-surface);
+  border-radius: var(--radius-control);
   padding: 12px 16px;
   border: 1px solid #FCA5A5;
   display: flex;
@@ -75,48 +78,49 @@
 
 /* ─── Bảng nghiệp vụ nhân viên ─────────────────────────────────────────── */
 .staff-table-wrap {
-  background: #ffffff;
-  border-radius: 14px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   border: 1px solid var(--color-bone);
-  overflow: hidden;
-  box-shadow: 0 1px 4px rgba(17, 35, 27, 0.03);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 1px 2px rgba(14, 34, 25, 0.03);
 }
 
 .staff-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
 }
 
 .staff-table th {
   background: var(--color-parchment);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 700;
   color: var(--color-bark);
-  padding: 12px 16px;
+  padding: 11px 14px;
   text-align: left;
   border-bottom: 1px solid var(--color-bone);
   white-space: nowrap;
 }
 
 .staff-table td {
-  padding: 12px 16px;
+  padding: 11px 14px;
   border-top: 1px solid var(--color-bone);
   vertical-align: middle;
 }
 
 .staff-table tr:hover td {
-  background: rgba(248, 246, 240, 0.6);
+  background: color-mix(in srgb, var(--color-parchment) 55%, white);
 }
 
 /* ─── Form Đợt trả đồ & Tình trạng thiết bị ─────────────────────────────── */
 .return-round-box {
-  background: #ffffff;
-  border-radius: 16px;
-  border: 2px solid var(--color-forest);
-  padding: 22px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
+  border: 1.5px solid var(--color-forest);
+  padding: 20px;
   margin-bottom: 24px;
-  box-shadow: 0 4px 18px rgba(27, 63, 47, 0.06);
+  box-shadow: 0 2px 10px rgba(14, 34, 25, 0.05);
 }
 
 .return-item-card {
@@ -152,11 +156,11 @@
 
 /* ─── Hộp đối soát & Hoàn cọc ───────────────────────────────────────────── */
 .reconcile-box {
-  background: #ffffff;
-  border-radius: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   border: 1px solid var(--color-bone);
-  padding: 24px;
-  box-shadow: 0 2px 10px rgba(17, 35, 27, 0.04);
+  padding: 22px;
+  box-shadow: 0 1px 3px rgba(14, 34, 25, 0.04);
 }
 
 /* ─── UC5.4: Bảng đối soát cọc & Quyết toán chuẩn ───────────────────────── */
@@ -168,7 +172,7 @@
   padding: 12px 16px;
   background: var(--color-parchment);
   border: 1px solid var(--color-bone);
-  border-radius: 12px;
+  border-radius: var(--radius-panel);
 }
 
 .reconcile-step-item {
@@ -207,9 +211,9 @@
 }
 
 .reconcile-sheet-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-bone);
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
   margin-bottom: 18px;
 }
@@ -228,8 +232,9 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 18px;
-  border-bottom: 1px solid #F3F4F6;
+  border-bottom: 1px solid var(--color-parchment);
   font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .reconcile-sheet-row:last-child {

@@ -44,14 +44,14 @@ export function DashboardKpiGrid({
       value: String(displayRentedCount),
       sub: `/ ${displayTotalEquip} tổng cộng`,
       icon: "tent",
-      color: "#1D4ED8",
+      color: "var(--color-info)",
     },
     {
       label: "Cọc đang giữ",
       value: fmt(displayHeldDeposit),
       sub: "Không phải doanh thu",
       icon: "shield",
-      color: "#6B7280",
+      color: "var(--color-sage)",
     },
   ];
 
@@ -60,8 +60,8 @@ export function DashboardKpiGrid({
       {kpis.map((k) => (
         <div key={k.label} className="kpi-card">
           {/* Màu nhấn KPI lấy động theo cấu hình từng thẻ trong mảng dữ liệu */}
-          <div style={{ color: k.color }}><Icon name={k.icon} size={22} /></div>
-          <div className="kpi-value adm-kpi-value" style={{ color: k.color }}>{k.value}</div>
+          <div style={{ color: k.color }}><Icon name={k.icon} size={20} /></div>
+          <div className="kpi-value adm-kpi-value font-mono-num" style={{ color: k.color }}>{k.value}</div>
           <div className="kpi-label">{k.label}</div>
           <div className="kpi-sub">{k.sub}</div>
         </div>

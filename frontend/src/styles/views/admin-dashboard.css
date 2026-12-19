@@ -614,6 +614,7 @@
 .adm-table {
   width: 100%;
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
 .adm-table--min {
@@ -630,9 +631,10 @@
 
 .adm-table thead tr {
   background: var(--color-parchment);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   color: var(--color-bark);
+  border-bottom: 1px solid var(--color-bone);
 }
 
 .adm-table th {
@@ -668,10 +670,12 @@
 
 .adm-cell-mono {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .adm-cell-code {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--color-forest);
@@ -947,10 +951,10 @@
 }
 
 .adm-btn-amber-sm {
-  background: #E07A43;
+  background: var(--color-amber);
   color: #ffffff;
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-tag);
   padding: 5px 10px;
   font-size: 0.75rem;
   font-weight: 700;
@@ -958,6 +962,11 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: background-color 0.15s ease;
+}
+
+.adm-btn-amber-sm:hover {
+  background: var(--color-amber-hover);
 }
 
 .adm-btn-ghost {
@@ -1034,9 +1043,10 @@
 
 .adm-avail-count {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #DC2626;
+  color: var(--color-danger);
 }
 
 .adm-avail-count.is-ok {
@@ -1601,9 +1611,9 @@
 }
 
 .adm-notif-queue-box {
-  background: #F8F6F0;
-  border-radius: 12px;
-  border: 1px solid #E2DDD1;
+  background: var(--color-cream);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--color-bone);
   padding: 20px;
 }
 
