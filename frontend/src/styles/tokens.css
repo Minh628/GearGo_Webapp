@@ -1,32 +1,40 @@
 /* ==========================================================================
-   GearGo Design Tokens & Base Reset
+   GearGo Design Tokens — Alpine Fieldcraft (WCAG 2.2 AA)
+   Giữ nguyên tên biến --color-* hiện hữu để toàn bộ 71 màn hình tự đồng bộ.
    ========================================================================== */
 
 @theme {
-  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
   --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-mono: 'Outfit', monospace;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --color-bark: #11231B;
-  --color-forest: #1B3F2F;
-  --color-moss: #285A41;
-  --color-fern: #3A6475;
-  --color-sage: #6B8B7B;
-  --color-amber: #E07A43;
-  --color-amber-hover: #D46931;
-  --color-clay: #BD4337;
-  --color-cream: #F8F6F0;
-  --color-parchment: #F1ECE2;
-  --color-bone: #E2DDD1;
-  --color-charcoal: #14261C;
-  --color-warning: #D97736;
-  --color-info: #356276;
-  --color-success: #16A34A;
-  --color-success-bg: #F0FDF4;
-  --color-success-text: #166534;
-  --color-danger: #DC2626;
+  /* Bảng màu Alpine Fieldcraft: tương phản chữ/CTA >= 5.0:1 */
+  --color-bark: #0E2219;
+  --color-forest: #143326;
+  --color-moss: #24533F;
+  --color-fern: #2F5E6E;
+  --color-sage: #586E62;
+  --color-amber: #BE4A17;
+  --color-amber-hover: #9F3C11;
+  --color-amber-glow: #E26D36;
+  --color-clay: #B4382D;
+  --color-cream: #F5F4F0;
+  --color-parchment: #ECEAE3;
+  --color-bone: #DCD9CF;
+  --color-charcoal: #121E18;
+  --color-warning: #B45309;
+  --color-info: #25586B;
+  --color-success: #15803D;
+  --color-success-bg: #EEF8F1;
+  --color-success-text: #14532D;
+  --color-danger: #B91C1C;
   --color-surface: #FFFFFF;
-  --color-border-subtle: #CBD5E1;
+  --color-border-subtle: #C9C5B9;
+
+  /* Phân cấp bo góc kỹ thuật rõ ràng thay vì bo tròn đồng loạt */
+  --radius-panel: 12px;
+  --radius-control: 8px;
+  --radius-tag: 4px;
 }
 
 @layer base {
@@ -43,6 +51,7 @@
     font-family: var(--font-body);
     background-color: var(--color-cream);
     color: var(--color-charcoal);
+    -webkit-font-smoothing: antialiased;
   }
 
   body.menu-open {
@@ -51,7 +60,7 @@
 
   h1, h2, h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   /* Đặt trong @layer base để không ghi đè utility text-xs / font-bold của Tailwind v4 */
@@ -61,13 +70,19 @@
 
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
   a:focus-visible, summary:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-amber) 60%, white);
+    outline: 3px solid color-mix(in srgb, var(--color-amber) 65%, white);
     outline-offset: 2px;
   }
 
   button:disabled {
     cursor: not-allowed;
   }
+}
+
+/* Lớp tiện ích cho giá thuê, tiền cọc, mã thiết bị và cột số căn thẳng hàng */
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 ::-webkit-scrollbar {

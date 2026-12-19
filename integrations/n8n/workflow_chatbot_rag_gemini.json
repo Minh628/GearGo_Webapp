@@ -10,6 +10,7 @@
       },
       "id": "chat-webhook",
       "name": "Webhook Chatbot",
+      "webhookId": "geargo-chatbot-webhook-v1",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2.2,
       "position": [0, 120]
@@ -27,18 +28,31 @@
     {
       "parameters": {
         "conditions": {
-          "boolean": [
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
             {
-              "value1": "={{ $json.blocked }}",
-              "value2": true
+              "id": "cond-blocked",
+              "leftValue": "={{ String($json.blocked) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
             }
-          ]
-        }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       },
       "id": "chat-branch-blocked",
       "name": "Blocked or Unauthorized?",
       "type": "n8n-nodes-base.if",
-      "typeVersion": 2,
+      "typeVersion": 2.2,
       "position": [480, 120]
     },
     {

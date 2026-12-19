@@ -8,6 +8,7 @@ import PublicFooter from "./components/PublicFooter";
 import Icon from "../components/Icon";
 import ConfirmModal from "../components/ui/ConfirmModal";
 import UserProfileModal from "../components/UserProfileModal";
+import FloatingChatWidget from "../modules/chatbot/FloatingChatWidget";
 
 export interface PublicLayoutProps {
   children?: React.ReactNode;
@@ -199,6 +200,9 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
 
       {/* 5. Public Footer */}
       <PublicFooter />
+
+      {/* 5b. Floating AI Chatbot Widget — chỉ mount trong PublicLayout (tự ẩn ở /staff/*, /admin/*, /login, /register) */}
+      <FloatingChatWidget />
 
       {/* 6. Global Modals for Public Layout */}
       <ConfirmModal

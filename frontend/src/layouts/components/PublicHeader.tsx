@@ -93,8 +93,8 @@ export default function PublicHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[rgba(22,53,40,0.94)] backdrop-blur-md border-b border-white/10 shadow-lg">
-      {/* Thu gọn khoảng cách/padding trên < sm để khi đã đăng nhập vẫn vừa khung 390px */}
+    <header className="sticky top-0 z-40 bg-[rgba(20,51,38,0.96)] backdrop-blur-md border-b border-white/12">
+      {/* Thu gọn khoảng cách/padding trên < sm để khi đã đăng nhập vẫn vừa khung 375px */}
       <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
         {/* Left: Brand Logo */}
         <div className="flex items-center gap-4 lg:gap-6 min-w-0">
@@ -103,16 +103,16 @@ export default function PublicHeader({
             className="flex items-center gap-2 sm:gap-2.5 p-0 text-left select-none min-w-0 no-underline"
             aria-label="Về trang chủ GearGo"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[var(--color-amber)] to-[#D46931] text-white flex items-center justify-center shadow-md shrink-0">
-              <Icon name="tent" size={22} />
+            <div className="w-9 h-9 rounded-lg bg-[var(--color-amber)] text-white flex items-center justify-center shrink-0">
+              <Icon name="tent" size={20} />
             </div>
             <div className="min-w-0">
               <div className="font-[family-name:var(--font-display)] text-white text-lg sm:text-xl font-extrabold leading-none tracking-tight whitespace-nowrap">
                 GearGo
               </div>
-              {/* Ẩn phụ đề trên màn hình < sm để tránh tràn ngang header mobile 390px khi đã đăng nhập */}
-              <div className="hidden sm:block text-[0.62rem] sm:text-[0.65rem] text-[#D1DDD5] font-medium mt-0.5 whitespace-nowrap">
-                Outdoor Rental & Gear
+              {/* Ẩn phụ đề trên màn hình < sm để tránh tràn ngang header mobile 375px khi đã đăng nhập */}
+              <div className="hidden sm:block text-[0.62rem] sm:text-[0.65rem] text-[#C8D6CE] font-medium mt-0.5 whitespace-nowrap">
+                Alpine Field Rental
               </div>
             </div>
           </Link>
@@ -125,10 +125,10 @@ export default function PublicHeader({
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-lg text-xs font-semibold transition-all no-underline ${
+                  `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors no-underline ${
                     isActive
-                      ? "bg-white/15 text-white"
-                      : "text-[#C7D5CC] hover:text-white hover:bg-white/5"
+                      ? "bg-white/16 text-white"
+                      : "text-[#C8D6CE] hover:text-white hover:bg-white/8"
                   }`
                 }
               >

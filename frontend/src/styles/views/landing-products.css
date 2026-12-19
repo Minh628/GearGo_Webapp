@@ -20,22 +20,21 @@
   cursor: pointer;
 }
 
-/* === Landing: Hero Section === */
+/* === Landing: Hero Section — Alpine Fieldcraft === */
 .lp-hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(circle at 85% 15%, rgba(58, 100, 117, 0.28) 0%, transparent 45%),
-    radial-gradient(circle at 10% 75%, rgba(224, 122, 67, 0.18) 0%, transparent 40%),
-    linear-gradient(135deg, var(--color-bark) 0%, var(--color-forest) 100%);
+  background: var(--color-forest);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .lp-hero-pattern {
   position: absolute;
   inset: 0;
-  opacity: 0.05;
-  background-image: radial-gradient(#ffffff 1px, transparent 1px);
-  background-size: 24px 24px;
+  opacity: 0.04;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+  background-size: 32px 32px;
   pointer-events: none;
 }
 
@@ -43,24 +42,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(224, 122, 67, 0.16);
-  color: #F8B388;
-  border: 1px solid rgba(224, 122, 67, 0.35);
-  padding: 6px 16px;
-  border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  margin-bottom: 22px;
-  box-shadow: 0 4px 16px rgba(224, 122, 67, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2ECE6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 5px 12px;
+  border-radius: var(--radius-tag);
+  font-size: 0.76rem;
+  font-weight: 600;
+  margin-bottom: 20px;
 }
 
 .lp-hero-badge-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--color-amber);
+  background: var(--color-amber-glow);
   display: inline-block;
-  box-shadow: 0 0 10px var(--color-amber);
 }
 
 .lp-hero-title {
@@ -68,65 +65,65 @@
   color: #ffffff;
   font-size: clamp(2rem, 4vw, 3.2rem);
   font-weight: 800;
-  line-height: 1.2;
-  margin-bottom: 20px;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -0.025em;
 }
 
 .lp-hero-title-accent {
-  color: var(--color-amber);
+  color: #F3B08A;
 }
 
 .lp-hero-desc {
-  color: #D1DDD5;
-  font-size: 1.05rem;
-  line-height: 1.75;
-  margin-bottom: 32px;
-  max-width: 540px;
+  color: #CEDBD3;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  margin-bottom: 28px;
+  max-width: 520px;
 }
 
 .lp-hero-btn-primary {
-  background: linear-gradient(135deg, var(--color-amber) 0%, var(--color-amber-hover) 100%);
+  background: var(--color-amber);
   color: #ffffff;
-  padding: 14px 28px;
-  border-radius: 12px;
-  border: none;
+  padding: 13px 26px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--color-amber);
   cursor: pointer;
   font-weight: 700;
-  font-size: 0.95rem;
-  box-shadow: 0 10px 24px -6px rgba(224, 122, 67, 0.45);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  font-size: 0.94rem;
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 .lp-hero-btn-primary:hover {
-  transform: translateY(-2px);
+  background: var(--color-amber-hover);
+  border-color: var(--color-amber-hover);
+  transform: translateY(-1px);
 }
 
 .lp-hero-btn-secondary {
   background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   color: #ffffff;
-  padding: 14px 26px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 13px 24px;
+  border-radius: var(--radius-control);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   cursor: pointer;
   font-weight: 600;
-  font-size: 0.95rem;
-  transition: background 0.25s ease, transform 0.25s ease;
+  font-size: 0.94rem;
+  transition: background-color 0.16s ease, transform 0.16s ease;
 }
 
 .lp-hero-btn-secondary:hover {
   background: rgba(255, 255, 255, 0.16);
-  transform: translateY(-2px);
+  transform: translateY(-1px);
 }
 
 .lp-hero-photo {
-  min-height: 460px;
-  border-radius: 28px;
+  min-height: 440px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
   position: relative;
-  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.45);
 }
 
 .lp-hero-photo-img {
@@ -170,119 +167,148 @@
   line-height: 1.4;
 }
 
-/* === Landing: Thanh đặt lịch nổi (Floating Booking Bar) === */
+/* === Landing: Thanh đặt lịch nổi — Signature Moment 1 (Field Dispatch Dock) === */
 .lp-booking-wrap {
   max-width: 1280px;
-  margin: -44px auto 0;
+  margin: -38px auto 0;
   padding: 0 24px;
   position: relative;
   z-index: 30;
 }
 
 .lp-booking-card {
-  background: #ffffff;
-  border-radius: 20px;
-  padding: 16px 24px;
-  box-shadow: 0 18px 42px -10px rgba(17, 35, 27, 0.16), 0 0 0 1px var(--color-bone);
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
+  padding: 14px 18px;
+  box-shadow: 0 14px 32px -12px rgba(14, 34, 25, 0.16), 0 0 0 1px var(--color-bone);
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px 14px;
   align-items: center;
 }
 
-.lp-booking-heading {
-  font-size: 0.92rem;
-  font-weight: 700;
-  color: var(--color-bark);
+.lp-booking-head-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   padding-right: 12px;
   border-right: 1px solid var(--color-bone);
+}
+
+.lp-booking-heading {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-bark);
+}
+
+.lp-booking-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lp-booking-preset-chip {
+  padding: 3px 7px;
+  border-radius: var(--radius-tag);
+  border: 1px solid var(--color-bone);
+  background: var(--color-cream);
+  color: var(--color-forest);
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.lp-booking-preset-chip:hover {
+  background: var(--color-parchment);
+  border-color: var(--color-forest);
 }
 
 .lp-booking-fields {
   flex: 1;
   min-width: 0;
+  gap: 10px !important;
 }
 
 .lp-booking-field {
   background: var(--color-cream);
-  padding: 8px 14px;
-  border-radius: 12px;
+  padding: 7px 10px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--color-bone);
   max-width: 100%;
 }
 
 .lp-booking-label {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--color-moss);
-  text-transform: uppercase;
   display: block;
   margin-bottom: 3px;
 }
 
 .lp-booking-date,
 .lp-booking-hour {
-  border: 1px solid var(--color-bone);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 6px;
   background: #ffffff;
-  padding: 4px 8px;
+  padding: 3px 7px;
   font-weight: 600;
   color: var(--color-bark);
   outline: none;
   cursor: pointer;
-  min-height: 34px;
+  min-height: 32px;
   max-width: 100%;
 }
 
 .lp-booking-date {
-  font-size: 0.86rem;
+  font-size: 0.82rem;
 }
 
 .lp-booking-hour {
-  font-size: 0.84rem;
+  font-size: 0.8rem;
 }
 
 .lp-booking-arrow {
   color: var(--color-sage);
-  font-size: 1.2rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
 .lp-booking-period-pill {
   background: var(--color-parchment);
-  color: #6B7280;
+  color: var(--color-sage);
   border: 1px solid var(--color-bone);
-  padding: 8px 16px;
-  border-radius: 12px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  min-height: 52px;
+  padding: 8px 11px;
+  border-radius: var(--radius-control);
+  font-size: 0.77rem;
+  font-weight: 600;
+  min-height: 46px;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
 }
 
 .lp-booking-period-pill.is-valid {
-  background: rgba(40, 90, 65, 0.12);
-  color: var(--color-moss);
-  border-color: rgba(40, 90, 65, 0.25);
+  background: var(--color-success-bg);
+  color: var(--color-success-text);
+  border-color: #C6E6D0;
 }
 
 .lp-booking-submit {
   background: var(--color-forest);
   color: #ffffff;
-  padding: 14px 26px;
-  border-radius: 12px;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
   border: none;
   cursor: pointer;
   font-weight: 700;
-  font-size: 0.94rem;
-  box-shadow: 0 6px 16px rgba(27, 63, 47, 0.3);
-  transition: background 0.2s ease;
+  font-size: 0.88rem;
+  transition: background-color 0.16s ease;
   white-space: nowrap;
 }
 
 .lp-booking-submit:hover {
-  background: #143124;
+  background: var(--color-moss);
 }
 
 /* === Landing: Danh mục phổ biến === */
@@ -520,8 +546,8 @@
 }
 
 .lp-product-card {
-  background: #ffffff;
-  border-radius: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   overflow: hidden;
   border: 1px solid var(--color-bone);
   display: flex;
@@ -530,7 +556,7 @@
 
 .lp-product-media {
   position: relative;
-  height: 200px;
+  height: 204px;
   background: var(--color-parchment);
   overflow: hidden;
 }
@@ -539,54 +565,51 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.4s ease;
+  transition: transform 0.3s ease;
 }
 
 .lp-product-card:hover .lp-product-img,
 .lp-product-media:hover .lp-product-img {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .lp-avail-badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  top: 10px;
+  right: 10px;
   color: #ffffff;
   font-size: 0.72rem;
   font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px 9px;
+  border-radius: var(--radius-tag);
 }
 
 .lp-avail-badge--catalog {
-  padding: 3px 10px;
+  padding: 3px 9px;
 }
 
 .lp-avail-badge--ok {
-  background: rgba(27, 63, 47, 0.92);
+  background: rgba(20, 51, 38, 0.94);
 }
 
 .lp-avail-badge--muted {
-  background: rgba(107, 114, 128, 0.9);
+  background: rgba(58, 72, 64, 0.92);
 }
 
 .lp-avail-badge--out {
-  background: rgba(239, 68, 68, 0.92);
+  background: rgba(185, 28, 28, 0.94);
 }
 
 .lp-promo-tag {
   position: absolute;
-  top: 12px;
-  left: 12px;
-  background: linear-gradient(135deg, var(--color-amber) 0%, var(--color-amber-hover) 100%);
+  top: 10px;
+  left: 10px;
+  background: var(--color-amber);
   color: #ffffff;
   font-size: 0.68rem;
-  padding: 3px 9px;
-  border-radius: 8px;
-  font-weight: 800;
-  box-shadow: 0 2px 8px rgba(224, 122, 67, 0.35);
+  padding: 3px 8px;
+  border-radius: var(--radius-tag);
+  font-weight: 700;
 }
 
 .lp-product-body {
@@ -898,12 +921,11 @@
 }
 
 .lp-filter-card {
-  background: #ffffff;
-  border-radius: 16px;
+  background: var(--color-surface);
+  border-radius: var(--radius-panel);
   padding: 16px 18px;
   margin-bottom: 20px;
   border: 1px solid var(--color-bone);
-  box-shadow: 0 1px 3px rgba(23, 46, 35, 0.05);
 }
 
 .lp-filter-label {
@@ -1068,18 +1090,21 @@
 .lp-rent-btn {
   background: var(--color-forest);
   color: #ffffff;
-  padding: 9px 16px;
-  border-radius: 10px;
+  padding: 9px 15px;
+  border-radius: var(--radius-control);
   border: none;
   cursor: pointer;
   font-size: 0.84rem;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgba(27, 63, 47, 0.25);
-  transition: background 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.lp-rent-btn:hover:not(:disabled) {
+  background: var(--color-moss);
 }
 
 .lp-rent-btn.is-in-cart {
-  background: var(--color-moss);
+  background: var(--color-amber);
 }
 
 .lp-rent-btn:disabled {
@@ -1831,5 +1856,74 @@
   .lp-reviews-header {
     flex-wrap: wrap;
     gap: 12px;
+  }
+
+  .lp-booking-head-col {
+    width: 100%;
+    padding-right: 0;
+    padding-bottom: 10px;
+    border-right: none;
+    border-bottom: 1px solid var(--color-bone);
+  }
+}
+
+/* Signature Moment 1 (Mobile Sticky Rental Bar): Chỉ hiển thị < 768px, chừa khoảng phải cho nút Chatbot */
+.lp-mobile-dock {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .lp-catalog-container {
+    padding-bottom: 92px;
+  }
+
+  .lp-mobile-dock {
+    position: fixed;
+    left: 12px;
+    right: 82px;
+    bottom: 16px;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-panel);
+    background: rgba(20, 51, 38, 0.96);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 10px 24px rgba(14, 34, 25, 0.28);
+  }
+
+  .lp-mobile-dock-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .lp-mobile-dock-days {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .lp-mobile-dock-sub {
+    font-size: 0.68rem;
+    color: #C8D6CE;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lp-mobile-dock-cta {
+    flex-shrink: 0;
+    padding: 8px 12px;
+    border-radius: var(--radius-control);
+    border: none;
+    background: var(--color-amber);
+    color: #ffffff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
   }
 }

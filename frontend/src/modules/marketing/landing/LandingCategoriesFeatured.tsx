@@ -80,7 +80,6 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
       {/* Categories Section */}
       <section className="lp-cat-section">
         <div className="lp-section-header">
-          <span className="lp-section-eyebrow lp-section-eyebrow--amber">Khám phá kho đồ</span>
           <h2 className="lp-section-title">
             Danh mục phổ biến
           </h2>
@@ -134,7 +133,6 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
       <section className="lp-featured-section">
         <div className="flex justify-between items-end mb-6 lp-featured-header">
           <div>
-            <span className="lp-section-eyebrow lp-section-eyebrow--moss">Lựa chọn hàng đầu</span>
             <h2 className="lp-section-title lp-section-title--featured">Sản phẩm nổi bật</h2>
           </div>
           <button onClick={() => navigate("/products")} className="lp-featured-link">
@@ -172,10 +170,10 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
 
                   <div className="flex justify-between items-end mt-auto pt-3 lp-product-footer">
                     <div>
-                      <div className="lp-product-price">
+                      <div className="lp-product-price font-mono-num">
                         {fmt(p.pricePerDay)}<span className="lp-product-price-unit"> / ngày</span>
                       </div>
-                      <div className="lp-product-deposit">Cọc bảo đảm: {fmt(p.deposit)}</div>
+                      <div className="lp-product-deposit font-mono-num">Cọc bảo đảm: {fmt(p.deposit)}</div>
                     </div>
                     <span className="lp-product-arrow">→</span>
                   </div>

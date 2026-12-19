@@ -7,6 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
+  // Cô lập unit test khỏi frontend/.env cục bộ (VITE_API_URL) để kết quả nhất quán giữa máy dev và CI
+  envDir: "./test",
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

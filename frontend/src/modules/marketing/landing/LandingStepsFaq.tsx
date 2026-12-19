@@ -11,7 +11,6 @@ export function LandingStepsFaq() {
       <section className="lp-steps-section">
         <div className="lp-container">
           <div className="lp-section-header lp-section-header--steps">
-            <span className="lp-section-eyebrow lp-section-eyebrow--amber">Đơn giản & Nhanh chóng</span>
             <h2 className="lp-section-title">
               Quy trình thuê 4 bước tại GearGo
             </h2>
@@ -61,7 +60,7 @@ export function LandingStepsFaq() {
           {LANDING_FAQS.map((f, i) => (
             <details key={i} className="lp-faq-item">
               <summary className="lp-faq-summary">
-                <span className="lp-faq-star">✦</span> {f.q}
+                {f.q}
               </summary>
               <div className="lp-faq-answer">{f.a}</div>
             </details>

@@ -15,6 +15,8 @@ export interface PresetCombo {
   badge: string;
   peopleLabel: string;
   tripType: string;
+  /** Quy mô đóng gói & tải trọng tham khảo cho khách chọn phương tiện di chuyển */
+  packScale?: string;
   summary: string;
   highlight: string;
   recommendedDays: number;

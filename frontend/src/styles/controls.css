@@ -10,10 +10,10 @@
   gap: 8px;
   font-family: var(--font-body);
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
   text-decoration: none;
   white-space: nowrap;
   user-select: none;
@@ -29,43 +29,38 @@
   transform: none;
 }
 
-/* Nút chính: Xanh rừng thám hiểm */
+/* Nút chính: Xanh thông sâu Alpine */
 .btn-primary {
   background: var(--color-forest);
   color: #ffffff;
   border-color: var(--color-forest);
-  box-shadow: 0 2px 6px rgba(27, 63, 47, 0.18);
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--color-moss);
   border-color: var(--color-moss);
-  box-shadow: 0 4px 12px rgba(27, 63, 47, 0.25);
 }
 
-/* Nút phụ: Trắng viền cát tự nhiên */
+/* Nút phụ: Trắng viền đá granit mảnh */
 .btn-secondary {
   background: #ffffff;
   color: var(--color-bark);
   border-color: var(--color-bone);
-  box-shadow: 0 1px 3px rgba(17, 35, 27, 0.04);
 }
 .btn-secondary:hover:not(:disabled) {
   background: var(--color-parchment);
-  border-color: #D2C9B8;
+  border-color: var(--color-border-subtle);
   color: var(--color-forest);
 }
 
-/* Nút điểm nhấn: Ánh lửa trại ấm áp */
+/* Nút điểm nhấn: Signal Ember đạt chuẩn contrast AA >= 5.0:1 */
 .btn-accent {
   background: var(--color-amber);
   color: #ffffff;
   border-color: var(--color-amber);
-  box-shadow: 0 2px 8px rgba(224, 122, 67, 0.28);
 }
 .btn-accent:hover:not(:disabled) {
   background: var(--color-amber-hover);
   border-color: var(--color-amber-hover);
-  box-shadow: 0 4px 14px rgba(224, 122, 67, 0.35);
 }
 
 /* Nút cảnh báo / Nguy hiểm */
@@ -130,13 +125,13 @@
 .form-textarea {
   width: 100%;
   background: #ffffff;
-  border: 1px solid var(--color-bone);
-  border-radius: 10px;
-  padding: 10px 14px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-control);
+  padding: 10px 13px;
   font-size: 0.92rem;
   color: var(--color-charcoal);
   font-family: var(--font-body);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .form-input::placeholder,

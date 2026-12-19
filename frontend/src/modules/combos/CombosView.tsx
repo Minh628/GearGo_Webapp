@@ -15,22 +15,22 @@ export default function CombosView() {
 
   return (
     <div className="cb-page">
-      {/* Banner giới thiệu ngắn gọn đầu trang */}
+      {/* Banner giới thiệu ngắn gọn đầu trang — tối giản theo ngôn ngữ Alpine Fieldcraft */}
       <section className="cb-hero">
         <div className="cb-hero-inner">
           <div className="cb-hero-badge">
-            <Icon name="sparkles" size={14} /> Trọn bộ dã ngoại — Tiết kiệm thời gian chọn đồ
+            <Icon name="package" size={14} /> Trọn bộ dã ngoại theo kịch bản chuyến đi
           </div>
           <h1 className="cb-hero-title">Combo Dã Ngoại GearGo</h1>
           <p className="cb-hero-desc">
-            Chọn nhanh gói Combo đóng sẵn với giá ưu đãi, hoặc tùy chỉnh bộ đồ mẫu theo số người và thêm toàn bộ vào giỏ thuê chỉ trong một lần bấm.
+            Chọn nhanh gói Combo đóng sẵn với giá ưu đãi, hoặc tùy chỉnh bộ đồ mẫu theo số người, quy mô tải cốp và thêm toàn bộ vào giỏ thuê trong một lần bấm.
           </p>
           <div className="cb-hero-actions">
             <a href="#preset-combos" className="cb-hero-cta">
-              Tùy chỉnh bộ đồ theo chuyến đi ↓
+              Tùy chỉnh bộ đồ theo chuyến đi
             </a>
             <Link to="/products" className="cb-hero-link">
-              Xem tất cả thiết bị lẻ →
+              Xem tất cả thiết bị lẻ
             </Link>
           </div>
         </div>
@@ -137,11 +137,16 @@ export default function CombosView() {
                   </div>
                   <div className="cb-preset-name">{preset.name}</div>
                   <div className="cb-preset-trip">{preset.tripType}</div>
+                  {preset.packScale && (
+                    <div className="cb-preset-scale">
+                      <Icon name="box" size={13} /> {preset.packScale}
+                    </div>
+                  )}
                   <p className="cb-preset-summary">{preset.summary}</p>
                   <div className="cb-preset-foot">
                     <span className="cb-preset-highlight">✓ {preset.highlight}</span>
                     <span className="cb-preset-cta">
-                      {active ? "Đang tùy chỉnh" : "Chọn tùy chỉnh →"}
+                      {active ? "Đang tùy chỉnh" : "Tùy chỉnh bộ"}
                     </span>
                   </div>
                 </button>

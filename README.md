@@ -8,9 +8,10 @@ Nền tảng quản lý và cho thuê thiết bị dã ngoại & cắm trại (*
 
 | Thành phần | Công nghệ chính |
 |---|---|
-| **Backend** | ASP.NET Core Web API (`.NET 10`), Entity Framework Core 9, SQL Server 2022 (`Docker`), JWT Bearer + ASP.NET Core Identity (RBAC động `[RequirePermission]`), `DonThueExpirationJob` (quét hết hạn giữ chỗ 15 phút) |
-| **Frontend** | React 19, TypeScript 5.7, Vite 8, Tailwind CSS 4, React Router DOM 7 (`BrowserRouter`) |
-| **Kiểm thử** | xUnit (`backend/test/GearGo.Tests`), Vitest (`frontend`), Playwright E2E 10 phân hệ (`tests/playwright`) |
+| **Backend** | ASP.NET Core Web API (`.NET 10`), Entity Framework Core 9, PostgreSQL (`UseNpgsql`, hỗ trợ SQL Server 2022 qua `docker-compose.yml`), JWT Bearer + ASP.NET Core Identity (RBAC động `[RequirePermission]`), `DonThueExpirationJob` (quét hết hạn giữ chỗ 15 phút), Chatbot AI Proxy (`POST /api/chatbot/messages` + `PromptInjectionGuard` + `ChatbotRateLimiter`) |
+| **Frontend** | React 19, TypeScript 5.7, Vite 8, Tailwind CSS 4, **React Router v7 (`react-router` Declarative Mode)**, trang Combo (`/combos`), Floating AI Chatbot Widget (`PublicLayout`) |
+| **AI & Automation** | `n8n` self-host + `pgvector/pgvector:pg16` (internal-only) + Google Gemini (cấu hình động `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`) cho Chatbot RAG & Email (`integrations/n8n/`) |
+| **Kiểm thử** | xUnit (`backend/test/GearGo.Tests`), Vitest (`frontend`), Playwright E2E + Security Smoke (`tests/playwright`) |
 | **Tài liệu & Automation** | Python `python-docx` (`scripts/chuong7`), Playwright auto-annotation (`capture_71_ucs.mjs`) |
 
 ---
@@ -26,15 +27,21 @@ Nền tảng quản lý và cho thuê thiết bị dã ngoại & cắm trại (*
 
 ## 3. Hướng dẫn khởi chạy dự án
 
-### Bước 1: Khởi tạo SQL Server (Docker)
-Tại thư mục gốc dự án:
+### Bước 1: Cơ sở dữ liệu (PostgreSQL mặc định / SQL Server Docker)
+- **PostgreSQL (mặc định đang cấu hình trong `backend/Program.cs`):** cấu hình `ConnectionStrings__Postgres` trong `.env` hoặc `backend/appsettings.json`.
+- **SQL Server 2022 (Docker tùy chọn qua `docker-compose.yml` gốc):**
 ```powershell
 docker compose up -d
 ```
-- Container: `geargo-sql` (SQL Server 2022 Developer)
-- Host port: **`11433`** → Container port: `1433` (tránh xung đột port `1433` mặc định)
-- Tài khoản `sa`: mật khẩu `GearGo@123` (đã cấu hình sẵn trong `backend/appsettings.json`)
+- Container: `geargo-sql` (SQL Server 2022 Developer) · Host port: **`11433`** → Container port: `1433`
 - Dừng container: `docker compose down` · Xóa dữ liệu volume: `docker compose down -v`
+
+### Bước 1b (Tùy chọn): Khởi chạy n8n Email & Chatbot AI RAG (`pgvector:pg16`)
+Xem hướng dẫn chi tiết tại [integrations/n8n/README.md](integrations/n8n/README.md).
+```powershell
+docker compose -f integrations/n8n/docker-compose.n8n.yml up -d
+```
+- Cấu hình biến môi trường động qua `.env` (mẫu tại `.env.example`): `CHATBOT_WEBHOOK_URL`, `CHATBOT_N8N_API_KEY`, `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`, `PGVECTOR_PASSWORD`. Khi n8n chưa bật, Backend Proxy tự trả về phản hồi fallback an toàn dẫn tới `/combos` và `/products`.
 
 ### Bước 2: Chạy Backend (Port `5000`)
 ```powershell
@@ -55,8 +62,7 @@ dotnet run --project backend/GearGo.csproj --urls http://localhost:5000
 npm --prefix frontend install
 npm --prefix frontend run dev -- --port 8443 --host
 ```
-- File `frontend/.env.development` đã cấu hình sẵn `VITE_API_URL=http://localhost:5000` và `VITE_USE_MOCK=false` để kết nối trực tiếp Backend & SQL Server thật.
-- Để tạm chạy chế độ Demo offline (localStorage), đặt `VITE_USE_MOCK=true` trong `frontend/.env.local`.
+- File `frontend/.env` cấu hình `VITE_API_URL=http://localhost:5000` để kết nối trực tiếp Backend & PostgreSQL thật.
 
 ---
 
@@ -82,7 +88,7 @@ Mật khẩu chung cho toàn bộ tài khoản seed: **`GearGo@2026`**
 ## 5. Tổng quan 10 Phân hệ nghiệp vụ
 
 1. **PH1 – Tài khoản & Nhân viên (`UC1.1`–`UC1.13`):** Đăng ký, đăng nhập 2 cổng, quên mật khẩu OTP, hồ sơ cá nhân, quản lý khách hàng/nhân viên và phân quyền RBAC động (`[RequirePermission]`).
-2. **PH2 – Tư vấn, Danh mục & Khả dụng (`UC2.1`–`UC2.4.2`):** Lọc/tìm kiếm thiết bị, tính tồn kho khả dụng theo lịch thuê (`Sweep Line`), ràng buộc ngày nhận/trả hợp lệ, tư vấn bộ đồ AI.
+2. **PH2 – Danh mục, Combo & Khả dụng (`UC2.1`–`UC2.4.2`):** Ảnh danh mục (`hinh_anh`, upload/URL cho Admin), lọc/tìm kiếm thiết bị, tính tồn kho khả dụng theo lịch thuê (`Sweep Line`), trang **Combo (`/combos`)** 2 khối (Combo kho thật + Preset tùy chỉnh thêm cả bộ qua `POST /api/gio-thue/them-bo-do`), và **Floating AI Chatbot Widget** (`POST /api/chatbot/messages` → n8n RAG `pgvector` + Gemini).
 3. **PH3 – Giỏ thuê, Đặt giữ chỗ & Hủy đơn (`UC3.1`–`UC3.4`):** Báo giá theo block 24h, áp mã khuyến mãi, tạo đơn giữ chỗ 15 phút (`HanThanhToan` chuẩn UTC), theo dõi & hủy đơn.
 4. **PH4 – Chuẩn bị, Bàn giao & Nhận trả (`UC4.1`–`UC4.5`):** Phân công mã thiết bị thực tế, xuất phiếu bàn giao, nhận trả một phần/toàn phần, xử lý quá hạn & không đến nhận.
 5. **PH5 – Thanh toán, Phụ phí, Đối soát & Hoàn tiền (`UC5.1`–`UC5.7`):** Thanh toán VietQR 15 phút, lập/duyệt/tranh chấp phụ phí, đối soát tiền cọc, thu bổ sung, hoàn tiền & điều chỉnh tài chính sau chốt.
@@ -98,7 +104,12 @@ Mật khẩu chung cho toàn bộ tài khoản seed: **`GearGo@2026`**
 
 ### Backend Unit / Integration Tests (xUnit)
 ```powershell
-dotnet test GearGo_Webapp.sln
+dotnet test backend/test/GearGo.Tests/GearGo.Tests.csproj
+```
+
+### Frontend Build & Unit Tests (Vitest)
+```powershell
+Push-Location frontend; npm run build; npm test; Pop-Location
 ```
 
 ### Playwright E2E (10 phân hệ)
@@ -153,14 +164,17 @@ GearGo_Webapp/
 │   │   ├── context/             # AppContext & AppState types
 │   │   ├── features/permissions/# RBAC PermissionsContext & hooks
 │   │   ├── hooks/               # useAppStoreState, useAppEffects, useAppProviderValue, useBootstrapData...
-│   │   ├── layouts/             # PublicLayout, AuthLayout, WorkspaceLayout
-│   │   ├── modules/             # Các module nghiệp vụ (auth, catalog, orders, inventory, marketing, reports...)
-│   │   ├── routes/              # routeMap.ts, AppRouterView.tsx
-│   │   ├── services/            # apiClient, api/*, mappers/*
-│   │   ├── views/               # CustomerPortal, WorkspaceView
+│   │   ├── layouts/             # PublicLayout (+ FloatingChatWidget), AuthLayout, WorkspaceLayout
+│   │   ├── modules/             # Các module nghiệp vụ (auth, catalog, combos, chatbot, orders, inventory, marketing, reports...)
+│   │   ├── routes/              # AppRouterView.tsx (react-router v7 + RequireCustomerAuth / RequireStaffAuth)
+│   │   ├── services/            # apiClient, api/* (gồm chatbotApi, cartApi...), mappers/*
+│   │   ├── views/               # WorkspaceView
 │   │   └── App.tsx              # Root component
+│   ├── test/                    # Vitest unit/component tests
 │   ├── .env.development         # Cấu hình kết nối Backend thật mặc định
 │   └── package.json
+├── integrations/
+│   └── n8n/                     # Docker Compose n8n + pgvector:pg16 (internal-only), Email & 2-workflow RAG, FAQ markdown
 ├── tests/
 │   └── playwright/
 │       ├── backend/             # 10 phân hệ API E2E tests

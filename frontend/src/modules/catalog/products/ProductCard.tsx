@@ -74,12 +74,12 @@ export function ProductCard({
         </div>
         <div className="flex justify-between items-end mt-auto pt-3 lp-product-footer">
           <div>
-            <div className="lp-product-price lp-product-price--sm">
+            <div className="lp-product-price lp-product-price--sm font-mono-num">
               {fmt(p.pricePerDay)}<span className="lp-product-price-unit lp-product-price-unit--sm"> / ngày</span>
             </div>
-            <div className="lp-product-deposit lp-product-deposit--sm">Cọc: {fmt(p.deposit)}</div>
+            <div className="lp-product-deposit lp-product-deposit--sm font-mono-num">Cọc: {fmt(p.deposit)}</div>
             {datesSelected && days > 1 && (
-              <div className="lp-product-total-hint">
+              <div className="lp-product-total-hint font-mono-num">
                 Tổng {days} ngày: {fmt(p.pricePerDay * days)}
               </div>
             )}

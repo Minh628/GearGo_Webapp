@@ -579,15 +579,18 @@ async function main() {
       1
     );
 
-    // UC2.4: Nhận tư vấn bộ dụng cụ bằng AI
+    // UC2.4: Chọn gói Combo dã ngoại & tùy chỉnh bộ dụng cụ (/combos)
     await page.goto(BASE_URL, { waitUntil: 'domcontentloaded' });
     await page.waitForTimeout(800);
-    const aiBtn = page.getByRole('button', { name: /Tư vấn AI|Gợi ý AI|Trợ lý AI|Tư vấn/i }).first();
-    if (await aiBtn.isVisible().catch(() => false)) {
-      await aiBtn.click({ timeout: 5000 }).catch(() => {});
+    const comboLink = page.getByRole('link', { name: /^Combo$/i }).first();
+    if (await comboLink.isVisible().catch(() => false)) {
+      await comboLink.click({ timeout: 5000 }).catch(() => {});
+      await page.waitForTimeout(600);
+    } else {
+      await page.goto(`${BASE_URL}/combos`, { waitUntil: 'domcontentloaded' });
       await page.waitForTimeout(600);
     }
-    await annotateAuto(page, 'UC2.4', 'UC2_4', 'Giao diện Nhận tư vấn bộ dụng cụ bằng AI (SCR-2.4)', [...MODAL_SCOPES, '.ai-panel', 'main'], { maxItems: 8 });
+    await annotateAuto(page, 'UC2.4', 'UC2_4', 'Giao diện Gói Combo & Tùy chỉnh bộ dụng cụ (SCR-2.4)', [...MODAL_SCOPES, 'main'], { maxItems: 8 });
     await ctx.close();
   }
 

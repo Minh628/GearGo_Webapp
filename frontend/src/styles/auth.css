@@ -3,12 +3,13 @@
    ========================================================================== */
 
 .auth-page {
-  min-height: calc(85vh - 70px);
+  /* Để nền trong suốt hòa vào khung nền xanh thông sâu của AuthLayout */
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 32px 16px;
-  background-color: var(--color-cream);
+  padding: 8px 0;
+  background-color: transparent;
 }
 
 .auth-wrapper {
@@ -22,44 +23,43 @@
 
 .auth-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .auth-icon-badge {
-  width: 52px;
-  height: 52px;
-  border-radius: 16px;
-  background: var(--color-forest);
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-panel);
+  background: var(--color-amber);
   color: white;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   margin-bottom: 12px;
-  box-shadow: 0 4px 14px rgba(27, 63, 47, 0.2);
 }
 
 .auth-title {
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 700;
-  color: var(--color-bark);
+  color: #ffffff;
   margin-bottom: 6px;
   letter-spacing: -0.02em;
 }
 
 .auth-subtitle {
-  color: #6B7280;
+  color: #C8D6CE;
   font-size: 0.88rem;
   line-height: 1.5;
 }
 
 .auth-card {
-  background: #ffffff;
+  background: var(--color-surface);
   border: 1px solid var(--color-bone);
-  border-radius: 20px;
-  padding: 32px;
-  box-shadow: 0 8px 32px rgba(17, 35, 27, 0.06);
+  border-radius: var(--radius-panel);
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(14, 34, 25, 0.18);
 }
 
 .auth-form {

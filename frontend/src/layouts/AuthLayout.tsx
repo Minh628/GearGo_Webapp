@@ -8,29 +8,29 @@ export interface AuthLayoutProps {
 
 export default function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-gradient-to-br from-[#163528] via-[#10291F] to-[#0A1A13] text-white p-4 sm:p-6 font-[family-name:var(--font-body)]">
+    <div className="min-h-screen flex flex-col justify-between bg-[var(--color-bark)] text-white p-4 sm:p-6 font-[family-name:var(--font-body)]">
       {/* Top Header */}
-      <div className="max-w-6xl w-full mx-auto flex items-center justify-between py-2">
+      <div className="max-w-6xl w-full mx-auto flex items-center justify-between py-2 border-b border-white/10">
         <Link
           to="/"
           className="flex items-center gap-2.5 text-left no-underline"
         >
-          <div className="w-9 h-9 rounded-xl bg-[var(--color-amber)] text-white flex items-center justify-center shadow-lg">
+          <div className="w-9 h-9 rounded-lg bg-[var(--color-amber)] text-white flex items-center justify-center">
             <Icon name="tent" size={20} />
           </div>
           <div>
             <div className="font-[family-name:var(--font-display)] text-white text-xl font-extrabold leading-none">
               GearGo
             </div>
-            <div className="text-[0.65rem] text-[#D1DDD5] font-medium mt-0.5">
-              Outdoor Equipment
+            <div className="text-[0.65rem] text-[#C8D6CE] font-medium mt-0.5">
+              Alpine Field Rental
             </div>
           </div>
         </Link>
 
         <Link
           to="/"
-          className="flex items-center gap-1.5 text-xs font-semibold text-gray-300 hover:text-white px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 transition-colors no-underline"
+          className="flex items-center gap-1.5 text-xs font-semibold text-[#D6E0DA] hover:text-white px-3 py-1.5 rounded-lg bg-white/6 hover:bg-white/12 border border-white/12 transition-colors no-underline"
         >
           <span>← Về trang chủ</span>
         </Link>

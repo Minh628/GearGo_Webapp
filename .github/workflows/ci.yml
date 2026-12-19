@@ -63,7 +63,6 @@ jobs:
       - name: Build Frontend production bundle
         env:
           VITE_API_URL: http://localhost:5000
-          VITE_USE_MOCK: "false"
         run: npm run build
 
   # ── Job 3: Kiểm thử E2E Playwright 10 phân hệ, SHARD thành 5 matrix jobs song song ────
@@ -124,7 +123,6 @@ jobs:
           AppSettings__AllowDemoOtp: "true"
           ConnectionStrings__DefaultConnection: "Host=localhost;Port=5432;Database=GearGoDb;Username=geargo;Password=GearGo@123"
           VITE_API_URL: http://localhost:5000
-          VITE_USE_MOCK: "false"
         run: |
           # Chờ cổng TCP 5432 của PostgreSQL container mở hoàn toàn
           for i in $(seq 1 30); do

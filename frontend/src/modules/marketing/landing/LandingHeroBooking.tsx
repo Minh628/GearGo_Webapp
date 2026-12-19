@@ -17,6 +17,16 @@ export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingPr
   const todayStr = getTodayDateStr();
   const minReturnDate = addDaysToDateStr(app.pickupDate && app.pickupDate >= todayStr ? app.pickupDate : todayStr, 1);
 
+  // Tính số mẫu đang sẵn sàng cho khoảng ngày đã chọn để hiển thị trực tiếp trên thanh lịch nổi (SM-1)
+  const readyProductCount = app.products.filter((p) => p.status === "active" && app.getAvailable(p.id) > 0).length;
+
+  const applyQuickSchedule = (offsetDays: number, durationDays: number) => {
+    const start = addDaysToDateStr(todayStr, offsetDays);
+    const end = addDaysToDateStr(start, durationDays);
+    app.setPickupDate(start);
+    app.setReturnDate(end);
+  };
+
   return (
     <>
       {/* Hero Section với hiệu ứng ánh sáng thiên nhiên và độ sâu */}
@@ -70,11 +80,29 @@ export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingPr
         </div>
       </section>
 
-      {/* Floating Booking Bar - Nằm ngoài section overflow:hidden để không bị cắt xén chân thanh bar */}
+      {/* Floating Booking Bar — Signature Moment 1: Field Dispatch Dock */}
       <div className="lp-booking-wrap">
         <div className="lp-booking-card">
-          <div className="icon-label lp-booking-heading">
-            <Icon name="calendar" size={20} /> Lịch thuê dự kiến
+          <div className="lp-booking-head-col">
+            <div className="icon-label lp-booking-heading">
+              <Icon name="calendar" size={18} /> Lịch thuê dự kiến
+            </div>
+            <div className="lp-booking-presets" aria-label="Chọn nhanh thời lượng thuê">
+              <button
+                type="button"
+                onClick={() => applyQuickSchedule(2, 2)}
+                className="lp-booking-preset-chip"
+              >
+                Cuối tuần 2N1Đ
+              </button>
+              <button
+                type="button"
+                onClick={() => applyQuickSchedule(3, 3)}
+                className="lp-booking-preset-chip"
+              >
+                Chuyến 3 ngày
+              </button>
+            </div>
           </div>
 
           <div className="flex items-center gap-3 flex-wrap lp-booking-fields">
@@ -134,10 +162,10 @@ export function LandingHeroBooking({ app, hasValidPeriod }: LandingHeroBookingPr
               </div>
             </div>
 
-            {/* Huy hiệu thời gian tính theo block 24h; bật is-valid khi khoảng thuê hợp lệ */}
-            <div className={`lp-booking-period-pill${hasValidPeriod ? " is-valid" : ""}`}>
+            {/* Huy hiệu thời gian tính theo block 24h + số mẫu khả dụng thật */}
+            <div className={`lp-booking-period-pill font-mono-num${hasValidPeriod ? " is-valid" : ""}`}>
               {hasValidPeriod
-                ? `✓ ${app.getDays()} ngày (Block 24h)`
+                ? `✓ ${app.getDays()} ngày · ${readyProductCount} mẫu sẵn kho`
                 : app.pickupDate && app.returnDate ? "Khoảng thuê không hợp lệ" : "Chọn ngày & giờ"}
             </div>
           </div>

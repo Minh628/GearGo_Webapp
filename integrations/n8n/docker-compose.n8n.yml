@@ -37,6 +37,8 @@ services:
       - N8N_PROTOCOL=http
       - GENERIC_TIMEZONE=Asia/Ho_Chi_Minh
       - N8N_BLOCK_ENV_ACCESS_IN_NODE=false
+      # Cho phép node Read/Write File chỉ đọc đúng thư mục tri thức FAQ chính thức (read-only)
+      - N8N_RESTRICT_FILE_ACCESS_TO=/geargo/knowledge
       # Cần encryption key cố định để n8n import:credentials chạy được ngay lần khởi tạo volume đầu tiên
       - N8N_ENCRYPTION_KEY=${N8N_ENCRYPTION_KEY:-geargo-local-n8n-encryption-key}
       - EMAIL_FROM=${EMAIL_FROM:-no-reply@geargo.vn}

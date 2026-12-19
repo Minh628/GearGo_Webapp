@@ -58,7 +58,6 @@ export function ComboCustomizerPanel(props: ComboCustomizerPanelProps) {
     <div className="cb-panel" aria-label={`Tùy chỉnh bộ ${preset.name}`}>
       <div className="cb-panel-head">
         <div>
-          <span className="cb-panel-eyebrow">Đang tùy chỉnh bộ mẫu</span>
           <h3 className="cb-panel-title">{preset.name}</h3>
           <p className="cb-panel-sub">
             {preset.peopleLabel} · {preset.tripType} — Thêm, bớt hoặc điều chỉnh số lượng trực tiếp theo tồn kho thật.
@@ -67,6 +66,26 @@ export function ComboCustomizerPanel(props: ComboCustomizerPanelProps) {
         <button type="button" onClick={onResetPreset} disabled={isSubmitting} className="cb-ghost-btn">
           <Icon name="refresh" size={15} /> Đặt lại theo mẫu
         </button>
+      </div>
+
+      {/* Signature Moment 2: Dải kiểm tra độ đầy đủ bộ đồ & quy mô tải cốp */}
+      <div className="cb-kit-readiness" aria-label="Tóm tắt cấu hình bộ đồ">
+        <div className="cb-kit-readiness-item">
+          <Icon name="check" size={14} />
+          <span>
+            Sẵn kho <strong className="font-mono-num">{items.length}/{preset.slots.length}</strong> hạng mục mẫu
+          </span>
+        </div>
+        {preset.packScale && (
+          <div className="cb-kit-readiness-item">
+            <Icon name="box" size={14} />
+            <span>{preset.packScale}</span>
+          </div>
+        )}
+        <div className="cb-kit-readiness-item">
+          <Icon name="shield" size={14} />
+          <span>Kiểm định vệ sinh & đủ phụ kiện đi kèm trước khi bàn giao</span>
+        </div>
       </div>
 
       <div className="cb-schedule-bar">
@@ -164,12 +183,12 @@ export function ComboCustomizerPanel(props: ComboCustomizerPanelProps) {
         </div>
 
         <aside className="cb-summary-card">
-          <div className="cb-summary-heading">Ước tính chi phí bộ combo</div>
+          <div className="cb-summary-heading">Phiếu ước tính chi phí</div>
           <div className="cb-summary-lines">
-            <div className="cb-summary-line"><span>Số lượng thiết bị</span><strong>{totals.totalItems} món ({items.length} loại)</strong></div>
-            <div className="cb-summary-line"><span>Tiền thuê ({totals.days} ngày)</span><strong>{fmt(totals.rental)}</strong></div>
-            <div className="cb-summary-line"><span>Tiền cọc hoàn trả</span><strong>{fmt(totals.deposit)}</strong></div>
-            <div className="cb-summary-total"><span>Tổng chi phí ban đầu</span><strong>{fmt(totals.initialTotal)}</strong></div>
+            <div className="cb-summary-line"><span>Số lượng thiết bị</span><strong className="font-mono-num">{totals.totalItems} món ({items.length} loại)</strong></div>
+            <div className="cb-summary-line"><span>Tiền thuê ({totals.days} ngày)</span><strong className="font-mono-num">{fmt(totals.rental)}</strong></div>
+            <div className="cb-summary-line"><span>Tiền cọc hoàn trả</span><strong className="font-mono-num">{fmt(totals.deposit)}</strong></div>
+            <div className="cb-summary-total"><span>Tổng chi phí ban đầu</span><strong className="font-mono-num">{fmt(totals.initialTotal)}</strong></div>
           </div>
           <p className="cb-summary-note">Giá chính thức & khuyến mãi được máy chủ chốt lại khi đồng bộ vào giỏ thuê.</p>
 

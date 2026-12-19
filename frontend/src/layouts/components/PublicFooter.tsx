@@ -3,7 +3,7 @@ import Icon from "../../components/Icon";
 
 export default function PublicFooter() {
   return (
-    <footer className="site-footer bg-[#132A1F] text-white pt-12 pb-8 border-t border-white/10 mt-auto">
+    <footer className="site-footer bg-[var(--color-bark)] text-white pt-12 pb-8 border-t border-white/12 mt-auto">
       <div className="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8 text-sm">
         {/* Brand Info */}
         <div>

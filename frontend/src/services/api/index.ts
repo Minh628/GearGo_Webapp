@@ -23,4 +23,5 @@ export * from "./reviewApi";
 export * from "./notificationApi";
 export * from "./reportApi";
 export * from "./auditApi";
+export * from "./chatbotApi";
 

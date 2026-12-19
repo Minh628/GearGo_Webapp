@@ -15,6 +15,7 @@ export default function ProductsView() {
   const { app, routeProductId } = vm;
   const navigate = useNavigate();
   const paging = usePagination(vm.filtered, 6);
+  const cartQty = app.cart.reduce((sum, item) => sum + item.qty, 0);
 
   if (routeProductId) {
     const p = app.products.find((prod) => prod.id === routeProductId);
@@ -137,6 +138,31 @@ export default function ProductsView() {
         }}
         itemLabel="sản phẩm"
       />
+
+      {/* Signature Moment 1 (Mobile): Thanh tóm tắt lịch thuê & giỏ hàng dính đáy < 768px (0 nhân đôi input[type=date]) */}
+      <div className="lp-mobile-dock" role="region" aria-label="Tóm tắt lịch thuê nhanh">
+        <div className="lp-mobile-dock-info">
+          <span className="lp-mobile-dock-days font-mono-num">
+            {vm.datesSelected ? `${app.getDays()} ngày thuê` : "Chưa chọn lịch"}
+          </span>
+          <span className="lp-mobile-dock-sub">
+            {vm.datesSelected ? `${app.pickupDate} → ${app.returnDate}` : "Chọn ngày để xem tồn kho"}
+          </span>
+        </div>
+        {cartQty > 0 ? (
+          <button type="button" onClick={() => navigate("/cart")} className="lp-mobile-dock-cta">
+            Giỏ thuê ({cartQty})
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            className="lp-mobile-dock-cta"
+          >
+            {vm.datesSelected ? "Đổi lịch" : "Chọn ngày"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }

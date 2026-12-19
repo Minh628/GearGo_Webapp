@@ -42,8 +42,9 @@ export function toRelativeAssetUrl(url: string): string {
   return trimmed;
 }
 
+// Kích hoạt API thật mặc định khi có VITE_API_URL; khi chạy unit test cô lập không nạp URL sẽ tự fallback
 export function isRealApiEnabled(): boolean {
-  return Boolean(API_BASE) && env.VITE_USE_MOCK !== "true";
+  return Boolean(API_BASE);
 }
 
 export function getAuthToken(): string | null {
