@@ -18,6 +18,8 @@ using GearGo.Exceptions;
           {
               _logger.LogWarning("NghiepVuException {MaLoi}: {Message}", ex.MaLoi, ex.Message);
               context.Response.StatusCode = GetStatusCode(ex);
+              if (ex is ChatbotRateLimitException rl)
+                  context.Response.Headers["Retry-After"] = rl.RetryAfterSeconds.ToString();
               context.Response.ContentType = "application/json";
               await context.Response.WriteAsync(JsonSerializer.Serialize(
                   new { maLoi = ex.MaLoi, thongDiep = ex.Message, chiTiet = ex.ChiTiet }));
@@ -58,6 +60,7 @@ using GearGo.Exceptions;
           ChiPhiHuyDaThayDoiException    => 409,
           ChinhSachHuyChuaDuException    => 409,
           DonDaHuyKhacYDinhException     => 409,
+          ChatbotRateLimitException      => 429,
           KetQuaHoanKhongKhopException   => 400,
           _                              => 400
       };

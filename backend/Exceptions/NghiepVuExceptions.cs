@@ -96,3 +96,15 @@ namespace GearGo.Exceptions;
   public class DonDaHuyKhacYDinhException : NghiepVuException
   { public DonDaHuyKhacYDinhException(string msg, object? ct = null) : base("DON_DA_HUY_KHAC_Y_DINH", msg, ct) {} }
 
+
+  // ── Chatbot AI Proxy (TASK-05 / SEC-08) ──
+
+  public class ChatbotRateLimitException : NghiepVuException
+  {
+      public int RetryAfterSeconds { get; }
+      public ChatbotRateLimitException(string msg, int retryAfterSeconds = 60, object? ct = null)
+          : base("VUOT_GIOI_HAN_CHAT", msg, ct)
+      {
+          RetryAfterSeconds = Math.Max(1, retryAfterSeconds);
+      }
+  }

@@ -304,6 +304,21 @@ builder.Services.AddScoped<INhanVienService, NhanVienService>();
 // ── W6-T2 & W6-T3 (Kiện Minh): Quản trị khuyến mãi & Kiểm soát áp mã ──
 builder.Services.AddScoped<IQuanTriKhuyenMaiService, QuanTriKhuyenMaiService>();
 
+// ── TASK-05: Chatbot AI Backend Proxy (n8n RAG + Gemini động + SEC-01/02/05/08) ──
+builder.Services.Configure<GearGo.Configuration.ChatbotOptions>(opt =>
+{
+    builder.Configuration.GetSection(GearGo.Configuration.ChatbotOptions.Section).Bind(opt);
+    // Cho phép ghi đè qua biến môi trường phẳng theo .env.example (ưu tiên env nếu đã khai báo)
+    var envWebhook = Environment.GetEnvironmentVariable("CHATBOT_WEBHOOK_URL");
+    if (!string.IsNullOrWhiteSpace(envWebhook))
+        opt.ChatWebhookUrl = envWebhook.Trim();
+    var envApiKey = Environment.GetEnvironmentVariable("CHATBOT_N8N_API_KEY");
+    if (!string.IsNullOrWhiteSpace(envApiKey))
+        opt.ApiKey = envApiKey.Trim();
+});
+builder.Services.AddSingleton<IChatbotRateLimiter, ChatbotRateLimiter>();
+builder.Services.AddHttpClient<IChatbotProxyService, ChatbotProxyService>();
+
 var app = builder.Build();
 
 

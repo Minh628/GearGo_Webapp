@@ -1,0 +1,222 @@
+{
+  "name": "GearGo — RAG Ingest (4 Nguồn Admin-Trusted → PGVector)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "ingest-manual-trigger",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "ingest-schedule-trigger",
+      "name": "Schedule Every 6h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [0, 200]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT sp.ma_san_pham, sp.ma_san_pham_hien_thi, sp.ten_san_pham, sp.thuong_hieu, sp.mo_ta, sp.suc_chua, sp.kich_thuoc, sp.thong_so, sp.gia_thue_moi_ngay, sp.muc_coc_moi_thiet_bi, dm.ten_danh_muc FROM \"SAN_PHAM\" sp INNER JOIN \"DANH_MUC_SAN_PHAM\" dm ON dm.ma_danh_muc = sp.ma_danh_muc WHERE sp.trang_thai_kinh_doanh = 'DangKinhDoanh' AND dm.trang_thai = 'HienThi' ORDER BY sp.ma_san_pham ASC;"
+      },
+      "id": "ingest-read-products",
+      "name": "1. Read Active SanPham",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [280, -120],
+      "credentials": {
+        "postgres": {
+          "id": "geargo-app-postgres",
+          "name": "GearGo App PostgreSQL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT ma_danh_muc, ten_danh_muc, mo_ta, thu_tu_hien_thi FROM \"DANH_MUC_SAN_PHAM\" WHERE trang_thai = 'HienThi' ORDER BY thu_tu_hien_thi ASC;"
+      },
+      "id": "ingest-read-categories",
+      "name": "2. Read Visible DanhMuc",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [280, 40],
+      "credentials": {
+        "postgres": {
+          "id": "geargo-app-postgres",
+          "name": "GearGo App PostgreSQL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT DISTINCT ON (ten_chinh_sach) ma_chinh_sach, ten_chinh_sach, phien_ban, thoi_diem_ap_dung, noi_dung_chinh_sach FROM \"CHINH_SACH\" WHERE thoi_diem_ap_dung <= NOW() ORDER BY ten_chinh_sach, thoi_diem_ap_dung DESC, phien_ban DESC;"
+      },
+      "id": "ingest-read-policies",
+      "name": "3. Read Current ChinhSach",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [280, 200],
+      "credentials": {
+        "postgres": {
+          "id": "geargo-app-postgres",
+          "name": "GearGo App PostgreSQL"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "fileSelector": "/geargo/knowledge/geargo_faq_chinh_sach.md"
+      },
+      "id": "ingest-read-faq",
+      "name": "4. Read Official FAQ File",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [280, 360]
+    },
+    {
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 4
+      },
+      "id": "ingest-merge-4-sources",
+      "name": "Merge 4 Trusted Sources",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [560, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "// [SEC-01 & SEC-03] Chỉ xử lý 4 nguồn Admin-trusted (SanPham, DanhMuc, ChinhSach, FAQ), CẤM DanhGia.\n// Chuẩn hóa NFKC + xóa Unicode Tag U+E0000-U+E007F, zero-width, bidi, HTML và markdown image trước khi embed.\nconst cleanText = (raw) => {\n  if (!raw) return '';\n  const stripped = String(raw)\n    .normalize('NFKC')\n    .replace(/[\\u{E0000}-\\u{E007F}]/gu, '')\n    .replace(/[\\u200B-\\u200F\\u202A-\\u202E\\u2060-\\u206F\\uFEFF\\u00AD]/g, '')\n    .replace(/!\\[[^\\]]*\\]\\([^)]*\\)/g, '')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/\\s+/g, ' ')\n    .trim();\n  return stripped;\n};\n\nconst chunks = [];\n\nfor (const item of $input.all()) {\n  const j = item.json || {};\n\n  // Nguồn 1: Sản phẩm đang kinh doanh\n  if (j.ma_san_pham !== undefined) {\n    const content = cleanText([\n      `Sản phẩm [ID=${j.ma_san_pham}]: ${j.ten_san_pham} (${j.ten_danh_muc || 'Thiết bị'}).`,\n      j.thuong_hieu ? `Thương hiệu: ${j.thuong_hieu}.` : '',\n      j.suc_chua ? `Sức chứa: ${j.suc_chua} người.` : '',\n      `Giá thuê: ${j.gia_thue_moi_ngay}đ/ngày. Tiền cọc: ${j.muc_coc_moi_thiet_bi}đ/thiết bị.`,\n      j.mo_ta ? `Mô tả: ${j.mo_ta}` : '',\n      j.thong_so ? `Thông số: ${j.thong_so}` : ''\n    ].filter(Boolean).join(' '));\n    chunks.push({\n      json: {\n        doc_key: `san_pham:${j.ma_san_pham}`,\n        source_type: 'SanPham',\n        entity_id: Number(j.ma_san_pham),\n        content\n      }\n    });\n    continue;\n  }\n\n  // Nguồn 2: Danh mục hiển thị\n  if (j.ma_danh_muc !== undefined) {\n    const content = cleanText(`Danh mục thiết bị GearGo: ${j.ten_danh_muc}. ${j.mo_ta || ''}`);\n    chunks.push({\n      json: {\n        doc_key: `danh_muc:${j.ma_danh_muc}`,\n        source_type: 'DanhMucSanPham',\n        entity_id: Number(j.ma_danh_muc),\n        content\n      }\n    });\n    continue;\n  }\n\n  // Nguồn 3: Chính sách hiện hành\n  if (j.ma_chinh_sach !== undefined) {\n    const content = cleanText(`Chính sách GearGo (${j.ten_chinh_sach || 'Chính sách'} v${j.phien_ban}): ${j.noi_dung_chinh_sach || ''}`);\n    chunks.push({\n      json: {\n        doc_key: `chinh_sach:${j.ma_chinh_sach}`,\n        source_type: 'ChinhSach',\n        entity_id: Number(j.ma_chinh_sach),\n        content\n      }\n    });\n    continue;\n  }\n\n  // Nguồn 4: Tài liệu FAQ chính thức (binary markdown)\n  if (item.binary && item.binary.data) {\n    const rawMd = Buffer.from(item.binary.data.data, 'base64').toString('utf8');\n    const sections = rawMd.split(/^##\\s+/m).map((s) => s.trim()).filter(Boolean);\n    sections.forEach((sec, idx) => {\n      const content = cleanText(sec);\n      if (content.length >= 20) {\n        chunks.push({\n          json: {\n            doc_key: `faq:section_${idx + 1}`,\n            source_type: 'OfficialFaq',\n            entity_id: null,\n            content\n          }\n        });\n      }\n    });\n  }\n}\n\nreturn chunks;"
+      },
+      "id": "ingest-sanitize-chunk",
+      "name": "Sanitize & Chunk Corpus (SEC-01/03)",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [820, 120]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'https://generativelanguage.googleapis.com/v1beta/models/' + $env.GEMINI_EMBEDDING_MODEL + ':embedContent' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $env.GEMINI_API_KEY }}"
+            },
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ content: { parts: [{ text: $json.content }] } }) }}",
+        "options": {
+          "timeout": 15000
+        }
+      },
+      "id": "ingest-gemini-embed",
+      "name": "Gemini Embeddings ($env.GEMINI_EMBEDDING_MODEL)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [1080, 120]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gắn vector vừa embed với metadata chunk để upsert PGVector\nconst prev = $('Sanitize & Chunk Corpus (SEC-01/03)').all();\nconst embeds = $input.all();\nreturn embeds.map((item, idx) => {\n  const meta = prev[idx].json;\n  const values = item.json?.embedding?.values || [];\n  if (!Array.isArray(values) || values.length === 0) {\n    throw new Error(`Thiếu vector embedding cho ${meta.doc_key}`);\n  }\n  return {\n    json: {\n      doc_key: meta.doc_key,\n      source_type: meta.source_type,\n      entity_id: meta.entity_id,\n      content: meta.content,\n      vector_literal: `[${values.join(',')}]`\n    }\n  };\n});"
+      },
+      "id": "ingest-prepare-upsert",
+      "name": "Prepare PGVector Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1320, 120]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "CREATE EXTENSION IF NOT EXISTS vector;\nCREATE TABLE IF NOT EXISTS rag_documents (\n  doc_key TEXT PRIMARY KEY,\n  source_type TEXT NOT NULL,\n  entity_id BIGINT NULL,\n  content TEXT NOT NULL,\n  embedding vector NOT NULL,\n  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()\n);\nINSERT INTO rag_documents (doc_key, source_type, entity_id, content, embedding, updated_at)\nVALUES ($1, $2, $3, $4, $5::vector, NOW())\nON CONFLICT (doc_key) DO UPDATE SET\n  source_type = EXCLUDED.source_type,\n  entity_id = EXCLUDED.entity_id,\n  content = EXCLUDED.content,\n  embedding = EXCLUDED.embedding,\n  updated_at = NOW();",
+        "options": {
+          "queryReplacement": "={{ [$json.doc_key, $json.source_type, $json.entity_id, $json.content, $json.vector_literal] }}"
+        }
+      },
+      "id": "ingest-upsert-pgvector",
+      "name": "Upsert PGVector (Internal)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [1560, 120],
+      "credentials": {
+        "postgres": {
+          "id": "geargo-pgvector-internal",
+          "name": "GearGo PGVector Internal"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          { "node": "1. Read Active SanPham", "type": "main", "index": 0 },
+          { "node": "2. Read Visible DanhMuc", "type": "main", "index": 0 },
+          { "node": "3. Read Current ChinhSach", "type": "main", "index": 0 },
+          { "node": "4. Read Official FAQ File", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Schedule Every 6h": {
+      "main": [
+        [
+          { "node": "1. Read Active SanPham", "type": "main", "index": 0 },
+          { "node": "2. Read Visible DanhMuc", "type": "main", "index": 0 },
+          { "node": "3. Read Current ChinhSach", "type": "main", "index": 0 },
+          { "node": "4. Read Official FAQ File", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "1. Read Active SanPham": {
+      "main": [[{ "node": "Merge 4 Trusted Sources", "type": "main", "index": 0 }]]
+    },
+    "2. Read Visible DanhMuc": {
+      "main": [[{ "node": "Merge 4 Trusted Sources", "type": "main", "index": 1 }]]
+    },
+    "3. Read Current ChinhSach": {
+      "main": [[{ "node": "Merge 4 Trusted Sources", "type": "main", "index": 2 }]]
+    },
+    "4. Read Official FAQ File": {
+      "main": [[{ "node": "Merge 4 Trusted Sources", "type": "main", "index": 3 }]]
+    },
+    "Merge 4 Trusted Sources": {
+      "main": [[{ "node": "Sanitize & Chunk Corpus (SEC-01/03)", "type": "main", "index": 0 }]]
+    },
+    "Sanitize & Chunk Corpus (SEC-01/03)": {
+      "main": [[{ "node": "Gemini Embeddings ($env.GEMINI_EMBEDDING_MODEL)", "type": "main", "index": 0 }]]
+    },
+    "Gemini Embeddings ($env.GEMINI_EMBEDDING_MODEL)": {
+      "main": [[{ "node": "Prepare PGVector Payload", "type": "main", "index": 0 }]]
+    },
+    "Prepare PGVector Payload": {
+      "main": [[{ "node": "Upsert PGVector (Internal)", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
