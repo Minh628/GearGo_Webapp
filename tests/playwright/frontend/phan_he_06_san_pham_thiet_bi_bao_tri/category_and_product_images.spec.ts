@@ -25,32 +25,51 @@ async function expectAllImagesLoaded(page: Page, selector: string, label: string
   const imgs = page.locator(selector);
   await expect(imgs.first(), `${label} phải có ít nhất 1 ảnh`).toBeVisible({ timeout: 15_000 });
 
-  // Bỏ lazy-loading hoặc cuộn qua ảnh để trình duyệt thực sự tải tất cả thẻ <img> cần kiểm tra.
-  await imgs.evaluateAll((nodes) => {
-    for (const img of nodes as HTMLImageElement[]) {
-      if (img.loading === "lazy") img.loading = "eager";
-      img.scrollIntoView({ block: "nearest", inline: "nearest" });
-    }
-  });
+  // Chuyển sang eager và cuộn từng ảnh vào viewport để Chromium headless trên CI thực sự tải & decode ảnh lazy
+  const total = await imgs.count();
+  for (let i = 0; i < total; i++) {
+    const img = imgs.nth(i);
+    await img.evaluate((node) => {
+      const el = node as HTMLImageElement;
+      if (el.loading === "lazy") el.loading = "eager";
+      el.decoding = "sync";
+      el.scrollIntoView({ block: "center", inline: "nearest" });
+    });
+  }
 
   await expect
     .poll(
       async () => {
-        const list = await imgs.evaluateAll((nodes) =>
-          (nodes as HTMLImageElement[]).map((img) => ({
-            src: img.getAttribute("src") ?? "",
-            alt: img.alt,
-            complete: img.complete,
-            naturalWidth: img.naturalWidth,
-          }))
-        );
+        const list = await imgs.evaluateAll(async (nodes) => {
+          const results: Array<{ src: string; alt: string; complete: boolean; naturalWidth: number }> = [];
+          for (const node of nodes as HTMLImageElement[]) {
+            if (!node.complete) {
+              await new Promise<void>((resolve) => {
+                const done = () => resolve();
+                node.addEventListener("load", done, { once: true });
+                node.addEventListener("error", done, { once: true });
+                setTimeout(done, 3000);
+              });
+            }
+            if (node.naturalWidth > 0 && typeof node.decode === "function") {
+              await node.decode().catch(() => {});
+            }
+            results.push({
+              src: node.getAttribute("src") ?? "",
+              alt: node.alt,
+              complete: node.complete,
+              naturalWidth: node.naturalWidth,
+            });
+          }
+          return results;
+        });
         return list.filter((st) => !st.complete || st.naturalWidth <= 0);
       },
       { timeout: 20_000, message: `[${label}] Vẫn còn ảnh chưa tải xong hoặc naturalWidth === 0` }
     )
     .toEqual([]);
 
-  return imgs.count();
+  return total;
 }
 
 test.describe.serial("TASK-01 [P0] E2E + Video UI — Ảnh Sản phẩm & Ảnh Danh mục (Upload + URL + F5 + Landing)", () => {

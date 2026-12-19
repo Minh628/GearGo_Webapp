@@ -10,7 +10,7 @@ test.describe.serial("Frontend PH3: Giỏ thuê, Đặt thuê, Thanh toán & H�
     const page = getPage();
     await loginUi(page, "customer");
 
-    await page.getByRole("button", { name: "Thuê đồ" }).first().click();
+    await page.getByRole("link", { name: "Thuê đồ" }).first().click();
     const dynamicOffset = 30 + (Date.now() % 60);
     const { pickupDate, returnDate } = getFutureRentalDates(dynamicOffset, 2);
     const dateInputs = page.locator('input[type="date"]');
@@ -75,7 +75,7 @@ test.describe.serial("Frontend PH3: Giỏ thuê, Đặt thuê, Thanh toán & H�
 
   test("UC3.3 & UC3.4 - Theo dõi đơn thuê, xem chi tiết & thực hiện hủy đơn kèm dự toán hoàn tiền", async () => {
     const page = getPage();
-    await page.getByRole("button", { name: "Đơn thuê" }).first().click();
+    await page.getByRole("link", { name: "Đơn thuê" }).first().click();
     await expect(page.getByText(/Đơn thuê của tôi|Lịch sử đơn thuê|Mã đơn/i).first()).toBeVisible();
 
     for (const tabLabel of [/Tất cả/i, /Chờ thanh toán/i, /Đã xác nhận/i, /Đang thuê/i, /Hoàn tất/i, /Hết hạn/i, /Đã hủy/i]) {

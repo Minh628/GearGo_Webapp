@@ -21,7 +21,7 @@ test.describe.serial("Frontend PH9: Đánh giá sản phẩm & Thông báo (UC9.
     await page.keyboard.press("Escape");
 
     // UC9.1: Vào Tài khoản -> tab Đánh giá sản phẩm
-    await page.getByRole("button", { name: "Tài khoản" }).first().click();
+    await page.getByRole("link", { name: "Tài khoản" }).first().click();
     await expect(page.getByRole("heading", { name: /Tài khoản cá nhân/i })).toBeVisible();
     await page.getByRole("button", { name: /Đánh giá sản phẩm/i }).first().click();
     await pauseForViewer(page, 900);

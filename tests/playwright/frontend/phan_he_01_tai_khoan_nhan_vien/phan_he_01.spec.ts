@@ -114,7 +114,7 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
     await loginForm.locator("button[type='submit']").click();
     await expect(page.getByRole("button", { name: "Thoát" })).toBeVisible({ timeout: 15_000 });
 
-    await page.getByRole("button", { name: "Tài khoản" }).first().click();
+    await page.getByRole("link", { name: "Tài khoản" }).first().click();
     await expect(page.getByRole("heading", { name: /Hồ sơ cá nhân/i })).toBeVisible();
     await expect(page.getByText(/Đang tải hồ sơ cá nhân/i)).not.toBeVisible({ timeout: 10_000 });
     await expect(page.getByRole("button", { name: "Lưu thay đổi" })).toBeEnabled({ timeout: 10_000 });

@@ -21,7 +21,7 @@ test.describe.serial("PH3 deep FE (a) Negative UI - giỏ thuê & mã KM", () =>
   test("a1. Trang Thuê đồ: giỏ rỗng -> nút 'Tiến hành xác nhận thuê' không có hoặc disabled", async () => {
     const page = getPage();
     await loginUi(page, "customer");
-    await page.getByRole("button", { name: "Thuê đồ" }).first().click();
+    await page.getByRole("link", { name: "Thuê đồ" }).first().click();
     await pauseForViewer(page, 600);
 
     // Mở panel giỏ
@@ -151,7 +151,7 @@ test.describe.serial("PH3 deep FE (b) Cross-screen cascade UI", () => {
     await loginUi(page, role).catch(async () => {
       await loginUi(page, "customer");
     });
-    await page.getByRole("button", { name: "Đơn thuê" }).first().click().catch(() => {});
+    await page.getByRole("link", { name: "Đơn thuê" }).first().click().catch(() => {});
     await page.waitForLoadState("networkidle").catch(() => {});
 
     // F5 (reload) để chắc chắn lấy dữ liệu mới
@@ -269,7 +269,7 @@ test.describe.serial("PH3 deep FE (e) F5 / Recovery UI", () => {
   test("e1. Thêm sp vào giỏ -> F5 trang chủ -> giỏ vẫn còn item (badge/menu Giỏ thuê)", async () => {
     const page = getPage();
     await loginUi(page, "customer");
-    await page.getByRole("button", { name: "Thuê đồ" }).first().click();
+    await page.getByRole("link", { name: "Thuê đồ" }).first().click();
 
     const dynamicOffset = 50 + (Date.now() % 20);
     const { pickupDate, returnDate } = getFutureRentalDates(dynamicOffset, 2);
@@ -339,7 +339,7 @@ test.describe.serial("PH3 deep FE (e) F5 / Recovery UI", () => {
 
   test("e4. Navigate 'Đơn thuê' -> F5 -> list vẫn render tabs filter (self-healing)", async () => {
     const page = getPage();
-    await page.getByRole("button", { name: "Đơn thuê" }).first().click().catch(() => {});
+    await page.getByRole("link", { name: "Đơn thuê" }).first().click().catch(() => {});
     await page.waitForLoadState("networkidle").catch(() => {});
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForLoadState("networkidle").catch(() => {});
@@ -363,7 +363,7 @@ test.describe.serial("PH3 deep FE (a-mix) Payment UI negatives", () => {
       await loginUi(page, "customer");
     });
     void request;
-    await page.getByRole("button", { name: "Đơn thuê" }).first().click().catch(() => {});
+    await page.getByRole("link", { name: "Đơn thuê" }).first().click().catch(() => {});
     await page.waitForLoadState("networkidle").catch(() => {});
     const confirmedTab = page.getByRole("button", { name: /Đã xác nhận/i }).first();
     if (await waitVisible(confirmedTab, 5000)) {

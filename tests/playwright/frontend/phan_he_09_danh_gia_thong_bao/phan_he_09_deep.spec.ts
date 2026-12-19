@@ -22,7 +22,7 @@ test.describe.serial("Frontend PH9 Deep: Đánh giá & Thông báo — Negative 
     const page = getPage();
     await loginUi(page, "customer");
 
-    await page.getByRole("button", { name: "Tài khoản" }).first().click();
+    await page.getByRole("link", { name: "Tài khoản" }).first().click();
     await expect(page.getByRole("heading", { name: /Tài khoản cá nhân/i })).toBeVisible();
 
     const reviewTab = page.getByRole("button", { name: /Đánh giá sản phẩm/i }).first();

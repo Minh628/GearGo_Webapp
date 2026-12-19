@@ -244,7 +244,7 @@ test.describe("PH1 Deep FE: Negative / Cross / RBAC / F5-recovery", () => {
 
   test("(e) UC1.6 - F5 giữa editing profile, form vẫn load lại từ server, không crash", async ({ page }) => {
     await loginUi(page, "customer");
-    await page.getByRole("button", { name: "Tài khoản" }).first().click();
+    await page.getByRole("link", { name: "Tài khoản" }).first().click();
     await expect(page.getByRole("heading", { name: /Hồ sơ cá nhân/i })).toBeVisible();
     await expect(page.getByText(/Đang tải hồ sơ cá nhân/i)).not.toBeVisible({ timeout: 10_000 });
 
@@ -306,7 +306,7 @@ test.describe("PH1 Deep FE: Negative / Cross / RBAC / F5-recovery", () => {
 
   test("(e) UC1.12 - F5 giữa form đổi mật khẩu, không gây crash", async ({ page }) => {
     await loginUi(page, "customer");
-    await page.getByRole("button", { name: "Tài khoản" }).first().click();
+    await page.getByRole("link", { name: "Tài khoản" }).first().click();
     await expect(page.getByRole("heading", { name: /Hồ sơ cá nhân/i })).toBeVisible();
 
     const secTab = page.getByRole("button", { name: /Đổi mật khẩu|Bảo mật/i }).first();

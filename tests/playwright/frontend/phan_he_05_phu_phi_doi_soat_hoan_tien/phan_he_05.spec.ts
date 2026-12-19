@@ -24,7 +24,7 @@ test.describe.serial("Frontend PH5: Thanh toán, Phụ phí, Đối soát cọc 
 
   test("UC5.4, UC5.5, UC5.6 - Mở Bảng Đối soát cọc chi tiết, Thu bổ sung & Hoàn tiền", async () => {
     const page = getPage();
-    await page.getByRole("button", { name: "Đơn thuê" }).first().click();
+    await page.getByRole("link", { name: "Đơn thuê" }).first().click();
     await pauseForViewer(page, 700);
 
     const reconcileBtn = page.getByRole("button", { name: "Đối soát", exact: true }).first();

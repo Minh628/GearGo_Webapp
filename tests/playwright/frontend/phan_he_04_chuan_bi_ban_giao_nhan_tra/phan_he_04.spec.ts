@@ -13,7 +13,7 @@ test.describe.serial("Frontend PH4: Cổng Nhân viên - Chuẩn bị, Bàn giao
     await expect(page.getByText(/Tổng quan/i).first()).toBeVisible();
     await pauseForViewer(page, 700);
 
-    await page.getByRole("button", { name: "Đơn thuê" }).first().click();
+    await page.getByRole("link", { name: "Đơn thuê" }).first().click();
     const searchOrder = page.getByPlaceholder(/Tìm mã đơn, tên khách, SĐT/i);
     await expect(searchOrder).toBeVisible();
     await searchOrder.fill("ORD-");

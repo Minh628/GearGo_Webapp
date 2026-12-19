@@ -236,7 +236,7 @@ test.describe.serial("Frontend E2E: RBAC 2 chế độ, Kiểm thử toàn bộ 
     await loginUi(page, "customer");
 
     // Vào trang Thuê đồ (/san-pham) kiểm tra phân trang
-    await page.getByRole("button", { name: "Thuê đồ", exact: true }).first().click();
+    await page.getByRole("link", { name: "Thuê đồ", exact: true }).first().click();
     await expect(page.getByRole("heading", { name: /Tìm đồ cho chuyến đi/i })).toBeVisible({ timeout: 10_000 });
     const prodPag = page.getByTestId("pagination-bar");
     await expect(prodPag).toBeVisible({ timeout: 10_000 });
@@ -247,7 +247,7 @@ test.describe.serial("Frontend E2E: RBAC 2 chế độ, Kiểm thử toàn bộ 
     }
 
     // Vào Đơn thuê của tôi kiểm tra phân trang (nếu có đơn)
-    await page.getByRole("button", { name: "Đơn thuê", exact: true }).first().click();
+    await page.getByRole("link", { name: "Đơn thuê", exact: true }).first().click();
     await expect(page.getByRole("heading", { name: /Đơn thuê của tôi/i })).toBeVisible({ timeout: 10_000 });
 
     // Kiểm tra nút Thoát trên PublicHeader hiện hộp thoại xác nhận đăng xuất
