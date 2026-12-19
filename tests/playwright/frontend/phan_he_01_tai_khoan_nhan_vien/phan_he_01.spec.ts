@@ -271,11 +271,12 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
     await loginForm.locator("input").nth(0).fill("admin@geargo.vn");
     await loginForm.locator("input").nth(1).fill("GearGo@2026");
     await loginForm.locator('button[type="submit"]').click();
-    await expect(page.getByText(/cổng Nhân viên/i).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/Mật khẩu không chính xác/i).first()).toBeVisible({ timeout: 10_000 });
+    await expect(page.getByText(/cổng Nhân viên/i)).toHaveCount(0);
     await pauseForViewer(page, 700);
 
     // Chuyển SPA sang cổng /staff/login
-    await page.getByRole("button", { name: /Cổng nội bộ nhân viên|Chuyển tới cổng Nhân viên/i }).first().click();
+    await page.getByRole("button", { name: /Cổng nội bộ nhân viên/i }).first().click();
     await expect(page.locator(".auth-quick-btn")).toHaveCount(0);
     await loginForm.locator("input").nth(0).fill("customer@geargo.vn");
     await loginForm.locator("input").nth(1).fill("GearGo@2026");

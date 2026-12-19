@@ -56,8 +56,8 @@ export function useLoginView(portal: "customer" | "staff") {
         }
         if (!isStaffPortal && mappedRole !== "customer") {
           setAuthToken(null);
-          setWrongPortalHint("staff");
-          setErr("Tài khoản nhân viên / quản trị viên vui lòng đăng nhập tại cổng Nhân viên (/staff/login).");
+          // Ẩn gợi ý cổng nội bộ ở /login để tránh lộ thông tin tài khoản nhân viên
+          setErr("Mật khẩu không chính xác.");
           return;
         }
 
@@ -103,8 +103,8 @@ export function useLoginView(portal: "customer" | "staff") {
       return setErr("Tài khoản khách hàng vui lòng đăng nhập tại cổng Khách hàng (/login).");
     }
     if (!isStaffPortal && matchedStaff) {
-      setWrongPortalHint("staff");
-      return setErr("Tài khoản nhân viên / quản trị viên vui lòng đăng nhập tại cổng Nhân viên (/staff/login).");
+      // Ẩn gợi ý cổng nội bộ ở /login để tránh lộ thông tin tài khoản nhân viên
+      return setErr("Mật khẩu không chính xác.");
     }
 
     const target = matchedStaff || matchedCustomer!;
