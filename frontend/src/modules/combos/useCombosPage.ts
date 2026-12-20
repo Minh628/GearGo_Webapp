@@ -78,7 +78,21 @@ export function useCombosPage() {
   }, [app.realApi, reloadCatalog]);
 
   const storeCombos = useMemo(() => app.products.filter(isComboStoreProduct), [app.products]);
-  const resolveAvail = useCallback((product: Product) => getAvailableRef.current(product.id), []);
+  const resolveAvail = useCallback(
+    (product: Product) => {
+      const direct = getAvailableRef.current(product.id);
+      if (direct > 0 || app.realApi || datesSelected) return direct;
+      // Ở chế độ demo khi khách chưa chọn lịch, getAvailable trả 0 theo hợp đồng kiểm tra trùng lịch;
+      // ước lượng theo số thiết bị vật lý khả dụng để Khối 2 vẫn dựng đủ bộ mẫu thay vì hiển thị 0/4.
+      const usableDemoUnits = app.equipment.filter(
+        (e) =>
+          e.productId === product.id &&
+          !["Đang bảo trì", "Thất lạc", "Ngừng sử dụng"].includes(e.equipmentStatus)
+      ).length;
+      return usableDemoUnits > 0 ? usableDemoUnits : Math.max(0, product.availableCount ?? 0);
+    },
+    [app.realApi, datesSelected, app.equipment]
+  );
 
   useEffect(() => {
     if (app.products.length === 0) return;

@@ -6,6 +6,8 @@ export interface PresetSlot {
   label: string;
   categoryKeywords: string[];
   nameKeywords?: string[];
+  /** Bắt buộc khớp tên khi nhiều loại thiết bị dùng chung danh mục (tránh slot Ghế lấy nhầm Đèn khi kho thiếu Ghế) */
+  requireNameMatch?: boolean;
   defaultQty: number;
 }
 
@@ -103,11 +105,13 @@ export function matchProductsForPreset(
     );
     if (catMatched.length === 0) continue;
 
-    // Ưu tiên sản phẩm khớp cả tên để phân biệt Ghế vs Đèn trong cùng danh mục "Bàn ghế & Đèn cắm trại"
-    const picked =
-      (slot.nameKeywords?.length
-        ? catMatched.find((c) => matchesAnyKeyword(c.nameNorm, slot.nameKeywords!))
-        : undefined) ?? catMatched[0];
+    // Ưu tiên sản phẩm khớp cả tên để phân biệt Ghế vs Đèn trong cùng danh mục "Bàn ghế & Đèn cắm trại".
+    // Nếu slot bật requireNameMatch thì bỏ qua thay vì lấy nhầm món khác loại (VD: lấy Đèn vào slot Ghế).
+    const nameMatched = slot.nameKeywords?.length
+      ? catMatched.find((c) => matchesAnyKeyword(c.nameNorm, slot.nameKeywords!))
+      : undefined;
+    const picked = nameMatched ?? (slot.requireNameMatch ? undefined : catMatched[0]);
+    if (!picked) continue;
 
     usedIds.add(picked.product.id);
     const maxCap = Math.min(99, picked.avail);

@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useApp } from "../../../context/AppContext";
-import type { Review } from "../../../types";
-import { getAuthToken } from "../../../services/apiClient";
+import type { Product, Review } from "../../../types";
+import { ApiError, getAuthToken } from "../../../services/apiClient";
 import { catalogApi, rentalCartApi, reviewApi, type TongHopDiemBackend } from "../../../services/api";
-import { mapDanhGiaToReview } from "../../../services/mappers";
+import { mapDanhGiaToReview, mapSanPhamToProduct } from "../../../services/mappers";
+
+export type ProductDetailLoadStatus = "idle" | "loading" | "ready" | "not-found" | "error";
 
 function toIsoRange(pickupDate: string, pickupHour: string, returnDate: string, returnHour: string) {
   const start = new Date(`${pickupDate}T${pickupHour || "09:00"}:00`);
@@ -38,6 +40,10 @@ export function useProductsCatalog() {
   const [detailReviews, setDetailReviews] = useState<Review[] | null>(null);
   const [detailSummary, setDetailSummary] = useState<TongHopDiemBackend | null>(null);
   const [detailAvail, setDetailAvail] = useState<number | null>(null);
+  const [detailProduct, setDetailProduct] = useState<Product | null>(null);
+  const [detailStatus, setDetailStatus] = useState<ProductDetailLoadStatus>("idle");
+  const [detailError, setDetailError] = useState("");
+  const [detailReloadTick, setDetailReloadTick] = useState(0);
   const [reviewsLoading, setReviewsLoading] = useState(false);
   const [cartSyncMsg, setCartSyncMsg] = useState<string | null>(null);
 
@@ -45,6 +51,17 @@ export function useProductsCatalog() {
   const hasBothDates = Boolean(app.pickupDate && app.returnDate);
   const refreshCatalogRef = useRef(app.refreshCatalog);
   refreshCatalogRef.current = app.refreshCatalog;
+  const categoriesRef = useRef(app.categories);
+  categoriesRef.current = app.categories;
+
+  const retryDetail = useCallback(() => {
+    setDetailError("");
+    setDetailReloadTick((tick) => tick + 1);
+    const range = datesSelected
+      ? toIsoRange(app.pickupDate, app.pickupHour || "09:00", app.returnDate, app.returnHour || "09:00")
+      : { gioNhan: undefined, gioTra: undefined };
+    void refreshCatalogRef.current?.({ gioNhan: range.gioNhan, gioTra: range.gioTra });
+  }, [datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour]);
 
   // Đồng bộ số lượng khả dụng thực tế theo khoảng ngày qua catalogApi mà không ghi đè app.products theo 1 danh mục/từ khóa riêng lẻ
   useEffect(() => {
@@ -63,18 +80,29 @@ export function useProductsCatalog() {
     return () => window.clearTimeout(timer);
   }, [app.realApi, datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour]);
 
-  // Tải đánh giá công khai & khả dụng chi tiết của sản phẩm đang xem
+  // Tải đánh giá công khai & khả dụng chi tiết của sản phẩm đang xem; tách rõ trạng thái error/not-found để không treo loading khi lỗi mạng
   useEffect(() => {
     if (!app.realApi || !routeProductId) {
       setDetailReviews(null);
       setDetailSummary(null);
       setDetailAvail(null);
+      setDetailProduct(null);
+      setDetailStatus("idle");
+      setDetailError("");
       return;
     }
-    if (!/^\d+$/.test(routeProductId)) return;
+    if (!/^\d+$/.test(routeProductId)) {
+      setDetailProduct(null);
+      setDetailAvail(null);
+      setDetailError("");
+      setDetailStatus("not-found");
+      return;
+    }
     const spId = Number(routeProductId);
     let cancelled = false;
     setReviewsLoading(true);
+    setDetailStatus("loading");
+    setDetailError("");
 
     const { gioNhan, gioTra } = datesSelected
       ? toIsoRange(app.pickupDate, app.pickupHour || "09:00", app.returnDate, app.returnHour || "09:00")
@@ -93,8 +121,24 @@ export function useProductsCatalog() {
         if (sumRes.status === "fulfilled") {
           setDetailSummary(sumRes.value);
         }
-        if (prodRes.status === "fulfilled" && prodRes.value.soLuongKhaDung !== undefined) {
-          setDetailAvail(prodRes.value.soLuongKhaDung);
+        if (prodRes.status === "fulfilled") {
+          setDetailProduct(mapSanPhamToProduct(prodRes.value, categoriesRef.current));
+          if (prodRes.value.soLuongKhaDung !== undefined) {
+            setDetailAvail(prodRes.value.soLuongKhaDung);
+          }
+          setDetailStatus("ready");
+        } else {
+          setDetailProduct(null);
+          const reason = prodRes.reason;
+          if (reason instanceof ApiError && (reason.status === 404 || reason.status === 400)) {
+            setDetailStatus("not-found");
+            setDetailError("");
+          } else {
+            setDetailStatus("error");
+            setDetailError(
+              "Không thể kết nối máy chủ để tải chi tiết sản phẩm. Vui lòng kiểm tra mạng và thử lại."
+            );
+          }
         }
       })
       .finally(() => {
@@ -104,7 +148,16 @@ export function useProductsCatalog() {
     return () => {
       cancelled = true;
     };
-  }, [app.realApi, routeProductId, datesSelected, app.pickupDate, app.pickupHour, app.returnDate, app.returnHour]);
+  }, [
+    app.realApi,
+    routeProductId,
+    datesSelected,
+    app.pickupDate,
+    app.pickupHour,
+    app.returnDate,
+    app.returnHour,
+    detailReloadTick,
+  ]);
 
   // Thêm sản phẩm vào giỏ cục bộ và đồng bộ lên backend khi đã đăng nhập ở chế độ API thật
   const handleAddToCartRealAware = async (productId: string, quantity: number, redirectToCart: boolean) => {
@@ -196,6 +249,10 @@ export function useProductsCatalog() {
     detailReviews,
     detailSummary,
     detailAvail,
+    detailProduct,
+    detailStatus,
+    detailError,
+    retryDetail,
     reviewsLoading,
     cartSyncMsg,
     datesSelected,

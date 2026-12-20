@@ -1,8 +1,10 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { describe, it, expect, vi, afterEach } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { AppContext, type AppState } from "../src/context";
 import { AppRouterView } from "../src/routes/AppRouterView";
+import { catalogApi, reviewApi } from "../src/services/api";
+import { ApiError } from "../src/services/apiClient";
 import {
   INITIAL_CATEGORIES,
   INITIAL_ORDERS,
@@ -180,6 +182,10 @@ describe("AppRouterView — React Router v7 Guards & Fallback", () => {
     expect(screen.queryByText(/Tư vấn AI/i)).not.toBeInTheDocument();
   });
 
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it("Fallback * chuyển hướng /ai-advisor cũ về trang chủ /", async () => {
     const state = createRouterTestState();
     render(
@@ -195,6 +201,79 @@ describe("AppRouterView — React Router v7 Guards & Fallback", () => {
       </MemoryRouter>
     );
     expect(await screen.findByRole("heading", { name: /Sẵn sàng cho chuyến đi/i })).toBeInTheDocument();
+  });
+
+  it("/products/:id ở realApi thoát trạng thái loading sang màn báo lỗi + Thử lại khi API lỗi mạng", async () => {
+    vi.spyOn(reviewApi, "layDanhGiaSanPham").mockRejectedValue(new TypeError("Failed to fetch"));
+    vi.spyOn(reviewApi, "layTongHopDiem").mockRejectedValue(new TypeError("Failed to fetch"));
+    const detailSpy = vi
+      .spyOn(catalogApi, "layChiTietSanPham")
+      .mockRejectedValueOnce(new TypeError("Failed to fetch"))
+      .mockResolvedValueOnce({
+        maSanPham: 1,
+        maDanhMuc: 1,
+        tenSanPham: "Lều Cắm Trại 4 Người Test",
+        thuongHieu: "Naturehike",
+        moTa: "Lều thử nghiệm phục hồi sau lỗi mạng",
+        giaThueMoiNgay: 120000,
+        mucCocMoiThietBi: 500000,
+        giaTriBoiThuong: 2000000,
+        trangThaiKinhDoanh: "DangKinhDoanh",
+        soLuongKhaDung: 3,
+      });
+
+    const state = createRouterTestState({
+      realApi: true,
+      products: [],
+      refreshCatalog: vi.fn(async () => {}),
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/products/1"]}>
+        <AppContext.Provider value={state}>
+          <AppRouterView
+            currentUser={null}
+            authLoading={false}
+            permissionNotice={null}
+            dismissPermissionNotice={vi.fn()}
+          />
+        </AppContext.Provider>
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByRole("heading", { name: /Không thể tải chi tiết sản phẩm/i })).toBeInTheDocument();
+    const retryBtn = screen.getByRole("button", { name: /Thử lại/i });
+    fireEvent.click(retryBtn);
+
+    expect(await screen.findByRole("heading", { level: 1, name: /Lều Cắm Trại 4 Người Test/i })).toBeInTheDocument();
+    expect(detailSpy).toHaveBeenCalledTimes(2);
+  });
+
+  it("/products/:id ở realApi hiện Không tìm thấy sản phẩm khi backend trả 404 hoặc id không hợp lệ", async () => {
+    vi.spyOn(reviewApi, "layDanhGiaSanPham").mockRejectedValue(new ApiError("Not found", 404, "NOT_FOUND"));
+    vi.spyOn(reviewApi, "layTongHopDiem").mockRejectedValue(new ApiError("Not found", 404, "NOT_FOUND"));
+    vi.spyOn(catalogApi, "layChiTietSanPham").mockRejectedValue(new ApiError("Not found", 404, "NOT_FOUND"));
+
+    const state = createRouterTestState({
+      realApi: true,
+      products: [],
+      refreshCatalog: vi.fn(async () => {}),
+    });
+
+    render(
+      <MemoryRouter initialEntries={["/products/999999"]}>
+        <AppContext.Provider value={state}>
+          <AppRouterView
+            currentUser={null}
+            authLoading={false}
+            permissionNotice={null}
+            dismissPermissionNotice={vi.fn()}
+          />
+        </AppContext.Provider>
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByRole("heading", { name: /Không tìm thấy sản phẩm/i })).toBeInTheDocument();
   });
 });
 

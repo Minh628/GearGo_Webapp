@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Product } from "../src/types";
+import { INITIAL_PRODUCTS } from "../src/data/initialProducts";
 import {
   COMBO_PRESETS,
   calculateComboTotals,
@@ -187,5 +188,19 @@ describe("comboPresets Pure Core", () => {
 
     // Kẹp tối thiểu 1 ngày nếu truyền 0 hoặc số âm
     expect(calculateComboTotals(items, 0).days).toBe(1);
+  });
+
+  it("khớp đúng dữ liệu demo INITIAL_PRODUCTS: nhận danh mục Ngủ và không để slot Ghế/Gậy lấy nhầm Đèn/Balo", () => {
+    const couple = matchProductsForPreset(COMBO_PRESETS[0], INITIAL_PRODUCTS, () => 4);
+    expect(couple.map((i) => i.product.id)).toEqual(["P001", "P003", "P005", "P004"]);
+
+    const family = matchProductsForPreset(COMBO_PRESETS[1], INITIAL_PRODUCTS, () => 4);
+    // Không có ghế trong INITIAL_PRODUCTS → bỏ qua slot Ghế, giữ Đèn P003 cho đúng slot Đèn bão LED
+    expect(family.find((i) => i.product.id === "P003")?.slotLabel).toBe("Đèn bão LED");
+    expect(family.map((i) => i.product.id)).toEqual(["P001", "P005", "P003", "P007"]);
+
+    const trekking = matchProductsForPreset(COMBO_PRESETS[2], INITIAL_PRODUCTS, () => 4);
+    // Không có gậy carbon trong INITIAL_PRODUCTS → giữ đúng Balo P006, Túi ngủ P004, Bếp P005
+    expect(trekking.map((i) => i.product.id)).toEqual(["P006", "P004", "P005"]);
   });
 });

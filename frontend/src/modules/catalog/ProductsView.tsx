@@ -18,15 +18,48 @@ export default function ProductsView() {
   const cartQty = app.cart.reduce((sum, item) => sum + item.qty, 0);
 
   if (routeProductId) {
-    const p = app.products.find((prod) => prod.id === routeProductId);
+    const p = app.products.find((prod) => prod.id === routeProductId) ?? vm.detailProduct;
     if (!p) {
-      if (app.realApi && app.products.length === 0) {
+      const isInitialDetailLoading =
+        app.realApi &&
+        (vm.detailStatus === "loading" ||
+          (vm.detailStatus === "idle" && /^\d+$/.test(routeProductId)));
+
+      if (isInitialDetailLoading) {
         return (
           <div role="status" className="min-h-[40vh] flex items-center justify-center text-sm text-[var(--color-sage)]">
             Đang tải chi tiết sản phẩm…
           </div>
         );
       }
+
+      if (app.realApi && vm.detailStatus === "error") {
+        return (
+          <div className="lp-catalog-container">
+            <div role="alert" className="lp-empty-card">
+              <div className="lp-empty-icon"><Icon name="alert-circle" size={24} /></div>
+              <h2 className="lp-empty-title">Không thể tải chi tiết sản phẩm</h2>
+              <p className="lp-empty-desc">
+                {vm.detailError || "Máy chủ tạm thời không phản hồi. Vui lòng thử lại sau ít phút."}
+              </p>
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" onClick={vm.retryDetail} className="lp-empty-btn">
+                  Thử lại
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate("/products")}
+                  className="lp-empty-btn"
+                  style={{ background: "var(--bg-paper)", color: "var(--ink-primary)", border: "1px solid var(--line-strong)" }}
+                >
+                  Quay lại danh sách sản phẩm
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      }
+
       return (
         <div className="lp-catalog-container">
           <div className="lp-empty-card">

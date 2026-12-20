@@ -17,9 +17,9 @@ export const COMBO_PRESETS: readonly PresetCombo[] = [
     recommendedDays: 2,
     slots: [
       { id: "tent", label: "Lều chống mưa", categoryKeywords: ["leu", "bat"], nameKeywords: ["4 nguoi", "leu"], defaultQty: 1 },
-      { id: "lantern", label: "Đèn tạo không khí", categoryKeywords: ["den", "ban ghe"], nameKeywords: ["den", "led"], defaultQty: 1 },
+      { id: "lantern", label: "Đèn tạo không khí", categoryKeywords: ["den", "ban ghe"], nameKeywords: ["den", "led"], requireNameMatch: true, defaultQty: 1 },
       { id: "stove", label: "Bếp nấu gọn nhẹ", categoryKeywords: ["bep", "nau"], nameKeywords: ["bep"], defaultQty: 1 },
-      { id: "sleeping", label: "Túi ngủ giữ nhiệt", categoryKeywords: ["tui ngu", "dem"], nameKeywords: ["tui ngu"], defaultQty: 2 },
+      { id: "sleeping", label: "Túi ngủ giữ nhiệt", categoryKeywords: ["tui ngu", "dem", "ngu"], nameKeywords: ["tui ngu"], defaultQty: 2 },
     ],
   },
   {
@@ -34,9 +34,9 @@ export const COMBO_PRESETS: readonly PresetCombo[] = [
     recommendedDays: 2,
     slots: [
       { id: "family-tent", label: "Lều rộng gia đình", categoryKeywords: ["leu", "bat"], nameKeywords: ["4 nguoi", "6 nguoi", "leu"], defaultQty: 1 },
-      { id: "chairs", label: "Ghế xếp thư giãn", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["ghe"], defaultQty: 2 },
+      { id: "chairs", label: "Ghế xếp thư giãn", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["ghe"], requireNameMatch: true, defaultQty: 2 },
       { id: "family-stove", label: "Bếp ga dã ngoại", categoryKeywords: ["bep", "nau"], nameKeywords: ["bep"], defaultQty: 1 },
-      { id: "family-lantern", label: "Đèn bão LED", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["den"], defaultQty: 1 },
+      { id: "family-lantern", label: "Đèn bão LED", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["den", "led"], requireNameMatch: true, defaultQty: 1 },
       { id: "power", label: "Trạm sạc ngoài trời", categoryKeywords: ["phu kien", "nang luong", "sac"], nameKeywords: ["sac", "ecoflow"], defaultQty: 1 },
     ],
   },
@@ -51,9 +51,9 @@ export const COMBO_PRESETS: readonly PresetCombo[] = [
     highlight: "Tối ưu trọng lượng hành lý",
     recommendedDays: 2,
     slots: [
-      { id: "backpack", label: "Balo trợ lực", categoryKeywords: ["balo", "trekking", "gay"], nameKeywords: ["balo"], defaultQty: 1 },
-      { id: "poles", label: "Gậy leo núi carbon", categoryKeywords: ["balo", "trekking", "gay"], nameKeywords: ["gay"], defaultQty: 1 },
-      { id: "trek-sleep", label: "Túi ngủ nén gọn", categoryKeywords: ["tui ngu", "dem"], nameKeywords: ["tui ngu"], defaultQty: 1 },
+      { id: "backpack", label: "Balo trợ lực", categoryKeywords: ["balo", "trekking", "gay"], nameKeywords: ["balo"], requireNameMatch: true, defaultQty: 1 },
+      { id: "poles", label: "Gậy leo núi carbon", categoryKeywords: ["balo", "trekking", "gay"], nameKeywords: ["gay"], requireNameMatch: true, defaultQty: 1 },
+      { id: "trek-sleep", label: "Túi ngủ nén gọn", categoryKeywords: ["tui ngu", "dem", "ngu"], nameKeywords: ["tui ngu"], defaultQty: 1 },
       { id: "trek-stove", label: "Bếp ga gấp gọn", categoryKeywords: ["bep", "nau"], nameKeywords: ["bep"], defaultQty: 1 },
     ],
   },
@@ -69,10 +69,10 @@ export const COMBO_PRESETS: readonly PresetCombo[] = [
     recommendedDays: 2,
     slots: [
       { id: "glamp-tent", label: "Lều Glamping rộng", categoryKeywords: ["leu", "bat"], nameKeywords: ["glamping", "6 nguoi", "village"], defaultQty: 1 },
-      { id: "glamp-chairs", label: "Ghế Kermit gỗ", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["ghe", "kermit"], defaultQty: 2 },
-      { id: "glamp-lantern", label: "Đèn LED vintage", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["den", "vintage", "barebones"], defaultQty: 1 },
+      { id: "glamp-chairs", label: "Ghế Kermit gỗ", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["ghe", "kermit"], requireNameMatch: true, defaultQty: 2 },
+      { id: "glamp-lantern", label: "Đèn LED vintage", categoryKeywords: ["ban ghe", "den"], nameKeywords: ["den", "vintage", "barebones", "led"], requireNameMatch: true, defaultQty: 1 },
       { id: "glamp-power", label: "Trạm sạc EcoFlow", categoryKeywords: ["phu kien", "nang luong", "sac"], nameKeywords: ["sac", "ecoflow"], defaultQty: 1 },
-      { id: "glamp-sleep", label: "Túi ngủ lông ngỗng", categoryKeywords: ["tui ngu", "dem"], nameKeywords: ["tui ngu"], defaultQty: 2 },
+      { id: "glamp-sleep", label: "Túi ngủ lông ngỗng", categoryKeywords: ["tui ngu", "dem", "ngu"], nameKeywords: ["tui ngu"], defaultQty: 2 },
     ],
   },
 ];

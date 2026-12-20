@@ -130,10 +130,19 @@ test.describe.serial("TASK-01 [P0] E2E + Video UI — Ảnh Sản phẩm & Ảnh
 
   test("1. Trang /products và / hiển thị 100% ảnh sản phẩm & danh mục không vỡ (Desktop 1440x900)", async () => {
     await page.goto("/products", { waitUntil: "domcontentloaded" });
-    await expect(page.getByText(/EcoFlow River 2/i).first()).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText(/Combo Cắm Trại 4 Người/i).first()).toBeVisible({ timeout: 15_000 });
+    const searchInput = page.getByPlaceholder(/Tìm tên, thương hiệu/i).first();
+    await expect(searchInput).toBeVisible({ timeout: 15_000 });
     const prodImgCount = await expectAllImagesLoaded(page, "main img, .cp-prod-img, img", "/products");
     expect(prodImgCount).toBeGreaterThanOrEqual(6);
+
+    // /products phân trang 6 SP/trang nên lọc theo từ khóa để xác minh ảnh EcoFlow và Combo kể cả khi DB có > 6 SP
+    await searchInput.fill("EcoFlow River 2");
+    await expect(page.getByText(/EcoFlow River 2/i).first()).toBeVisible({ timeout: 15_000 });
+    await expectAllImagesLoaded(page, "main img, .cp-prod-img", "/products (EcoFlow)");
+
+    await searchInput.fill("Combo Cắm Trại 4 Người");
+    await expect(page.getByText(/Combo Cắm Trại 4 Người/i).first()).toBeVisible({ timeout: 15_000 });
+    await expectAllImagesLoaded(page, "main img, .cp-prod-img", "/products (Combo)");
 
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const catImgCount = await expectAllImagesLoaded(page, ".lp-cat-section img.lp-cat-bg-img", "Landing categories");
