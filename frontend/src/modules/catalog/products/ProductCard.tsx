@@ -46,11 +46,11 @@ export function ProductCard({
       >
         <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="lp-product-img" />
         <div className={`lp-avail-badge lp-avail-badge--catalog ${badgeToneClass}`}>
-          {!datesSelected ? "Giá tham khảo" : avail > 0 ? `● Còn ${avail}` : "Hết hàng"}
+          {!datesSelected ? "Giá tham khảo" : avail > 0 ? `Còn ${avail}` : "Hết hàng"}
         </div>
         {p.name.includes("Tiết kiệm") && (
           <div className="lp-promo-tag">
-            TIẾT KIỆM
+            Tiết kiệm
           </div>
         )}
       </div>

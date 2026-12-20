@@ -28,15 +28,15 @@ export function OverviewTab({ app, openOrder }: { app: ReturnType<typeof useApp>
   return (
     <div>
       <h2 className="staff-title text-xl mb-4">Tổng quan ca làm việc</h2>
-      <div className="staff-kpi-grid">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 mb-6">
         {[
-          { label: "Cần chuẩn bị", value: preparing.length, color: "#B45309", bg: "#FEF3C7", icon: "settings" as IconName, tab: "handover" as StaffTab },
-          { label: "Sẵn sàng giao", value: readyToHandover.length, color: "#15803D", bg: "#DCFCE7", icon: "arrow-up" as IconName, tab: "handover" as StaffTab },
-          { label: "Đang thuê", value: inRent.length, color: "#1D4ED8", bg: "#DBEAFE", icon: "tent" as IconName, tab: "orders" as StaffTab },
-          { label: "Trả một phần", value: partialReturned.length, color: "#C2410C", bg: "#FFF7ED", icon: "arrow-down" as IconName, tab: "return" as StaffTab },
-          { label: "Quá hạn hẹn trả", value: overdueOrders.length, color: "#DC2626", bg: "#FEE2E2", icon: "alert-circle" as IconName, tab: "return" as StaffTab },
-          { label: "Chờ đối soát", value: reconcile.length, color: "#374151", bg: "#F3F4F6", icon: "wallet" as IconName, tab: "return" as StaffTab },
-          { label: "Cần bảo trì", value: maintenanceCount, color: "#7C3AED", bg: "#F5F3FF", icon: "tool" as IconName, tab: "warehouse" as StaffTab },
+          { label: "Cần chuẩn bị", value: preparing.length, color: "var(--status-warn)", icon: "settings" as IconName, tab: "handover" as StaffTab },
+          { label: "Sẵn sàng giao", value: readyToHandover.length, color: "var(--status-ok)", icon: "arrow-up" as IconName, tab: "handover" as StaffTab },
+          { label: "Đang thuê", value: inRent.length, color: "var(--accent-cobalt)", icon: "tent" as IconName, tab: "orders" as StaffTab },
+          { label: "Trả một phần", value: partialReturned.length, color: "var(--status-warn)", icon: "arrow-down" as IconName, tab: "return" as StaffTab },
+          { label: "Quá hạn hẹn trả", value: overdueOrders.length, color: "var(--status-out)", icon: "alert-circle" as IconName, tab: "return" as StaffTab },
+          { label: "Chờ đối soát", value: reconcile.length, color: "var(--ink-primary)", icon: "wallet" as IconName, tab: "return" as StaffTab },
+          { label: "Cần bảo trì", value: maintenanceCount, color: "var(--ink-secondary)", icon: "tool" as IconName, tab: "warehouse" as StaffTab },
         ].map((s) => (
           <div
             key={s.label}
@@ -49,12 +49,20 @@ export function OverviewTab({ app, openOrder }: { app: ReturnType<typeof useApp>
                 openOrder("", s.tab);
               }
             }}
-            className="staff-kpi-card"
-            style={{ background: s.bg, cursor: "pointer" }}
+            className="staff-kpi-card cursor-pointer"
           >
-            <div style={{ color: s.color }}><Icon name={s.icon} size={22} /></div>
-            <div className="staff-kpi-val" style={{ color: s.color }}>{s.value}</div>
-            <div className="staff-kpi-label" style={{ color: s.color }}>{s.label}</div>
+            <div className="flex items-center justify-between gap-2">
+              <span className="staff-kpi-label">{s.label}</span>
+              <span
+                className="w-7 h-7 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-stone)] flex items-center justify-center shrink-0"
+                style={{ color: s.color }}
+              >
+                <Icon name={s.icon} size={15} />
+              </span>
+            </div>
+            <div className="staff-kpi-val" style={{ color: s.value > 0 ? s.color : "var(--ink-primary)" }}>
+              {s.value}
+            </div>
           </div>
         ))}
       </div>
@@ -127,7 +135,7 @@ export function OverviewTab({ app, openOrder }: { app: ReturnType<typeof useApp>
                       openOrder(o.id, actionTab);
                     }
                   }}
-                  className="so-overview-order-row hover:shadow-md transition-shadow"
+                  className="so-overview-order-row"
                 >
                   <div className="so-flex-1">
                     <div className="flex items-center gap-2 mb-1 flex-wrap">

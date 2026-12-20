@@ -1,57 +1,59 @@
 /* ==========================================================================
-   GearGo Customer Portal Styles - Giao diện Giỏ hàng, Đặt thuê, Đơn hàng & Tư vấn
+   GearGo Customer Portal Styles — Snow Peak Editorial
+   Giỏ hàng, Đặt thuê, Đơn hàng & Chính sách
    ========================================================================== */
 
 .customer-container {
-  max-width: 1240px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 32px 20px;
+  padding: 36px 24px 72px;
   width: 100%;
   flex: 1;
 }
 
 .customer-page-header {
   margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-hair);
 }
 
 .customer-page-title {
   font-family: var(--font-display);
-  font-size: 1.85rem;
-  font-weight: 700;
-  color: var(--color-bark);
-  letter-spacing: -0.02em;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 400;
+  color: var(--ink-primary);
+  letter-spacing: -0.018em;
 }
 
 /* ─── Giỏ hàng (Cart) ────────────────────────────────────────────────────── */
 .cart-grid {
   display: grid;
   grid-template-columns: 1fr 360px;
-  gap: 28px;
+  gap: 32px;
   align-items: start;
 }
 
 .cart-item-card {
-  background: #ffffff;
-  border: 1px solid var(--color-bone);
-  border-radius: 16px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
   padding: 16px;
   display: flex;
   gap: 16px;
   align-items: center;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 160ms ease;
 }
 
 .cart-item-card:hover {
-  border-color: #D2C9B8;
-  box-shadow: 0 4px 16px rgba(17, 35, 27, 0.05);
+  border-color: var(--line-strong);
 }
 
 .cart-item-thumb {
-  width: 88px;
-  height: 88px;
-  border-radius: 12px;
+  width: 84px;
+  height: 68px;
+  border-radius: var(--radius-control);
   object-fit: cover;
-  background: var(--color-parchment);
+  background: var(--bg-stone);
   flex-shrink: 0;
 }
 
@@ -61,98 +63,96 @@
 }
 
 .cart-item-name {
-  font-weight: 700;
-  color: var(--color-bark);
-  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-size: 16px;
   margin-bottom: 4px;
   line-height: 1.3;
 }
 
 .cart-item-meta {
-  font-size: 0.8rem;
-  color: #6B7280;
+  font-size: 13px;
+  color: var(--ink-secondary);
   margin-bottom: 4px;
 }
 
 .cart-item-price {
-  font-family: var(--font-display);
-  font-weight: 700;
-  color: var(--color-forest);
-  font-size: 1.05rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-size: 15px;
 }
 
 .cart-item-deposit {
-  font-size: 0.74rem;
-  color: #9CA3AF;
+  font-size: 12px;
+  color: var(--ink-muted);
   margin-top: 2px;
 }
 
 .qty-stepper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--color-bone);
-  border-radius: 8px;
-  background: #ffffff;
-  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  background: var(--bg-paper);
 }
 
 .qty-btn {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border: none;
   background: transparent;
-  color: var(--color-bark);
+  color: var(--ink-primary);
   display: grid;
   place-items: center;
-  border-radius: 6px;
   cursor: pointer;
-  font-weight: 700;
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 15px;
 }
 
 .qty-btn:hover {
-  background: var(--color-parchment);
+  background: var(--bg-stone);
 }
 
 .qty-val {
   font-family: var(--font-mono);
-  font-weight: 700;
-  min-width: 28px;
+  font-weight: 500;
+  min-width: 30px;
   text-align: center;
-  font-size: 0.88rem;
+  font-size: 13.5px;
 }
 
 .cart-remove-btn {
   background: transparent;
   border: none;
-  color: #9CA3AF;
+  color: var(--ink-muted);
   padding: 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
 
 .cart-remove-btn:hover {
-  color: #EF4444;
-  background: rgba(239, 68, 68, 0.08);
+  color: var(--status-out);
+  background: var(--status-out-bg);
 }
 
 /* ─── Tóm tắt thanh toán Sticky ─────────────────────────────────────────── */
 .summary-card {
-  background: #ffffff;
-  border: 1px solid var(--color-bone);
-  border-radius: 18px;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-ink);
+  border-radius: var(--radius-panel);
   padding: 24px;
   position: sticky;
-  top: 96px;
-  box-shadow: 0 4px 20px rgba(17, 35, 27, 0.05);
+  top: 92px;
 }
 
 .summary-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink-primary);
   margin-bottom: 16px;
 }
 
@@ -160,25 +160,25 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 0.88rem;
+  font-size: 14px;
   padding: 6px 0;
-  color: #4B5563;
+  color: var(--ink-secondary);
 }
 
 .summary-row-total {
-  border-top: 2px dashed var(--color-bone);
+  border-top: 1px dashed var(--line-strong);
   margin-top: 12px;
   padding-top: 14px;
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--color-bark);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-primary);
 }
 
 .summary-total-price {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 800;
-  color: var(--color-forest);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-primary);
 }
 
 .promo-box {
@@ -189,12 +189,12 @@
 
 /* ─── Hộp chính sách cọc & hủy ─────────────────────────────────────────── */
 .policy-banner {
-  background: rgba(224, 122, 67, 0.08);
-  border: 1px solid rgba(224, 122, 67, 0.25);
-  border-radius: 12px;
-  padding: 14px 16px;
-  font-size: 0.82rem;
-  color: #8C3E14;
+  background: var(--accent-cobalt-soft);
+  border: 1px solid #C2D4E3;
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  font-size: 13px;
+  color: var(--accent-cobalt);
   line-height: 1.5;
 }
 
@@ -210,79 +210,78 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #FEF3C7;
-  border: 1px solid #FCD34D;
-  color: #92400E;
+  background: var(--status-warn-bg);
+  border: 1px solid #EBD7BA;
+  color: var(--status-warn);
   padding: 6px 14px;
-  border-radius: 9999px;
-  font-weight: 700;
-  font-size: 0.88rem;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  font-size: 13.5px;
   margin: 12px 0 20px;
 }
 
 .timer-pill span {
   font-family: var(--font-mono);
-  font-size: 1.05rem;
+  font-size: 15px;
 }
 
 /* ─── Danh sách đơn hàng cá nhân ────────────────────────────────────────── */
 .order-card {
-  background: #ffffff;
-  border: 1px solid var(--color-bone);
-  border-radius: 16px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
   padding: 20px;
   margin-bottom: 16px;
-  transition: all 0.2s ease;
+  transition: border-color 160ms ease;
 }
 
 .order-card:hover {
-  border-color: #D2C9B8;
-  box-shadow: 0 4px 18px rgba(17, 35, 27, 0.05);
+  border-color: var(--line-strong);
 }
 
 .order-card-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid var(--color-bone);
+  border-bottom: 1px solid var(--line-hair);
   padding-bottom: 12px;
   margin-bottom: 14px;
 }
 
 .order-code {
   font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-bark);
-  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-size: 14.5px;
 }
 
-/* ─── AI Advisor (Gợi ý đồ thông minh) ──────────────────────────────────── */
 .advisor-hero {
-  background: linear-gradient(135deg, var(--color-forest) 0%, var(--color-moss) 100%);
-  border-radius: 20px;
-  padding: 36px 32px;
-  color: white;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
+  padding: 32px;
+  color: var(--ink-primary);
   margin-bottom: 28px;
-  position: relative;
-  overflow: hidden;
 }
 
 .advisor-hero h1 {
-  font-size: 1.85rem;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 400;
   margin-bottom: 8px;
 }
 
 .advisor-hero p {
-  color: #D1E3DA;
+  color: var(--ink-secondary);
   max-width: 580px;
   line-height: 1.6;
-  font-size: 0.92rem;
+  font-size: 14.5px;
 }
 
 .kit-card {
-  background: white;
-  border: 1px solid var(--color-bone);
-  border-radius: 16px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
   padding: 20px;
   display: flex;
   flex-direction: column;

@@ -2,27 +2,27 @@ import Icon from "../../../components/Icon";
 import { LANDING_FAQS, LANDING_POLICIES, LANDING_STEPS } from "./landingData";
 
 /**
- * Khối Quy trình thuê 4 bước, Chính sách nổi bật và Câu hỏi thường gặp (FAQ) của trang chủ.
+ * Khối Quy trình thuê 4 bước, Quy chuẩn kiểm định và Câu hỏi thường gặp (FAQ) — Snow Peak Editorial.
  */
 export function LandingStepsFaq() {
   return (
     <>
-      {/* How it works */}
+      {/* How it works — dải đá vôi phân cột hairline */}
       <section className="lp-steps-section">
         <div className="lp-container">
           <div className="lp-section-header lp-section-header--steps">
-            <h2 className="lp-section-title">
-              Quy trình thuê 4 bước tại GearGo
-            </h2>
+            <div>
+              <h2 className="lp-section-title">Quy trình thuê 4 bước</h2>
+              <p className="lp-section-lead">
+                Đặt lịch rõ ràng trên web, nhận đồ trực tiếp tại kho Quận 3 và quyết toán tiền cọc minh bạch sau chuyến đi.
+              </p>
+            </div>
           </div>
 
-          <div className="grid gap-6 lp-steps-grid">
+          <div className="lp-steps-grid">
             {LANDING_STEPS.map((s) => (
-              <div key={s.num} className="card-hover-lift lp-step-card">
-                <div className="lp-step-icon">
-                  <Icon name={s.icon} size={26} />
-                </div>
-                <div className="lp-step-num">BƯỚC {s.num}</div>
+              <div key={s.num} className="lp-step-card">
+                <div className="lp-step-num font-mono-num">{s.num}</div>
                 <div className="lp-step-title">{s.title}</div>
                 <div className="lp-step-desc">{s.desc}</div>
               </div>
@@ -31,13 +31,21 @@ export function LandingStepsFaq() {
         </div>
       </section>
 
-      {/* Policy highlight */}
+      {/* Policy highlight — sổ tiêu chuẩn kiểm định */}
       <section className="lp-policy-section">
-        <div className="grid gap-5 lp-policy-grid">
+        <div className="lp-section-header">
+          <div>
+            <h2 className="lp-section-title">Quy chuẩn vận hành tại kho</h2>
+            <p className="lp-section-lead">
+              Mọi thiết bị ra vào kho đều có biên bản đối chiếu phụ kiện đi kèm và nhật ký bảo dưỡng.
+            </p>
+          </div>
+        </div>
+        <div className="lp-policy-grid">
           {LANDING_POLICIES.map((p) => (
-            <div key={p.title} className="card-hover-lift lp-policy-card">
+            <div key={p.title} className="lp-policy-card">
               <span className="lp-policy-icon">
-                <Icon name={p.icon} size={22} />
+                <Icon name={p.icon} size={18} />
               </span>
               <div>
                 <div className="lp-policy-title">{p.title}</div>
@@ -51,17 +59,15 @@ export function LandingStepsFaq() {
       {/* FAQ */}
       <section className="lp-faq-section">
         <div className="lp-section-header">
-          <h2 className="lp-faq-title">
-            Câu hỏi thường gặp
-          </h2>
-          <p className="lp-faq-sub">Những thắc mắc phổ biến của khách hàng khi thuê thiết bị tại GearGo</p>
+          <div>
+            <h2 className="lp-faq-title">Câu hỏi thường gặp</h2>
+            <p className="lp-faq-sub">Những điều khách hàng thường cần làm rõ trước khi đặt đồ.</p>
+          </div>
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="lp-faq-list">
           {LANDING_FAQS.map((f, i) => (
             <details key={i} className="lp-faq-item">
-              <summary className="lp-faq-summary">
-                {f.q}
-              </summary>
+              <summary className="lp-faq-summary">{f.q}</summary>
               <div className="lp-faq-answer">{f.a}</div>
             </details>
           ))}

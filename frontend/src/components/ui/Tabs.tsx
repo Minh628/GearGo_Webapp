@@ -23,23 +23,23 @@ export default function Tabs<T extends string = string>({
 }: TabsProps<T>) {
   if (variant === "underline") {
     return (
-      <div className="flex items-center gap-2 border-b border-[var(--color-bone)] overflow-x-auto no-scrollbar">
+      <div className="flex items-center gap-2 border-b border-[var(--line-hair)] overflow-x-auto no-scrollbar">
         {tabs.map((tab) => {
           const isActive = tab.key === activeTab;
           return (
             <button
               key={tab.key}
               onClick={() => onChange(tab.key)}
-              className={`flex items-center gap-2 py-3 px-4 font-semibold text-sm border-b-2 transition-all cursor-pointer whitespace-nowrap ${
+              className={`flex items-center gap-2 py-3 px-4 font-medium text-sm border-b-2 transition-colors cursor-pointer whitespace-nowrap ${
                 isActive
-                  ? "border-[var(--color-forest)] text-[var(--color-forest)]"
-                  : "border-transparent text-gray-500 hover:text-[var(--color-bark)] hover:border-gray-300"
+                  ? "border-[var(--ink-primary)] text-[var(--ink-primary)]"
+                  : "border-transparent text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:border-[var(--line-strong)]"
               }`}
             >
-              {tab.icon && <Icon name={tab.icon} size={16} />}
+              {tab.icon && <Icon name={tab.icon} size={15} />}
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
-                <span className="text-[0.65rem] px-1.5 py-0.5 rounded-full bg-gray-100 font-bold">
+                <span className="font-mono-num text-[0.68rem] px-1.5 py-0.5 rounded-[var(--radius-tag)] bg-[var(--bg-stone)] text-[var(--ink-secondary)] font-medium">
                   {tab.badge}
                 </span>
               )}
@@ -51,25 +51,25 @@ export default function Tabs<T extends string = string>({
   }
 
   return (
-    <div className="flex items-center gap-1.5 p-1 bg-[var(--color-parchment)] rounded-xl border border-[var(--color-bone)] overflow-x-auto no-scrollbar">
+    <div className="flex items-center gap-1 p-1 bg-[var(--bg-stone)] rounded-[var(--radius-control)] border border-[var(--line-hair)] overflow-x-auto no-scrollbar">
       {tabs.map((tab) => {
         const isActive = tab.key === activeTab;
         return (
           <button
             key={tab.key}
             onClick={() => onChange(tab.key)}
-            className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            className={`flex items-center gap-2 px-3 py-1.5 rounded-[var(--radius-control)] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
               isActive
-                ? "bg-[var(--color-forest)] text-white shadow-xs"
-                : "text-[var(--color-bark)] hover:bg-white/60"
+                ? "bg-[var(--bg-ink)] text-white"
+                : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-white"
             }`}
           >
-            {tab.icon && <Icon name={tab.icon} size={15} />}
+            {tab.icon && <Icon name={tab.icon} size={14} />}
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
               <span
-                className={`text-[0.65rem] px-1.5 py-0.2 rounded-full font-bold ${
-                  isActive ? "bg-white/20 text-white" : "bg-gray-200 text-gray-700"
+                className={`font-mono-num text-[0.65rem] px-1.5 py-0.2 rounded-[var(--radius-tag)] font-medium ${
+                  isActive ? "bg-white/20 text-white" : "bg-[var(--bg-stone-deep)] text-[var(--ink-primary)]"
                 }`}
               >
                 {tab.badge}

@@ -93,42 +93,36 @@ export default function PublicHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[rgba(20,51,38,0.96)] backdrop-blur-md border-b border-white/12">
-      {/* Thu gọn khoảng cách/padding trên < sm để khi đã đăng nhập vẫn vừa khung 375px */}
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-3 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Left: Brand Logo */}
-        <div className="flex items-center gap-4 lg:gap-6 min-w-0">
+    <header className="sticky top-0 z-40 bg-[rgba(255,255,255,0.96)] backdrop-blur-md border-b border-[var(--line-hair)]">
+      {/* Header Snow Peak Editorial: giấy trắng đường kẻ mảnh, giữ gọn trong khung 375px */}
+      <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-2 sm:gap-4">
+        {/* Left: Brand Wordmark + Desktop Nav */}
+        <div className="flex items-center gap-6 lg:gap-9 min-w-0">
           <Link
             to="/"
-            className="flex items-center gap-2 sm:gap-2.5 p-0 text-left select-none min-w-0 no-underline"
+            className="inline-flex items-baseline gap-2.5 p-0 text-left select-none min-w-0 no-underline"
             aria-label="Về trang chủ GearGo"
           >
-            <div className="w-9 h-9 rounded-lg bg-[var(--color-amber)] text-white flex items-center justify-center shrink-0">
-              <Icon name="tent" size={20} />
-            </div>
-            <div className="min-w-0">
-              <div className="font-[family-name:var(--font-display)] text-white text-lg sm:text-xl font-extrabold leading-none tracking-tight whitespace-nowrap">
-                GearGo
-              </div>
-              {/* Ẩn phụ đề trên màn hình < sm để tránh tràn ngang header mobile 375px khi đã đăng nhập */}
-              <div className="hidden sm:block text-[0.62rem] sm:text-[0.65rem] text-[#C8D6CE] font-medium mt-0.5 whitespace-nowrap">
-                Alpine Field Rental
-              </div>
-            </div>
+            <span className="font-[family-name:var(--font-display)] text-[var(--ink-primary)] text-[22px] font-medium leading-none tracking-[-0.02em] whitespace-nowrap">
+              GearGo
+            </span>
+            <span className="hidden sm:inline-block text-xs text-[var(--ink-muted)] border-l border-[var(--line-hair)] pl-2.5 whitespace-nowrap">
+              Thuê đồ dã ngoại
+            </span>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="Điều hướng chính">
+          {/* Desktop Navigation — giữ nguyên aria-label và nhãn cho Playwright */}
+          <nav className="hidden lg:flex items-center gap-6" aria-label="Điều hướng chính">
             {customerNavigation.map((item) => (
               <NavLink
                 key={item.label}
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors no-underline ${
+                  `py-1.5 text-[14px] border-b-[1.5px] transition-colors no-underline whitespace-nowrap ${
                     isActive
-                      ? "bg-white/16 text-white"
-                      : "text-[#C8D6CE] hover:text-white hover:bg-white/8"
+                      ? "text-[var(--ink-primary)] font-medium border-[var(--ink-primary)]"
+                      : "text-[var(--ink-secondary)] border-transparent hover:text-[var(--ink-primary)]"
                   }`
                 }
               >
@@ -150,25 +144,25 @@ export default function PublicHeader({
                   void app.refreshNotifications?.();
                 }
               }}
-              className="relative w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-white/15 bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors cursor-pointer"
+              className="relative w-9 h-9 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-stone)] hover:border-[var(--ink-primary)] flex items-center justify-center text-[var(--ink-primary)] transition-colors cursor-pointer"
               aria-label="Thông báo"
             >
-              <Icon name="bell" size={17} />
+              <Icon name="bell" size={16} />
               {unreadNotifsCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-500 text-white text-[0.62rem] font-bold flex items-center justify-center">
+                <span className="font-mono-num absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-[var(--radius-tag)] bg-[var(--accent-cobalt)] text-white text-[0.62rem] font-medium flex items-center justify-center">
                   {unreadNotifsCount}
                 </span>
               )}
             </button>
 
-            {/* Notification Popover Dropdown — trên mobile (<640px) ghim fixed 12px hai bên để không bị tràn cạnh trái theo nút chuông */}
+            {/* Notification Popover Dropdown — trên mobile (<640px) ghim fixed 12px hai bên để không tràn cạnh */}
             {notifDropdownOpen && (
               <div
                 id="notif-pop"
-                className="fixed left-3 right-3 top-14 mt-2 sm:top-auto sm:left-auto sm:right-0 sm:absolute sm:w-96 bg-white rounded-2xl shadow-2xl border border-[var(--color-bone)] z-50 overflow-hidden animate-in fade-in duration-200"
+                className="fixed left-3 right-3 top-16 sm:top-auto sm:left-auto sm:right-0 sm:absolute sm:mt-2 sm:w-96 bg-white rounded-[var(--radius-panel)] border border-[var(--line-ink)] z-50 overflow-hidden"
               >
-                <div className="p-3 bg-[var(--color-parchment)] border-b border-[var(--color-bone)] flex items-center justify-between">
-                  <span className="text-xs font-bold text-[var(--color-bark)]">
+                <div className="p-3 bg-[var(--bg-stone)] border-b border-[var(--line-hair)] flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[var(--ink-primary)]">
                     Thông báo ({userNotifs.length})
                   </span>
                   <button
@@ -179,20 +173,22 @@ export default function PublicHeader({
                         void notificationApi.danhDauTatCaDaDoc().catch(() => {});
                       }
                     }}
-                    className="text-[0.7rem] font-bold text-[var(--color-forest)] hover:underline cursor-pointer"
+                    className="text-[0.72rem] font-medium text-[var(--accent-cobalt)] hover:underline cursor-pointer"
                   >
                     Đã đọc tất cả
                   </button>
                 </div>
 
                 {/* Filter Pills */}
-                <div className="p-2 border-b border-[var(--color-bone)] flex flex-wrap gap-1 bg-gray-50/50">
+                <div className="p-2 border-b border-[var(--line-hair)] flex flex-wrap gap-1 bg-white">
                   {(["all", "unread", "order", "system"] as const).map((f) => (
                     <button
                       key={f}
                       onClick={() => setNotifFilter(f)}
-                      className={`px-2 py-0.5 rounded text-[0.68rem] font-bold cursor-pointer ${
-                        notifFilter === f ? "bg-[var(--color-forest)] text-white" : "text-gray-500 hover:bg-gray-100"
+                      className={`px-2 py-0.5 rounded-[var(--radius-tag)] text-[0.7rem] font-medium cursor-pointer ${
+                        notifFilter === f
+                          ? "bg-[var(--bg-ink)] text-white"
+                          : "text-[var(--ink-secondary)] hover:bg-[var(--bg-stone)]"
                       }`}
                     >
                       {f === "all" ? "Tất cả" : f === "unread" ? "Chưa đọc" : f === "order" ? "Đơn thuê" : "Hệ thống"}
@@ -201,30 +197,30 @@ export default function PublicHeader({
                 </div>
 
                 {/* Notif Items */}
-                <div className="max-h-80 overflow-y-auto divide-y divide-gray-100 p-1">
+                <div className="max-h-80 overflow-y-auto divide-y divide-[var(--line-hair)] p-1">
                   {filteredNotifs.length === 0 ? (
-                    <div className="p-6 text-center text-xs text-gray-400">Không có thông báo nào</div>
+                    <div className="p-6 text-center text-xs text-[var(--ink-muted)]">Không có thông báo nào</div>
                   ) : (
                     filteredNotifs.map((n) => (
-                      <div key={n.id} className="p-2.5 hover:bg-gray-50 rounded-lg text-left transition-colors">
+                      <div key={n.id} className="p-2.5 hover:bg-[var(--bg-stone)] text-left transition-colors">
                         <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs font-bold text-gray-800">{n.title}</span>
+                          <span className="text-xs font-semibold text-[var(--ink-primary)]">{n.title}</span>
                           {!n.isRead && (
                             <button
                               onClick={() => markNotificationRead(n.id)}
-                              className="text-[0.65rem] font-bold text-blue-600 hover:underline cursor-pointer"
+                              className="text-[0.68rem] font-medium text-[var(--accent-cobalt)] hover:underline cursor-pointer"
                             >
                               Đã đọc
                             </button>
                           )}
                         </div>
-                        <p className="text-[0.75rem] text-gray-600 line-clamp-2">{n.message}</p>
+                        <p className="text-[0.75rem] text-[var(--ink-secondary)] line-clamp-2">{n.message}</p>
                         {n.actionLink && (
                           <button
                             onClick={() => handleNotifAction(n)}
-                            className="mt-1.5 text-[0.7rem] font-bold text-[var(--color-forest)] hover:underline flex items-center gap-1 cursor-pointer"
+                            className="mt-1.5 text-[0.72rem] font-medium text-[var(--accent-cobalt)] hover:underline cursor-pointer"
                           >
-                            <span>{n.actionLink.label || "Xem chi tiết"}</span> →
+                            {n.actionLink.label || "Xem chi tiết"}
                           </button>
                         )}
                       </div>
@@ -235,24 +231,24 @@ export default function PublicHeader({
             )}
           </div>
 
-          {/* Cart Button */}
+          {/* Cart Button — khớp nút giỏ viền mực mảnh của bản mẫu */}
           {totalCartQty > 0 && (
             <button
               onClick={() => navigate("/cart")}
               aria-label="Giỏ thuê"
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--color-amber)] to-[#D46931] text-white font-bold text-xs shadow-md cursor-pointer hover:brightness-105 active:scale-95 transition-all whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 h-9 px-3 rounded-[var(--radius-control)] border border-[var(--line-ink)] bg-white text-[var(--ink-primary)] hover:bg-[var(--bg-ink)] hover:text-white text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Icon name="cart" size={16} />
-              <span>{totalCartQty}</span>
+              <Icon name="cart" size={15} />
+              <span className="font-mono-num">{totalCartQty}</span>
             </button>
           )}
 
-          {/* Nút quay lại cổng vận hành khi tài khoản nội bộ (Admin / Nhân viên) đang xem trang khách */}
+          {/* Nút quay lại cổng vận hành khi tài khoản nội bộ đang xem trang khách */}
           {currentUser && (currentUser.role === "admin" || currentUser.role === "staff") && (
             <button
               type="button"
               onClick={() => navigate("/staff")}
-              className="flex items-center gap-1.5 text-xs font-bold text-[#11231B] px-2.5 sm:px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 border border-amber-400 shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex items-center gap-1.5 text-xs font-medium text-white px-3 h-9 rounded-[var(--radius-control)] bg-[var(--accent-cobalt)] hover:bg-[var(--accent-cobalt-hover)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               title="Quay lại cổng vận hành nhân viên (/staff)"
             >
               <Icon name="grid" size={14} />
@@ -263,70 +259,58 @@ export default function PublicHeader({
 
           {/* User Profile or Auth Login */}
           {currentUser ? (
-            <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+            <div className="flex items-center gap-1.5 shrink-0">
               <button
                 onClick={onOpenUserProfile}
-                className="flex items-center gap-2 px-1.5 sm:px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white cursor-pointer transition-colors"
+                className="flex items-center gap-2 h-9 px-2.5 rounded-[var(--radius-control)] bg-[var(--bg-stone)] hover:border-[var(--ink-primary)] border border-[var(--line-hair)] text-[var(--ink-primary)] cursor-pointer transition-colors"
                 title="Hồ sơ cá nhân & Đổi mật khẩu"
               >
                 {currentUser.avatarUrl ? (
                   <img
                     src={resolveAssetUrl(currentUser.avatarUrl)}
                     alt={currentUser.name}
-                    className="w-6 h-6 rounded-full object-cover shrink-0"
+                    className="w-5 h-5 rounded-full object-cover shrink-0"
                   />
                 ) : (
-                  <div className="w-6 h-6 rounded-full bg-[var(--color-amber)] text-white font-bold text-[0.7rem] flex items-center justify-center shrink-0">
+                  <div className="w-5 h-5 rounded-[var(--radius-tag)] bg-[var(--bg-ink)] text-white font-medium text-[0.68rem] flex items-center justify-center shrink-0">
                     {currentUser.name.charAt(0)}
                   </div>
                 )}
-                <span className="text-xs font-bold hidden md:inline max-w-[100px] truncate">
+                <span className="text-xs font-medium hidden md:inline max-w-[100px] truncate">
                   {currentUser.name}
                 </span>
               </button>
               <button
                 data-testid="public-logout-btn"
                 onClick={() => setLogoutConfirmOpen(true)}
-                className="text-[0.72rem] font-semibold text-rose-300 hover:text-rose-200 px-1.5 sm:px-2 py-1 rounded-lg hover:bg-rose-500/10 transition-colors cursor-pointer whitespace-nowrap"
+                className="text-xs font-medium text-[var(--status-out)] hover:bg-[var(--status-out-bg)] h-9 px-2.5 rounded-[var(--radius-control)] border border-transparent hover:border-[#EBCACA] transition-colors cursor-pointer whitespace-nowrap"
                 title="Đăng xuất"
               >
                 Thoát
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-1.5 shrink-0">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 onClick={() => navigate("/login")}
-                className="text-xs font-semibold text-white px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="text-[13px] font-medium text-[var(--ink-primary)] h-9 px-3.5 rounded-[var(--radius-control)] bg-white hover:bg-[var(--bg-stone)] border border-[var(--line-strong)] hover:border-[var(--ink-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Đăng nhập
               </button>
               <button
                 onClick={() => navigate("/register")}
-                className="hidden sm:inline-block text-xs font-bold text-white px-3 py-1.5 rounded-xl bg-gradient-to-r from-[var(--color-amber)] to-[#D46931] shadow-xs cursor-pointer hover:brightness-105 whitespace-nowrap shrink-0"
+                className="hidden sm:inline-flex items-center justify-center text-[13px] font-medium text-white h-9 px-3.5 rounded-[var(--radius-control)] bg-[var(--bg-ink)] hover:bg-[var(--bg-ink-hover)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Đăng ký
               </button>
             </div>
           )}
 
-          {/* Chỉ hiển thị nút Reset dữ liệu mẫu khi chạy ở chế độ Demo */}
-          {!app.realApi && (
-            <button
-              onClick={onOpenResetConfirm}
-              className="hidden xl:flex items-center gap-1 text-[0.72rem] font-semibold text-rose-300 hover:text-rose-100 bg-rose-900/30 border border-rose-500/30 px-2 py-1 rounded-lg cursor-pointer whitespace-nowrap shrink-0"
-              title="Đặt lại dữ liệu demo"
-            >
-              <Icon name="refresh" size={13} />
-              <span>Reset</span>
-            </button>
-          )}
-
-          {/* Mobile Hamburger Toggle */}
+          {/* Mobile Hamburger Toggle (nút Reset demo đã đặt duy nhất trên DemoRoleBanner để tránh trùng lặp) */}
           <button
             type="button"
             onClick={onOpenMobileMenu}
-            className="lg:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-xl border border-white/15 bg-white/5 flex items-center justify-center text-white cursor-pointer shrink-0"
+            className="lg:hidden h-9 px-2.5 rounded-[var(--radius-control)] border border-[var(--line-strong)] bg-white flex items-center justify-center text-[var(--ink-primary)] cursor-pointer shrink-0"
             aria-label="Mở menu"
           >
             <Icon name="menu" size={18} />

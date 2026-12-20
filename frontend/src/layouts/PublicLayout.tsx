@@ -45,7 +45,7 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
   const totalCartQty = cart.reduce((sum, item) => sum + item.qty, 0);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--color-cream)] font-[family-name:var(--font-body)]">
+    <div className="min-h-screen flex flex-col bg-[var(--bg-paper)] text-[var(--ink-primary)] font-[family-name:var(--font-body)]">
       {/* 1. Top Demo Banner */}
       <DemoRoleBanner />
 
@@ -66,38 +66,38 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
               style={{
                 position: "fixed",
                 inset: 0,
-                backgroundColor: "rgba(0, 0, 0, 0.5)",
+                backgroundColor: "rgba(17, 17, 17, 0.42)",
                 zIndex: 9998,
               }}
             />
             <aside
               id="mobile-nav-drawer"
-              className="bg-white shadow-2xl p-4 flex flex-col overflow-y-auto"
+              className="bg-white border-l border-[var(--line-hair)] p-5 flex flex-col overflow-y-auto"
               style={{
                 position: "fixed",
                 top: 0,
                 bottom: 0,
                 right: 0,
-                width: "min(85vw, 300px)",
+                width: "min(86vw, 320px)",
                 zIndex: 9999,
               }}
               aria-label="Thanh menu di động"
             >
-              <div className="flex justify-between items-center pb-3 border-b border-[var(--color-bone)] mb-3">
-                <div className="flex items-center gap-2 font-[family-name:var(--font-display)] font-extrabold text-[var(--color-bark)]">
-                  <Icon name="tent" /> GearGo
+              <div className="flex justify-between items-center pb-4 border-b border-[var(--line-hair)] mb-3">
+                <div className="font-[family-name:var(--font-display)] text-xl font-medium tracking-tight text-[var(--ink-primary)]">
+                  GearGo
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileMenuOpen(false)}
                   aria-label="Đóng menu"
-                  className="w-8 h-8 rounded-lg bg-[var(--color-parchment)] flex items-center justify-center text-gray-500 cursor-pointer"
+                  className="w-8 h-8 rounded-[var(--radius-control)] border border-[var(--line-hair)] bg-[var(--bg-stone)] flex items-center justify-center text-[var(--ink-secondary)] cursor-pointer"
                 >
                   <Icon name="close" size={16} />
                 </button>
               </div>
 
-              <div className="flex flex-col gap-1 flex-1">
+              <div className="flex flex-col flex-1">
                 {customerNavigation.map((item) => (
                   <NavLink
                     key={item.label}
@@ -105,10 +105,10 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                     end={item.end}
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
-                      `w-full text-left px-3 py-2.5 rounded-xl text-xs font-semibold transition-colors no-underline ${
+                      `w-full text-left py-3.5 border-b border-[var(--line-hair)] font-[family-name:var(--font-display)] text-lg transition-colors no-underline ${
                         isActive
-                          ? "bg-[var(--color-parchment)] text-[var(--color-forest)] font-bold"
-                          : "text-[var(--color-bark)] hover:bg-gray-50"
+                          ? "text-[var(--ink-primary)] font-medium"
+                          : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                       }`
                     }
                   >
@@ -116,74 +116,78 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
                   </NavLink>
                 ))}
 
-                <div className="h-px bg-[var(--color-bone)] my-2" />
+                <div className="pt-4 flex flex-col gap-2">
+                  {totalCartQty > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => navigateCustomer("/cart")}
+                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-control)] bg-white text-[var(--ink-primary)] text-xs font-medium border border-[var(--line-ink)] cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2">
+                        <Icon name="cart" size={15} /> Giỏ thuê
+                      </span>
+                      <span className="font-mono-num px-1.5 py-0.5 rounded-[var(--radius-tag)] bg-[var(--bg-stone-deep)] text-[var(--ink-primary)] text-[0.7rem]">
+                        {totalCartQty}
+                      </span>
+                    </button>
+                  )}
 
-                {totalCartQty > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => navigateCustomer("/cart")}
-                    className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-50 text-[var(--color-bark)] text-xs font-bold border border-amber-200 cursor-pointer"
-                  >
-                    <span className="flex items-center gap-2">
-                      <Icon name="cart" size={16} /> Giỏ thuê
-                    </span>
-                    <span className="w-5 h-5 rounded-full bg-[var(--color-amber)] text-white text-[0.65rem] flex items-center justify-center">
-                      {totalCartQty}
-                    </span>
-                  </button>
-                )}
+                  {currentUser && (currentUser.role === "admin" || currentUser.role === "staff") && (
+                    <button
+                      type="button"
+                      onClick={() => navigateCustomer("/staff")}
+                      className="w-full py-2.5 rounded-[var(--radius-control)] bg-[var(--accent-cobalt)] text-white text-xs font-medium cursor-pointer"
+                    >
+                      Về cổng vận hành (/staff)
+                    </button>
+                  )}
 
-                {currentUser && (currentUser.role === "admin" || currentUser.role === "staff") && (
-                  <button
-                    type="button"
-                    onClick={() => navigateCustomer("/staff")}
-                    className="w-full mt-2 py-2.5 rounded-xl bg-amber-300 text-[#11231B] text-xs font-bold border border-amber-400 cursor-pointer"
-                  >
-                    Về cổng vận hành (/staff)
-                  </button>
-                )}
-
-                {!currentUser ? (
-                  <button
-                    type="button"
-                    onClick={() => navigateCustomer("/login")}
-                    className="w-full mt-2 py-2.5 rounded-xl bg-[var(--color-forest)] text-white text-xs font-bold cursor-pointer"
-                  >
-                    Đăng nhập tài khoản
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setMobileMenuOpen(false);
-                      setShowUserProfileModal(true);
-                    }}
-                    className="w-full mt-2 py-2.5 rounded-xl bg-[var(--color-parchment)] text-[var(--color-bark)] text-xs font-bold border border-[var(--color-bone)] cursor-pointer"
-                  >
-                    Hồ sơ: {currentUser.name}
-                  </button>
-                )}
+                  {!currentUser ? (
+                    <button
+                      type="button"
+                      onClick={() => navigateCustomer("/login")}
+                      className="w-full py-2.5 rounded-[var(--radius-control)] bg-[var(--bg-ink)] text-white text-xs font-medium cursor-pointer"
+                    >
+                      Đăng nhập tài khoản
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileMenuOpen(false);
+                        setShowUserProfileModal(true);
+                      }}
+                      className="w-full py-2.5 rounded-[var(--radius-control)] bg-[var(--bg-stone)] text-[var(--ink-primary)] text-xs font-medium border border-[var(--line-hair)] cursor-pointer"
+                    >
+                      Hồ sơ: {currentUser.name}
+                    </button>
+                  )}
+                </div>
 
                 {/* Chỉ hiển thị bộ chuyển vai trò thử nghiệm khi chạy chế độ Demo */}
                 {!app.realApi && (
-                  <div className="mt-auto bg-[var(--color-parchment)] p-3 rounded-xl border border-[var(--color-bone)]">
-                    <span className="text-[0.68rem] text-gray-500 font-medium block mb-2">Chuyển vai trò thử nghiệm:</span>
-                    <div className="flex gap-1.5">
-                      {(["customer", "staff", "admin"] as const).map((r) => (
-                        <button
-                          key={r}
-                          type="button"
-                          onClick={() => {
-                            setRole(r);
-                            setMobileMenuOpen(false);
-                          }}
-                          className={`flex-1 py-1.5 rounded-lg text-[0.7rem] font-bold cursor-pointer ${
-                            role === r ? "bg-[var(--color-amber)] text-white" : "bg-white text-gray-700"
-                          }`}
-                        >
-                          {r === "customer" ? "Khách" : r === "staff" ? "NV" : "Admin"}
-                        </button>
-                      ))}
+                  <div className="mt-auto pt-4">
+                    <div className="bg-[var(--bg-stone)] p-3 rounded-[var(--radius-control)] border border-[var(--line-hair)]">
+                      <span className="text-[0.68rem] text-[var(--ink-muted)] font-medium block mb-2">Chuyển vai trò thử nghiệm:</span>
+                      <div className="flex gap-1.5">
+                        {(["customer", "staff", "admin"] as const).map((r) => (
+                          <button
+                            key={r}
+                            type="button"
+                            onClick={() => {
+                              setRole(r);
+                              setMobileMenuOpen(false);
+                            }}
+                            className={`flex-1 py-1.5 rounded-[var(--radius-control)] text-[0.7rem] font-medium cursor-pointer ${
+                              role === r
+                                ? "bg-[var(--bg-ink)] text-white"
+                                : "bg-white text-[var(--ink-secondary)] border border-[var(--line-hair)]"
+                            }`}
+                          >
+                            {r === "customer" ? "Khách" : r === "staff" ? "NV" : "Admin"}
+                          </button>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 )}

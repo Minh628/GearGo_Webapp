@@ -19,11 +19,11 @@ export default function CombosView() {
       <section className="cb-hero">
         <div className="cb-hero-inner">
           <div className="cb-hero-badge">
-            <Icon name="package" size={14} /> Trọn bộ dã ngoại theo kịch bản chuyến đi
+            <Icon name="package" size={14} /> Phối sẵn theo số người và cung đường
           </div>
           <h1 className="cb-hero-title">Combo Dã Ngoại GearGo</h1>
           <p className="cb-hero-desc">
-            Chọn nhanh gói Combo đóng sẵn với giá ưu đãi, hoặc tùy chỉnh bộ đồ mẫu theo số người, quy mô tải cốp và thêm toàn bộ vào giỏ thuê trong một lần bấm.
+            Chọn nhanh gói Combo đóng sẵn tại kho hoặc tùy chỉnh số lượng từng món trong 4 bộ mẫu chuẩn thực địa rồi đưa cả bộ vào giỏ thuê.
           </p>
           <div className="cb-hero-actions">
             <a href="#preset-combos" className="cb-hero-cta">

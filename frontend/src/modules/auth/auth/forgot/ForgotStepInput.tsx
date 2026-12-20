@@ -1,5 +1,4 @@
 import type { FormEvent } from "react";
-import Icon from "../../../../components/Icon";
 
 interface ForgotStepInputProps {
   contact: string;
@@ -27,11 +26,8 @@ export function ForgotStepInput({
     <div className="auth-page">
       <div className="auth-wrapper">
         <div className="auth-header">
-          <div className="auth-icon-badge">
-            <Icon name="arrow-up" size={26} />
-          </div>
           <h1 className="auth-title">Khôi phục mật khẩu</h1>
-          <p className="auth-subtitle">Nhập email hoặc số điện thoại để nhận mã xác minh OTP</p>
+          <p className="auth-subtitle">Nhập email hoặc số điện thoại đã đăng ký để nhận mã xác minh OTP.</p>
         </div>
 
         <div className="auth-card">
@@ -45,23 +41,23 @@ export function ForgotStepInput({
                   setContact(e.target.value);
                   clearErr();
                 }}
-                placeholder="VD: an.nguyen@gmail.com hoặc 0901234567"
+                placeholder="an.nguyen@gmail.com hoặc 0901234567"
                 className={`form-input ${err ? "form-input-error" : ""}`}
               />
               {err && <div className="form-error-msg">{err}</div>}
             </div>
 
             <button type="submit" disabled={loading} className="btn btn-primary btn-lg btn-full mt-2">
-              {loading ? "Đang gửi mã OTP..." : "Gửi mã OTP xác minh →"}
+              {loading ? "Đang gửi mã OTP..." : "Gửi mã OTP xác minh"}
             </button>
 
-            <div className="text-center mt-3">
+            <div className="pt-4 mt-1 border-t border-[var(--line-hair)] text-[13.5px]">
               <button
                 type="button"
                 onClick={onBackToLogin}
-                className="auth-link text-sm"
+                className="auth-link"
               >
-                ← Quay lại đăng nhập
+                Quay lại đăng nhập
               </button>
             </div>
           </form>

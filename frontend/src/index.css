@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
 @import 'tailwindcss';
 
 /* Tầng token & hiệu ứng cơ sở */
@@ -23,3 +23,6 @@
 @import './styles/views/admin-dashboard.css';
 @import './styles/views/reconciliation.css';
 @import './styles/views/chatbot-widget.css';
+
+/* Tầng chuẩn hóa bề mặt Snow Peak Editorial cho toàn bộ phân hệ */
+@import './styles/editorial-overrides.css';

@@ -1,5 +1,6 @@
 /* ==========================================================================
-   GearGo Admin Workspace Styles - Quản trị hệ thống, Kho, Sản phẩm & Báo cáo
+   GearGo Admin Workspace Styles — Snow Peak Operations
+   Quản trị hệ thống, Kho, Sản phẩm & Báo cáo
    ========================================================================== */
 
 .admin-header {
@@ -7,21 +8,23 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-hair);
   flex-wrap: wrap;
   gap: 16px;
 }
 
 .admin-title {
   font-family: var(--font-display);
-  font-size: 1.65rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--ink-primary);
 }
 
 .admin-stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 24px;
 }
 
@@ -50,27 +53,27 @@
   padding: 2px 8px;
   border-radius: var(--radius-tag);
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
 .stock-pill-ok {
-  background: var(--color-success-bg);
-  color: var(--color-success-text);
-  border: 1px solid #C6E6D0;
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid #CEE3D7;
 }
 
 .stock-pill-low {
-  background: #FDF1EB;
-  color: #8F330C;
-  border: 1px solid #F2C9B5;
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  border: 1px solid #EBD7BA;
 }
 
 .stock-pill-out {
-  background: #FEF2F2;
-  color: #991B1B;
-  border: 1px solid #FECACA;
+  background: var(--status-out-bg);
+  color: var(--status-out);
+  border: 1px solid #EBCACA;
 }
 
 /* ─── Grid bố cục Form thêm mới/sửa ─────────────────────────────────────── */

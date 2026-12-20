@@ -22,8 +22,8 @@ export default function Button({
   disabled,
   ...props
 }: ButtonProps) {
-  // Base classes
-  const baseStyles = "inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none";
+  // Base classes — phẳng, bo góc kiến trúc sắc gọn (Snow Peak Editorial)
+  const baseStyles = "inline-flex items-center justify-center font-medium rounded-[var(--radius-control)] transition-colors duration-150 cursor-pointer disabled:opacity-48 disabled:cursor-not-allowed select-none";
 
   // Size classes
   const sizeStyles = {
@@ -32,13 +32,13 @@ export default function Button({
     lg: "px-5 py-2.5 text-base gap-2.5",
   }[size];
 
-  // Variant classes
+  // Variant classes — loại bỏ gradient cam và shadow giả
   const variantStyles = {
-    primary: "bg-gradient-to-r from-[var(--color-amber)] to-[#D46931] text-white shadow-xs hover:brightness-105 active:scale-[0.98]",
-    secondary: "bg-[var(--color-parchment)] text-[var(--color-bark)] hover:bg-[#EAE6DF] active:scale-[0.98]",
-    danger: "bg-rose-600 text-white hover:bg-rose-700 active:scale-[0.98]",
-    ghost: "bg-transparent text-[var(--color-bark)] hover:bg-black/5 active:bg-black/10",
-    outline: "border border-[var(--color-bone)] bg-white text-[var(--color-bark)] hover:bg-gray-50 active:scale-[0.98]",
+    primary: "bg-[var(--bg-ink)] text-white border border-[var(--bg-ink)] hover:bg-[var(--bg-ink-hover)]",
+    secondary: "bg-[var(--bg-stone)] text-[var(--ink-primary)] border border-[var(--line-hair)] hover:bg-[var(--bg-stone-deep)]",
+    danger: "bg-[var(--status-out)] text-white border border-[var(--status-out)] hover:bg-[#7F2323]",
+    ghost: "bg-transparent text-[var(--ink-primary)] hover:bg-[var(--bg-stone)]",
+    outline: "border border-[var(--line-strong)] bg-white text-[var(--ink-primary)] hover:border-[var(--ink-primary)] hover:bg-[var(--bg-stone)]",
   }[variant];
 
   return (

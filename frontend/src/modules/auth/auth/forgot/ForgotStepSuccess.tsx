@@ -11,20 +11,21 @@ interface ForgotStepSuccessProps {
 export function ForgotStepSuccess({ contact, onGoToLogin }: ForgotStepSuccessProps) {
   return (
     <div className="auth-page">
-      <div className="auth-wrapper text-center">
-        <div className="auth-card text-center">
-          <div className="auth-icon-badge">
-            <Icon name="check" size={26} />
+      <div className="auth-wrapper">
+        <div className="auth-success-card">
+          <div className="auth-success-icon">
+            <Icon name="check" size={20} />
           </div>
-          <h2 className="auth-title">Đổi mật khẩu thành công!</h2>
+          <h2 className="auth-title">Đổi mật khẩu thành công</h2>
           <p className="auth-subtitle mb-6">
-            Mật khẩu tài khoản <strong>{contact}</strong> đã được cập nhật thành công. Vui lòng đăng nhập lại.
+            Mật khẩu tài khoản <strong>{contact}</strong> đã được cập nhật. Bạn có thể đăng nhập lại ngay bây giờ.
           </p>
           <button
+            type="button"
             onClick={onGoToLogin}
             className="btn btn-primary btn-lg btn-full"
           >
-            Đăng nhập ngay →
+            Đăng nhập ngay
           </button>
         </div>
       </div>

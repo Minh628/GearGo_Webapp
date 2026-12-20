@@ -1,6 +1,6 @@
 /* ==========================================================================
-   GearGo Staff Workspace Styles - Nghiệp vụ Vận hành Cửa hàng & Kho
-   Chuẩn bị hàng, Bàn giao (Handover), Nhận trả (Return) & Phụ phí
+   GearGo Staff Workspace Styles — Snow Peak Operations
+   Sổ vận hành phẳng, đường kẻ hairline kiến trúc, số liệu IBM Plex Mono.
    ========================================================================== */
 
 .staff-header {
@@ -8,68 +8,70 @@
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line-hair);
   flex-wrap: wrap;
   gap: 16px;
 }
 
 .staff-title {
   font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--ink-primary);
 }
 
 .staff-kpi-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 16px;
+  gap: 14px;
   margin-bottom: 24px;
 }
 
 .staff-kpi-card {
-  background: var(--color-surface);
+  background: var(--bg-paper);
   border-radius: var(--radius-panel);
-  padding: 16px;
-  border: 1px solid var(--color-bone);
+  padding: 16px 18px;
+  border: 1px solid var(--line-hair);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 150ms ease;
 }
 
 .staff-kpi-card:hover {
-  border-color: var(--color-border-subtle);
-  box-shadow: 0 2px 8px rgba(14, 34, 25, 0.05);
+  border-color: var(--line-strong);
 }
 
 .staff-kpi-val {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.1;
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink-primary);
 }
 
 .staff-kpi-label {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-sage);
+  font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 /* ─── Cảnh báo đơn quá hạn ─────────────────────────────────────────────── */
 .staff-alert-banner {
-  background: #FEF2F2;
-  border: 1px solid #FECACA;
+  background: var(--status-out-bg);
+  border: 1px solid #EBCACA;
   border-radius: var(--radius-panel);
   padding: 16px 20px;
   margin-bottom: 24px;
 }
 
 .staff-alert-item {
-  background: var(--color-surface);
+  background: var(--bg-paper);
   border-radius: var(--radius-control);
   padding: 12px 16px;
-  border: 1px solid #FCA5A5;
+  border: 1px solid #EBCACA;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -78,12 +80,11 @@
 
 /* ─── Bảng nghiệp vụ nhân viên ─────────────────────────────────────────── */
 .staff-table-wrap {
-  background: var(--color-surface);
+  background: var(--bg-paper);
   border-radius: var(--radius-panel);
-  border: 1px solid var(--color-bone);
+  border: 1px solid var(--line-hair);
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  box-shadow: 0 1px 2px rgba(14, 34, 25, 0.03);
 }
 
 .staff-table {
@@ -93,85 +94,81 @@
 }
 
 .staff-table th {
-  background: var(--color-parchment);
+  background: var(--bg-stone);
   font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-weight: 600;
+  color: var(--ink-secondary);
   padding: 11px 14px;
   text-align: left;
-  border-bottom: 1px solid var(--color-bone);
+  border-bottom: 1px solid var(--line-hair);
   white-space: nowrap;
 }
 
 .staff-table td {
   padding: 11px 14px;
-  border-top: 1px solid var(--color-bone);
+  border-top: 1px solid var(--line-hair);
   vertical-align: middle;
 }
 
 .staff-table tr:hover td {
-  background: color-mix(in srgb, var(--color-parchment) 55%, white);
+  background: var(--bg-stone);
 }
 
 /* ─── Form Đợt trả đồ & Tình trạng thiết bị ─────────────────────────────── */
 .return-round-box {
-  background: var(--color-surface);
+  background: var(--bg-paper);
   border-radius: var(--radius-panel);
-  border: 1.5px solid var(--color-forest);
+  border: 1px solid var(--line-ink);
   padding: 20px;
   margin-bottom: 24px;
-  box-shadow: 0 2px 10px rgba(14, 34, 25, 0.05);
 }
 
 .return-item-card {
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   padding: 14px 16px;
-  border: 1px solid var(--color-bone);
-  transition: all 0.2s ease;
+  border: 1px solid var(--line-hair);
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .return-item-card.is-selected {
-  background: #F0FDF4;
-  border-color: #86EFAC;
+  background: var(--status-ok-bg);
+  border-color: #CEE3D7;
 }
 
 .condition-pill {
-  border: 1px solid var(--color-bone);
-  background: #ffffff;
-  color: var(--color-bark);
-  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  border-radius: var(--radius-control);
   padding: 4px 10px;
   font-size: 0.75rem;
   cursor: pointer;
   font-weight: 500;
-  transition: all 0.15s ease;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
 }
 
 .condition-pill.active {
-  background: var(--color-forest);
-  color: #ffffff;
-  border-color: var(--color-forest);
-  font-weight: 700;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
+  border-color: var(--bg-ink);
 }
 
 /* ─── Hộp đối soát & Hoàn cọc ───────────────────────────────────────────── */
 .reconcile-box {
-  background: var(--color-surface);
+  background: var(--bg-paper);
   border-radius: var(--radius-panel);
-  border: 1px solid var(--color-bone);
+  border: 1px solid var(--line-hair);
   padding: 22px;
-  box-shadow: 0 1px 3px rgba(14, 34, 25, 0.04);
 }
 
-/* ─── UC5.4: Bảng đối soát cọc & Quyết toán chuẩn ───────────────────────── */
 .reconcile-step-flow {
   display: flex;
   align-items: center;
   gap: 8px;
   margin-bottom: 20px;
   padding: 12px 16px;
-  background: var(--color-parchment);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
   border-radius: var(--radius-panel);
 }
 
@@ -180,48 +177,49 @@
   align-items: center;
   gap: 8px;
   font-size: 0.8rem;
-  font-weight: 600;
-  color: #6B7280;
+  font-weight: 500;
+  color: var(--ink-muted);
 }
 
 .reconcile-step-item.active {
-  color: var(--color-forest);
-  font-weight: 700;
+  color: var(--ink-primary);
+  font-weight: 600;
 }
 
 .reconcile-step-badge {
   width: 22px;
   height: 22px;
-  border-radius: 50%;
+  border-radius: var(--radius-tag);
   display: grid;
   place-items: center;
+  font-family: var(--font-mono);
   font-size: 0.72rem;
-  background: #E5E7EB;
-  color: #4B5563;
+  background: var(--bg-stone-deep);
+  color: var(--ink-secondary);
 }
 
 .reconcile-step-item.active .reconcile-step-badge {
-  background: var(--color-forest);
-  color: #ffffff;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
 }
 
 .reconcile-step-item.completed .reconcile-step-badge {
-  background: #10B981;
-  color: #ffffff;
+  background: var(--status-ok);
+  color: var(--ink-inverse);
 }
 
 .reconcile-sheet-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
   border-radius: var(--radius-panel);
   overflow: hidden;
   margin-bottom: 18px;
 }
 
 .reconcile-sheet-header {
-  background: var(--color-parchment);
+  background: var(--bg-stone);
   padding: 14px 18px;
-  border-bottom: 1px solid var(--color-bone);
+  border-bottom: 1px solid var(--line-hair);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -232,7 +230,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 12px 18px;
-  border-bottom: 1px solid var(--color-parchment);
+  border-bottom: 1px solid var(--line-hair);
   font-size: 0.86rem;
   font-variant-numeric: tabular-nums;
 }
@@ -245,35 +243,31 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 14px;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 800;
-  background: #DCFCE7;
-  color: #15803D;
-  border: 1.5px solid #86EFAC;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  padding: 5px 12px;
+  border-radius: var(--radius-tag);
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid #CEE3D7;
 }
 
 .reconcile-trace-btn {
-  background: #ffffff;
-  border: 1px solid var(--color-bone);
-  color: var(--color-bark);
-  border-radius: 6px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-strong);
+  color: var(--ink-primary);
+  border-radius: var(--radius-control);
   padding: 3px 8px;
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 150ms ease, border-color 150ms ease;
   display: inline-flex;
   align-items: center;
   gap: 4px;
 }
 
 .reconcile-trace-btn:hover {
-  background: var(--color-parchment);
-  border-color: var(--color-forest);
-  color: var(--color-forest);
+  background: var(--bg-stone);
+  border-color: var(--ink-primary);
 }
-

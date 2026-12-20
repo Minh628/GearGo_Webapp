@@ -1,29 +1,29 @@
 /* ==========================================================================
-   GearGo Visual Effects & Animations
+   GearGo Visual Effects & Calm Motion — Snow Peak Editorial
+   Cắt bỏ hoàn toàn chấm phát sáng (glow), nâng card giả và bóng mờ đồng loạt.
    ========================================================================== */
 
-/* Chuyển động tinh tế, không nâng card quá đà để tránh cảm giác template AI */
 .card-hover-lift {
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.18s ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
+
 .card-hover-lift:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 24px -10px rgba(14, 34, 25, 0.12);
-  border-color: var(--color-border-subtle) !important;
+  border-color: var(--line-strong) !important;
 }
 
 .glass-panel {
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .glass-dark {
-  background: rgba(27, 63, 47, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(17, 17, 17, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
+/* Giữ class cho tương thích ngược nhưng dùng chỉ dấu phẳng tiết chế, không phát sáng */
 .glow-badge {
   position: relative;
   display: inline-flex;
@@ -32,21 +32,20 @@
 }
 .glow-badge::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 10px #10B981;
+  background: var(--status-ok);
 }
 
 @keyframes modalEnter {
   from {
     opacity: 0;
-    transform: scale(0.96) translateY(8px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translateY(0);
   }
 }
 
@@ -54,12 +53,9 @@
   html {
     scroll-behavior: auto !important;
   }
-  .card-hover-lift:hover {
-    transform: none;
-  }
   *, *::before, *::after {
-    transition-duration: 120ms !important;
-    animation-duration: 120ms !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
 }

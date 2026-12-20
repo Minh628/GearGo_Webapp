@@ -80,9 +80,15 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
       {/* Categories Section */}
       <section className="lp-cat-section">
         <div className="lp-section-header">
-          <h2 className="lp-section-title">
-            Danh mục phổ biến
-          </h2>
+          <div>
+            <h2 className="lp-section-title">Chọn đồ theo danh mục</h2>
+            <p className="lp-section-lead">
+              Từng nhóm thiết bị phân loại rõ công năng, dễ ghép bộ cho chuyến cắm trại cuối tuần hoặc trekking nhiều ngày.
+            </p>
+          </div>
+          <button type="button" onClick={() => navigate("/products")} className="lp-featured-link">
+            Xem toàn bộ danh mục
+          </button>
         </div>
         <div className="lp-cat-carousel">
           <button
@@ -100,7 +106,7 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
                 key={cat.name}
                 type="button"
                 onClick={() => handleOpenCategory(cat.name)}
-                className="card-hover-lift lp-cat-card lp-cat-card--photo"
+                className="lp-cat-card lp-cat-card--photo"
               >
                 <img
                   src={cat.image}
@@ -109,7 +115,7 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
                   className="lp-cat-bg-img"
                 />
                 <div className="lp-cat-scrim" />
-                <div className="lp-cat-badge">{cat.count} sản phẩm</div>
+                <div className="lp-cat-badge font-mono-num">{cat.count} mẫu</div>
                 <div className="lp-cat-info">
                   <div className="lp-cat-name">{cat.name}</div>
                   <div className="lp-cat-sub line-clamp-1">{cat.subtitle}</div>
@@ -131,30 +137,32 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
 
       {/* Featured Products */}
       <section className="lp-featured-section">
-        <div className="flex justify-between items-end mb-6 lp-featured-header">
+        <div className="lp-section-header lp-featured-header">
           <div>
-            <h2 className="lp-section-title lp-section-title--featured">Sản phẩm nổi bật</h2>
+            <h2 className="lp-section-title lp-section-title--featured">Thiết bị tiêu biểu</h2>
+            <p className="lp-section-lead">
+              Các mẫu được khách thuê nhiều nhất, tách rõ giá thuê theo ngày và tiền cọc hoàn lại 100%.
+            </p>
           </div>
-          <button onClick={() => navigate("/products")} className="lp-featured-link">
-            Xem tất cả {app.products.length} sản phẩm →
+          <button type="button" onClick={() => navigate("/products")} className="lp-featured-link">
+            Xem tất cả {app.products.length} thiết bị
           </button>
         </div>
 
-        <div className="grid gap-6 lp-featured-grid">
+        <div className="grid gap-7 lp-featured-grid">
           {app.products.slice(0, 4).map((p) => {
             const avail = app.getAvailable(p.id);
-            /* Chỉ hiển thị badge xanh khi đã chọn lịch thuê hợp lệ và còn hàng */
             const badgeToneClass = hasValidPeriod && avail > 0 ? "lp-avail-badge--ok" : "lp-avail-badge--muted";
             return (
               <div
                 key={p.id}
                 onClick={() => app.setSelectedProduct(p.id)}
-                className="card-hover-lift lp-product-card lp-clickable"
+                className="lp-product-card lp-clickable"
               >
                 <div className="lp-product-media">
                   <img src={p.image} alt={p.name} className="lp-product-img" />
                   <div className={`lp-avail-badge ${badgeToneClass}`}>
-                    {!hasValidPeriod ? "Chọn ngày" : avail > 0 ? `● Còn ${avail}` : "Hết hàng"}
+                    {!hasValidPeriod ? "Chọn ngày" : avail > 0 ? `Còn ${avail}` : "Hết hàng"}
                   </div>
                 </div>
 
@@ -162,9 +170,9 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
                   <div className="lp-product-cat">{p.category}</div>
                   <div className="lp-product-title">{p.name}</div>
 
-                  <div className="flex items-center gap-1.5 mb-4">
+                  <div className="flex items-center gap-1.5 mb-3">
                     <span className="lp-product-stars">{"★".repeat(Math.floor(p.rating))}</span>
-                    <span className="lp-product-rating">{p.rating}</span>
+                    <span className="lp-product-rating font-mono-num">{p.rating}</span>
                     <span className="lp-product-reviews">({p.reviews} đánh giá)</span>
                   </div>
 
@@ -173,9 +181,9 @@ export function LandingCategoriesFeatured({ app, hasValidPeriod }: LandingCatego
                       <div className="lp-product-price font-mono-num">
                         {fmt(p.pricePerDay)}<span className="lp-product-price-unit"> / ngày</span>
                       </div>
-                      <div className="lp-product-deposit font-mono-num">Cọc bảo đảm: {fmt(p.deposit)}</div>
+                      <div className="lp-product-deposit font-mono-num">Cọc hoàn lại: {fmt(p.deposit)}</div>
                     </div>
-                    <span className="lp-product-arrow">→</span>
+                    <span className="lp-featured-link text-xs">Chi tiết</span>
                   </div>
                 </div>
               </div>

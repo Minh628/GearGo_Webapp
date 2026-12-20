@@ -33,9 +33,9 @@ export default function DashboardLayout({
       <DemoRoleBanner />
 
       <div className="flex-1 flex overflow-x-clip relative">
-        {/* 2. Desktop Sidebar */}
+        {/* 2. Desktop Sidebar — luôn cố định isOpen={false} để Mobile chỉ hiển thị duy nhất bản Portal, tránh nhân đôi */}
         <DashboardSidebar
-          isOpen={sidebarOpen}
+          isOpen={false}
           navItems={navItems}
           activeKey={activeKey}
           onSelect={(key) => {

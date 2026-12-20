@@ -1,65 +1,64 @@
 /* ==========================================================================
-   GearGo Auth Styles - Giao diện Đăng nhập / Đăng ký / Quên mật khẩu
+   GearGo Auth Styles — Snow Peak Editorial
+   Biểu mẫu phẳng nền giấy trắng, đường kẻ mảnh, không thẻ bóng mờ hay badge cam.
    ========================================================================== */
 
 .auth-page {
-  /* Để nền trong suốt hòa vào khung nền xanh thông sâu của AuthLayout */
   min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 0;
+  padding: 4px 0;
   background-color: transparent;
 }
 
 .auth-wrapper {
   width: 100%;
-  max-width: 440px;
+  max-width: 420px;
 }
 
 .auth-wrapper-wide {
-  max-width: 480px;
+  max-width: 440px;
 }
 
 .auth-header {
-  text-align: center;
-  margin-bottom: 20px;
+  text-align: left;
+  margin-bottom: 24px;
 }
 
-.auth-icon-badge {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-panel);
-  background: var(--color-amber);
-  color: white;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
+.auth-portal-tag {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-cobalt);
+  background: var(--accent-cobalt-soft);
+  border: 1px solid #C2D4E3;
+  padding: 2px 9px;
+  border-radius: var(--radius-tag);
   margin-bottom: 12px;
 }
 
 .auth-title {
   font-family: var(--font-display);
-  font-size: 1.75rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin-bottom: 6px;
+  font-size: clamp(26px, 3vw, 32px);
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin: 0 0 8px;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .auth-subtitle {
-  color: #C8D6CE;
-  font-size: 0.88rem;
-  line-height: 1.5;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0;
 }
 
 .auth-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-bone);
-  border-radius: var(--radius-panel);
-  padding: 28px;
-  box-shadow: 0 12px 32px rgba(14, 34, 25, 0.18);
+  background: var(--bg-paper);
+  border-top: 1px solid var(--line-hair);
+  padding: 24px 0 0;
 }
 
 .auth-form {
@@ -79,63 +78,64 @@
 
 .auth-pwd-toggle {
   position: absolute;
-  right: 12px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   background: transparent;
   border: none;
-  color: #6B7280;
-  font-size: 0.82rem;
-  font-weight: 600;
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
   padding: 4px 6px;
-  border-radius: 4px;
+  border-radius: var(--radius-tag);
 }
 
 .auth-pwd-toggle:hover {
-  color: var(--color-forest);
+  color: var(--ink-primary);
 }
 
 .auth-link {
   background: transparent;
   border: none;
   padding: 0;
-  color: var(--color-forest);
-  font-weight: 700;
+  color: var(--accent-cobalt);
+  font-weight: 500;
   cursor: pointer;
   font-size: inherit;
   text-decoration: none;
-  transition: color 0.15s ease;
+  border-bottom: 1px solid transparent;
+  transition: border-color 150ms ease, color 150ms ease;
 }
 
 .auth-link:hover {
-  color: var(--color-amber);
-  text-decoration: underline;
+  color: var(--accent-cobalt-hover);
+  border-bottom-color: var(--accent-cobalt-hover);
 }
 
 .auth-terms-label {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 0.82rem;
-  color: #4B5563;
+  font-size: 13px;
+  color: var(--ink-secondary);
   cursor: pointer;
-  line-height: 1.45;
+  line-height: 1.5;
 }
 
 .auth-terms-label input[type="checkbox"] {
   margin-top: 3px;
   width: 16px;
   height: 16px;
-  accent-color: var(--color-forest);
-  border-radius: 4px;
+  accent-color: var(--bg-ink);
+  border-radius: var(--radius-tag);
 }
 
 .auth-demo-notice {
   text-align: center;
   margin-top: 20px;
-  font-size: 0.76rem;
-  color: #9CA3AF;
+  font-size: 12px;
+  color: var(--ink-muted);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -143,92 +143,90 @@
 }
 
 .auth-success-card {
-  text-align: center;
-  background: #ffffff;
-  border: 1px solid var(--color-bone);
-  border-radius: 20px;
-  padding: 40px 32px;
-  box-shadow: 0 8px 32px rgba(17, 35, 27, 0.06);
+  text-align: left;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
+  padding: 32px 28px;
 }
 
 .auth-success-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: rgba(16, 185, 129, 0.12);
-  color: #10B981;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-control);
+  background: var(--status-ok-bg);
+  border: 1px solid #CEE3D7;
+  color: var(--status-ok);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
+  font-size: 18px;
   margin-bottom: 16px;
 }
 
-/* === Biến thể biểu tượng & ô nhập OTP (ForgotPasswordView) === */
-.auth-icon-badge--moss {
-  background: var(--color-moss);
-}
-
+/* === Ô nhập OTP (ForgotPasswordView) === */
 .auth-otp-input {
   text-align: center;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   letter-spacing: 6px;
   font-family: var(--font-mono);
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* === Thông báo lỗi tổng & cảnh báo khóa tài khoản === */
 .auth-general-error {
-  background: #FEE2E2;
-  color: #B91C1C;
-  font-size: 0.82rem;
+  background: var(--status-out-bg);
+  border: 1px solid #EBCACA;
+  color: var(--status-out);
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
 }
 
 .auth-locked-alert {
-  background: #FEF2F2;
-  border: 1px solid #F87171;
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 16px;
-  color: #991B1B;
-  font-size: 0.82rem;
+  background: var(--status-out-bg);
+  border: 1px solid #EBCACA;
+  border-radius: var(--radius-panel);
+  padding: 14px 16px;
+  margin-bottom: 18px;
+  color: var(--status-out);
+  font-size: 13px;
 }
 
 .auth-locked-alert-title {
-  font-weight: 700;
-  font-size: 0.88rem;
-  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 6px;
   display: flex;
   align-items: center;
   gap: 6px;
 }
 
 .auth-locked-alert-reason {
-  margin: 0 0 6px 0;
-  line-height: 1.4;
+  margin: 0 0 8px;
+  line-height: 1.5;
+  color: var(--ink-primary);
 }
 
 .auth-locked-alert-support {
-  font-size: 0.76rem;
-  color: #B91C1C;
-  border-top: 1px dashed #FECACA;
-  padding-top: 6px;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
+  border-top: 1px solid #EBCACA;
+  padding-top: 8px;
 }
 
-/* === Khối phím tắt đăng nhập nhanh kiểm thử (LoginView) === */
+/* === Khối phím tắt đăng nhập nhanh (nếu dùng) === */
 .auth-quick-login {
   margin-top: 18px;
   padding-top: 14px;
-  border-top: 1px solid var(--color-bone);
+  border-top: 1px solid var(--line-hair);
 }
 
 .auth-quick-login-title {
-  font-size: 0.72rem;
-  color: #6B7280;
-  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
   margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
 }
 
 .auth-quick-login-grid {
@@ -239,51 +237,30 @@
 
 .auth-quick-btn {
   text-align: left;
-  padding: 6px 8px;
-  border-radius: 8px;
-  font-size: 0.73rem;
+  padding: 8px 10px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-hair);
+  background: var(--bg-stone);
+  color: var(--ink-primary);
+  font-size: 12px;
   cursor: pointer;
 }
 
-.auth-quick-btn--amber {
-  background: #FEF3C7;
-  border: 1px solid #FDE68A;
-  color: #92400E;
-}
-
-.auth-quick-btn--indigo {
-  background: #E0E7FF;
-  border: 1px solid #C7D2FE;
-  color: #3730A3;
-}
-
-.auth-quick-btn--green {
-  background: #DCFCE7;
-  border: 1px solid #BBF7D0;
-  color: #166534;
-}
-
-.auth-quick-btn--red {
-  background: #FEE2E2;
-  border: 1px solid #FECACA;
-  color: #991B1B;
+.auth-quick-btn:hover {
+  border-color: var(--ink-primary);
 }
 
 .auth-quick-btn-role {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .auth-quick-btn-cred {
-  font-size: 0.68rem;
-  opacity: 0.85;
+  font-size: 11px;
+  color: var(--ink-secondary);
   word-break: break-word;
 }
 
 @media (max-width: 640px) {
-  .auth-card {
-    padding: 24px 18px;
-  }
-
   .auth-quick-login-grid {
     grid-template-columns: 1fr;
   }

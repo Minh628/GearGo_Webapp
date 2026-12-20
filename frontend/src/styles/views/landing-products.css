@@ -1,10 +1,10 @@
 /* ==========================================================================
    GearGo — Landing, Danh mục Sản phẩm & Chi tiết Thiết bị (lp-*)
+   Snow Peak Editorial (Japanese Outdoor Craft)
    ========================================================================== */
 
-/* === Tổng thể trang & Dùng chung === */
 .lp-page {
-  background: var(--color-cream);
+  background: var(--bg-paper);
 }
 
 .lp-container {
@@ -20,355 +20,320 @@
   cursor: pointer;
 }
 
-/* === Landing: Hero Section — Alpine Fieldcraft === */
+/* === Landing: Editorial Hero (giấy trắng, ảnh tràn ngang, 0 AI chrome) === */
 .lp-hero {
-  position: relative;
-  overflow: hidden;
-  background: var(--color-forest);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--bg-paper);
+  padding: clamp(28px, 4vw, 52px) 24px clamp(36px, 5vw, 64px);
 }
 
-.lp-hero-pattern {
-  position: absolute;
-  inset: 0;
-  opacity: 0.04;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.4) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
-  background-size: 32px 32px;
-  pointer-events: none;
+.lp-hero-inner {
+  max-width: 1280px;
+  margin: 0 auto;
 }
 
-.lp-hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #E2ECE6;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  padding: 5px 12px;
-  border-radius: var(--radius-tag);
-  font-size: 0.76rem;
-  font-weight: 600;
-  margin-bottom: 20px;
-}
-
-.lp-hero-badge-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--color-amber-glow);
-  display: inline-block;
+.lp-hero-top {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: clamp(20px, 4vw, 64px);
+  align-items: end;
+  margin-bottom: clamp(24px, 3vw, 40px);
 }
 
 .lp-hero-title {
   font-family: var(--font-display);
-  color: #ffffff;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  margin-bottom: 18px;
-  letter-spacing: -0.025em;
+  color: var(--ink-primary);
+  font-size: clamp(32px, 4.2vw, 52px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.022em;
+  max-width: 19ch;
+  text-wrap: balance;
+  margin: 0;
 }
 
-.lp-hero-title-accent {
-  color: #F3B08A;
+.lp-hero-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .lp-hero-desc {
-  color: #CEDBD3;
-  font-size: 1.02rem;
-  line-height: 1.7;
-  margin-bottom: 28px;
-  max-width: 520px;
+  color: var(--ink-secondary);
+  font-size: 15px;
+  line-height: 1.65;
+  max-width: 42ch;
+  margin: 0;
+}
+
+.lp-hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .lp-hero-btn-primary {
-  background: var(--color-amber);
-  color: #ffffff;
-  padding: 13px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
+  padding: 10px 22px;
   border-radius: var(--radius-control);
-  border: 1px solid var(--color-amber);
+  border: 1px solid var(--bg-ink);
   cursor: pointer;
-  font-weight: 700;
-  font-size: 0.94rem;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .lp-hero-btn-primary:hover {
-  background: var(--color-amber-hover);
-  border-color: var(--color-amber-hover);
-  transform: translateY(-1px);
+  background: var(--bg-ink-hover);
+  border-color: var(--bg-ink-hover);
 }
 
 .lp-hero-btn-secondary {
-  background: rgba(255, 255, 255, 0.08);
-  color: #ffffff;
-  padding: 13px 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  background: var(--bg-paper);
+  color: var(--ink-primary);
+  padding: 10px 22px;
   border-radius: var(--radius-control);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 1px solid var(--line-strong);
   cursor: pointer;
-  font-weight: 600;
-  font-size: 0.94rem;
-  transition: background-color 0.16s ease, transform 0.16s ease;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
 .lp-hero-btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.16);
-  transform: translateY(-1px);
+  background: var(--bg-stone);
+  border-color: var(--ink-primary);
 }
 
-.lp-hero-photo {
-  min-height: 440px;
-  border-radius: var(--radius-panel);
-  overflow: hidden;
+.lp-hero-frame {
   position: relative;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.45);
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 260px;
+  max-height: 520px;
+  overflow: hidden;
+  background: var(--bg-stone-deep);
 }
 
 .lp-hero-photo-img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 55%;
+  display: block;
 }
 
-.lp-hero-photo-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(17, 35, 27, 0.7) 0%, transparent 60%);
-}
-
-.lp-hero-cert {
-  position: absolute;
-  left: 20px;
-  bottom: 20px;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-radius: 16px;
-  padding: 14px 18px;
-  max-width: 290px;
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-}
-
-.lp-hero-cert-title {
-  color: var(--color-moss);
-  font-weight: 700;
-  font-size: 0.86rem;
-}
-
-.lp-hero-cert-desc {
-  color: #6B7280;
-  font-size: 0.74rem;
-  margin-top: 4px;
-  line-height: 1.4;
-}
-
-/* === Landing: Thanh đặt lịch nổi — Signature Moment 1 (Field Dispatch Dock) === */
-.lp-booking-wrap {
-  max-width: 1280px;
-  margin: -38px auto 0;
-  padding: 0 24px;
-  position: relative;
-  z-index: 30;
-}
-
-.lp-booking-card {
-  background: var(--color-surface);
-  border-radius: var(--radius-panel);
-  padding: 14px 18px;
-  box-shadow: 0 14px 32px -12px rgba(14, 34, 25, 0.16), 0 0 0 1px var(--color-bone);
+.lp-hero-caption-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 14px;
+  justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: var(--ink-muted);
 }
 
-.lp-booking-head-col {
+/* === Landing: Architectural Schedule Strip (Signature Moment 1) === */
+.lp-booking-strip {
+  margin-top: 24px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper);
+}
+
+.lp-booking-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.95fr auto;
+}
+
+.lp-booking-cell {
+  padding: 15px 18px;
+  border-right: 1px solid var(--line-hair);
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-right: 12px;
-  border-right: 1px solid var(--color-bone);
-}
-
-.lp-booking-heading {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--color-bark);
-}
-
-.lp-booking-presets {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.lp-booking-preset-chip {
-  padding: 3px 7px;
-  border-radius: var(--radius-tag);
-  border: 1px solid var(--color-bone);
-  background: var(--color-cream);
-  color: var(--color-forest);
-  font-size: 0.7rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
-}
-
-.lp-booking-preset-chip:hover {
-  background: var(--color-parchment);
-  border-color: var(--color-forest);
-}
-
-.lp-booking-fields {
-  flex: 1;
   min-width: 0;
-  gap: 10px !important;
 }
 
-.lp-booking-field {
-  background: var(--color-cream);
-  padding: 7px 10px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--color-bone);
-  max-width: 100%;
+.lp-booking-cell--cta {
+  border-right: none;
+  justify-content: center;
+  padding: 12px 16px;
 }
 
 .lp-booking-label {
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--color-moss);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
   display: block;
-  margin-bottom: 3px;
+}
+
+.lp-booking-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .lp-booking-date,
 .lp-booking-hour {
-  border: 1px solid var(--color-border-subtle);
-  border-radius: 6px;
-  background: #ffffff;
-  padding: 3px 7px;
-  font-weight: 600;
-  color: var(--color-bark);
-  outline: none;
-  cursor: pointer;
-  min-height: 32px;
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-control);
+  background: var(--bg-paper);
+  padding: 5px 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-primary);
+  min-height: 34px;
   max-width: 100%;
 }
 
 .lp-booking-date {
-  font-size: 0.82rem;
+  flex: 1;
+  min-width: 0;
 }
 
-.lp-booking-hour {
-  font-size: 0.8rem;
+.lp-booking-summary {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  padding-top: 6px;
 }
 
-.lp-booking-arrow {
-  color: var(--color-sage);
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.lp-booking-period-pill {
-  background: var(--color-parchment);
-  color: var(--color-sage);
-  border: 1px solid var(--color-bone);
-  padding: 8px 11px;
-  border-radius: var(--radius-control);
-  font-size: 0.77rem;
-  font-weight: 600;
-  min-height: 46px;
-  display: inline-flex;
-  align-items: center;
-  white-space: nowrap;
-}
-
-.lp-booking-period-pill.is-valid {
-  background: var(--color-success-bg);
-  color: var(--color-success-text);
-  border-color: #C6E6D0;
+.lp-booking-summary.is-valid {
+  color: var(--accent-cobalt);
 }
 
 .lp-booking-submit {
-  background: var(--color-forest);
-  color: #ffffff;
-  padding: 12px 18px;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
+  min-height: 44px;
+  padding: 10px 20px;
   border-radius: var(--radius-control);
-  border: none;
+  border: 1px solid var(--bg-ink);
   cursor: pointer;
-  font-weight: 700;
-  font-size: 0.88rem;
-  transition: background-color 0.16s ease;
+  font-weight: 500;
+  font-size: 14px;
   white-space: nowrap;
+  transition: background-color 160ms ease;
 }
 
 .lp-booking-submit:hover {
-  background: var(--color-moss);
+  background: var(--bg-ink-hover);
 }
 
-/* === Landing: Danh mục phổ biến === */
-.lp-cat-section {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 48px 24px 32px;
+.lp-booking-presets {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--line-hair);
+  background: var(--bg-stone);
+  font-size: 13px;
 }
 
+.lp-booking-preset-label {
+  color: var(--ink-muted);
+}
+
+.lp-booking-preset-chip {
+  font-size: 13px;
+  color: var(--ink-primary);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line-strong);
+  padding: 2px 0;
+  cursor: pointer;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.lp-booking-preset-chip:hover {
+  color: var(--accent-cobalt);
+  border-bottom-color: var(--accent-cobalt);
+}
+
+/* === Landing: Editorial Section Headers === */
 .lp-section-header {
-  text-align: center;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
   margin-bottom: 32px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line-hair);
+  text-align: left;
 }
 
 .lp-section-header--steps {
-  margin-bottom: 40px;
-}
-
-.lp-section-eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.lp-section-eyebrow--amber {
-  color: var(--color-amber);
-}
-
-.lp-section-eyebrow--moss {
-  color: var(--color-moss);
+  margin-bottom: 32px;
 }
 
 .lp-section-title {
   font-family: var(--font-display);
-  font-size: 1.9rem;
-  color: var(--color-bark);
-  font-weight: 800;
-  margin-top: 4px;
+  font-size: clamp(24px, 3vw, 34px);
+  color: var(--ink-primary);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
 }
 
 .lp-section-title--featured {
-  font-size: 1.8rem;
-  margin-top: 2px;
+  font-size: clamp(24px, 3vw, 34px);
+}
+
+.lp-section-lead {
+  color: var(--ink-secondary);
+  max-width: 54ch;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+}
+
+.lp-featured-link {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--accent-cobalt);
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 0 0 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 150ms ease;
+}
+
+.lp-featured-link:hover {
+  border-bottom-color: var(--accent-cobalt);
+}
+
+/* === Landing: Danh mục thiết bị === */
+.lp-cat-section {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 36px;
 }
 
 .lp-cat-carousel {
   position: relative;
-  max-width: 1200px;
   margin: 0 auto;
-  padding: 0 22px;
+  padding: 0 18px;
 }
 
 .lp-cat-track {
   display: flex;
-  gap: 16px;
+  gap: 18px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  padding: 6px 2px 10px;
+  padding: 4px 2px 8px;
   scrollbar-width: none;
 }
 
@@ -381,24 +346,24 @@
   top: 50%;
   transform: translateY(-50%);
   z-index: 5;
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  border: 1px solid var(--color-bone);
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-strong);
   background: rgba(255, 255, 255, 0.96);
-  color: var(--color-forest);
-  font-size: 1.5rem;
+  color: var(--ink-primary);
+  font-size: 1.35rem;
   line-height: 1;
   display: grid;
   place-items: center;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(23, 46, 35, 0.16);
-  transition: background-color 0.15s ease, transform 0.15s ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .lp-cat-arrow:hover {
-  background: #ffffff;
-  transform: translateY(-50%) scale(1.06);
+  background: var(--bg-ink);
+  border-color: var(--bg-ink);
+  color: var(--ink-inverse);
 }
 
 .lp-cat-arrow.is-prev {
@@ -409,38 +374,23 @@
   right: 0;
 }
 
-@media (max-width: 640px) {
-  .lp-cat-carousel {
-    padding: 0 6px;
-  }
-  .lp-cat-arrow {
-    width: 32px;
-    height: 32px;
-    font-size: 1.25rem;
-  }
-}
-
 .lp-cat-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 22px 30px;
-  border: 1px solid var(--color-bone);
+  background: var(--bg-paper);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line-hair);
   cursor: pointer;
-  text-align: center;
-  min-width: 135px;
 }
 
 .lp-cat-card--photo {
   position: relative;
-  flex: 0 0 212px;
+  flex: 0 0 228px;
   scroll-snap-align: start;
   padding: 0;
   min-width: 0;
-  height: 220px;
+  height: 230px;
   overflow: hidden;
   text-align: left;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 10px 24px -10px rgba(23, 46, 35, 0.28);
+  border: 1px solid var(--line-hair);
 }
 
 .lp-cat-bg-img {
@@ -448,11 +398,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 480ms var(--ease-calm);
 }
 
 .lp-cat-card--photo:hover .lp-cat-bg-img {
-  transform: scale(1.07);
+  transform: scale(1.03);
 }
 
 .lp-cat-scrim {
@@ -460,24 +410,23 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(16, 34, 24, 0.88) 0%,
-    rgba(16, 34, 24, 0.32) 52%,
-    rgba(16, 34, 24, 0.08) 100%
+    rgba(17, 17, 17, 0.78) 0%,
+    rgba(17, 17, 17, 0.24) 48%,
+    rgba(17, 17, 17, 0.04) 100%
   );
   pointer-events: none;
 }
 
 .lp-cat-badge {
   position: absolute;
-  top: 12px;
-  right: 12px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(6px);
-  color: var(--color-forest);
-  font-size: 0.72rem;
-  font-weight: 700;
+  top: 10px;
+  right: 10px;
+  padding: 3px 8px;
+  border-radius: var(--radius-tag);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-primary);
+  font-size: 11.5px;
+  font-weight: 500;
 }
 
 .lp-cat-info {
@@ -488,53 +437,24 @@
 }
 
 .lp-cat-card--photo .lp-cat-name {
+  font-family: var(--font-display);
   color: #ffffff;
-  font-size: 1.05rem;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+  font-size: 19px;
+  font-weight: 400;
+  line-height: 1.25;
 }
 
 .lp-cat-sub {
-  font-size: 0.74rem;
+  font-size: 12.5px;
   color: rgba(255, 255, 255, 0.84);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
-.lp-cat-icon {
-  width: 48px;
-  height: 48px;
-  margin: 0 auto 12px;
-  border-radius: 14px;
-  display: grid;
-  place-items: center;
-}
-
-.lp-cat-name {
-  font-weight: 700;
-  color: var(--color-bark);
-  font-size: 0.95rem;
-}
-
-.lp-cat-count {
-  font-size: 0.74rem;
-  color: #6B7280;
-  margin-top: 2px;
-}
-
-/* === Landing & Products: Thẻ Sản phẩm (Product Cards) === */
+/* === Landing & Products: Gallery Product Grid === */
 .lp-featured-section {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 16px 24px 56px;
-}
-
-.lp-featured-link {
-  color: var(--color-moss);
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.92rem;
+  padding: 28px 24px 72px;
 }
 
 .lp-featured-grid {
@@ -542,22 +462,27 @@
 }
 
 .lp-catalog-grid {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
 }
 
 .lp-product-card {
-  background: var(--color-surface);
+  background: var(--bg-paper);
   border-radius: var(--radius-panel);
   overflow: hidden;
-  border: 1px solid var(--color-bone);
+  border: 1px solid var(--line-hair);
   display: flex;
   flex-direction: column;
+  transition: border-color 180ms ease;
+}
+
+.lp-product-card:hover {
+  border-color: var(--line-strong);
 }
 
 .lp-product-media {
   position: relative;
-  height: 204px;
-  background: var(--color-parchment);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-stone);
   overflow: hidden;
 }
 
@@ -565,55 +490,60 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
+  transition: transform 480ms var(--ease-calm);
 }
 
 .lp-product-card:hover .lp-product-img,
 .lp-product-media:hover .lp-product-img {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .lp-avail-badge {
   position: absolute;
   top: 10px;
   right: 10px;
-  color: #ffffff;
-  font-size: 0.72rem;
-  font-weight: 700;
-  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 3px 8px;
   border-radius: var(--radius-tag);
 }
 
 .lp-avail-badge--catalog {
-  padding: 3px 9px;
+  padding: 3px 8px;
 }
 
 .lp-avail-badge--ok {
-  background: rgba(20, 51, 38, 0.94);
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid #CEE3D7;
 }
 
 .lp-avail-badge--muted {
-  background: rgba(58, 72, 64, 0.92);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-hair);
 }
 
 .lp-avail-badge--out {
-  background: rgba(185, 28, 28, 0.94);
+  background: var(--status-out-bg);
+  color: var(--status-out);
+  border: 1px solid #EBCACA;
 }
 
 .lp-promo-tag {
   position: absolute;
   top: 10px;
   left: 10px;
-  background: var(--color-amber);
-  color: #ffffff;
-  font-size: 0.68rem;
+  background: var(--accent-cobalt);
+  color: var(--ink-inverse);
+  font-size: 11px;
   padding: 3px 8px;
   border-radius: var(--radius-tag);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .lp-product-body {
-  padding: 18px;
+  padding: 16px 18px 18px;
   flex: 1;
   display: flex;
   flex-direction: column;
@@ -624,352 +554,374 @@
 }
 
 .lp-product-cat {
-  font-size: 0.72rem;
-  color: var(--color-moss);
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-weight: 500;
   margin-bottom: 4px;
 }
 
 .lp-product-cat--compact {
-  font-size: 0.7rem;
-  margin-bottom: 3px;
+  font-size: 12px;
+  margin-bottom: 4px;
 }
 
 .lp-product-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.08rem;
-  color: var(--color-bark);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--ink-primary);
   margin-bottom: 6px;
 }
 
 .lp-product-title--compact {
-  font-size: 1.05rem;
+  font-size: 18px;
   cursor: pointer;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+}
+
+.lp-product-title:hover,
+.lp-product-title--compact:hover {
+  color: var(--accent-cobalt);
 }
 
 .lp-product-brand {
-  font-size: 0.74rem;
-  color: #6B7280;
+  font-size: 12.5px;
+  color: var(--ink-secondary);
   margin-bottom: 8px;
 }
 
 .lp-product-brand strong {
-  color: var(--color-bark);
+  color: var(--ink-primary);
+  font-weight: 500;
 }
 
 .lp-product-stars {
-  color: #F59E0B;
-  font-size: 0.85rem;
+  color: #8A5308;
+  font-size: 12.5px;
 }
 
 .lp-product-stars--sm {
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 .lp-product-rating {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--color-bark);
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 .lp-product-rating--bold {
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .lp-product-reviews {
-  font-size: 0.72rem;
-  color: #9CA3AF;
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 .lp-product-footer {
-  border-top: 1px solid var(--color-parchment);
+  border-top: 1px solid var(--line-hair);
 }
 
 .lp-product-price {
-  font-weight: 800;
-  font-size: 1.1rem;
-  color: var(--color-forest);
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--ink-primary);
 }
 
 .lp-product-price--sm {
-  font-size: 1.05rem;
+  font-size: 15.5px;
 }
 
 .lp-product-price-unit {
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: #6B7280;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+  font-family: var(--font-body);
 }
 
 .lp-product-price-unit--sm {
-  font-size: 0.72rem;
+  font-size: 12px;
 }
 
 .lp-product-deposit {
-  font-size: 0.72rem;
-  color: #9CA3AF;
-}
-
-.lp-product-deposit--sm {
-  font-size: 0.7rem;
-}
-
-.lp-product-total-hint {
-  font-size: 0.74rem;
-  color: var(--color-amber);
-  font-weight: 700;
+  font-size: 12px;
+  color: var(--ink-muted);
   margin-top: 2px;
 }
 
-.lp-product-arrow {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--color-cream);
-  color: var(--color-forest);
-  display: grid;
-  place-items: center;
-  font-weight: 700;
+.lp-product-deposit--sm {
+  font-size: 11.5px;
 }
 
-/* === Landing: Quy trình 4 bước, Chính sách & FAQ === */
+.lp-product-total-hint {
+  font-size: 12px;
+  color: var(--accent-cobalt);
+  font-weight: 500;
+  margin-top: 2px;
+}
+
+/* === Landing: Quy trình 4 bước (Hairline Ledger), Quy chuẩn & FAQ === */
 .lp-steps-section {
-  background: var(--color-parchment);
-  border-top: 1px solid var(--color-bone);
-  border-bottom: 1px solid var(--color-bone);
-  padding: 64px 24px;
+  background: var(--bg-stone);
+  border-top: 1px solid var(--line-hair);
+  border-bottom: 1px solid var(--line-hair);
+  padding: clamp(48px, 6vw, 76px) 24px;
 }
 
 .lp-steps-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--line-hair);
 }
 
 .lp-step-card {
-  background: #ffffff;
-  padding: 28px 20px;
-  border-radius: 18px;
-  border: 1px solid var(--color-bone);
-  text-align: center;
+  padding: 26px 24px 20px 0;
+  border-right: 1px solid var(--line-hair);
 }
 
-.lp-step-icon {
-  width: 58px;
-  height: 58px;
-  color: #ffffff;
-  background: var(--color-forest);
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 16px;
-  box-shadow: 0 8px 18px -4px rgba(27, 63, 47, 0.35);
+.lp-step-card:not(:first-child) {
+  padding-left: 24px;
+}
+
+.lp-step-card:last-child {
+  border-right: none;
+  padding-right: 0;
 }
 
 .lp-step-num {
-  font-size: 0.72rem;
-  color: var(--color-amber);
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--accent-cobalt);
+  font-weight: 500;
+  margin-bottom: 10px;
 }
 
 .lp-step-title {
-  font-weight: 800;
-  color: var(--color-bark);
-  font-size: 1.02rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  color: var(--ink-primary);
+  font-size: 19px;
+  line-height: 1.3;
   margin-bottom: 8px;
 }
 
 .lp-step-desc {
-  font-size: 0.85rem;
-  color: #6B7280;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
   line-height: 1.6;
 }
 
 .lp-policy-section {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 56px 24px;
+  padding: clamp(48px, 6vw, 72px) 24px 48px;
 }
 
 .lp-policy-grid {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 20px;
 }
 
 .lp-policy-card {
-  background: #ffffff;
-  border-radius: 16px;
-  padding: 22px;
-  border: 1px solid var(--color-bone);
+  background: var(--bg-paper);
+  border-radius: var(--radius-panel);
+  padding: 20px;
+  border: 1px solid var(--line-hair);
   display: flex;
   gap: 14px;
   align-items: flex-start;
 }
 
 .lp-policy-icon {
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   flex-shrink: 0;
-  border-radius: 12px;
-  color: var(--color-forest);
-  background: rgba(40, 90, 65, 0.1);
+  border-radius: var(--radius-control);
+  color: var(--ink-primary);
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
   display: grid;
   place-items: center;
 }
 
 .lp-policy-title {
-  font-weight: 700;
-  color: var(--color-bark);
-  margin-bottom: 4px;
-  font-size: 0.95rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-primary);
+  margin-bottom: 5px;
+  font-size: 17px;
 }
 
 .lp-policy-desc {
-  font-size: 0.82rem;
-  color: #6B7280;
-  line-height: 1.5;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  line-height: 1.55;
 }
 
 .lp-faq-section {
-  max-width: 880px;
+  max-width: 1280px;
   margin: 0 auto;
-  padding: 0 24px 72px;
+  padding: 20px 24px 80px;
 }
 
 .lp-faq-title {
   font-family: var(--font-display);
-  font-size: 1.7rem;
-  color: var(--color-bark);
-  font-weight: 800;
+  font-size: clamp(24px, 3vw, 32px);
+  color: var(--ink-primary);
+  font-weight: 400;
+  margin: 0;
 }
 
 .lp-faq-sub {
-  color: #6B7280;
-  font-size: 0.9rem;
-  margin-top: 4px;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
+  margin-top: 6px;
+}
+
+.lp-faq-list {
+  max-width: 820px;
+  border-top: 1px solid var(--line-hair);
 }
 
 .lp-faq-item {
-  background: #ffffff;
-  border-radius: 12px;
-  border: 1px solid var(--color-bone);
-  overflow: hidden;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  border-bottom: 1px solid var(--line-hair);
+  background: transparent;
 }
 
 .lp-faq-summary {
-  padding: 16px 20px;
+  padding: 18px 0;
   cursor: pointer;
-  font-weight: 700;
-  color: var(--color-bark);
-  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-size: 15px;
   list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.lp-faq-star {
-  color: var(--color-amber);
-  margin-right: 8px;
+.lp-faq-summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-summary::after {
+  content: "+";
+  font-family: var(--font-mono);
+  color: var(--ink-muted);
+  font-size: 16px;
+}
+
+.lp-faq-item[open] .lp-faq-summary::after {
+  content: "−";
+  color: var(--ink-primary);
 }
 
 .lp-faq-answer {
-  padding: 0 20px 18px 36px;
-  font-size: 0.88rem;
-  color: #4B5563;
+  padding: 0 0 18px;
+  font-size: 14px;
+  color: var(--ink-secondary);
   line-height: 1.65;
+  max-width: 68ch;
 }
 
-/* === ProductsView: Thanh lọc & Danh sách Thuê đồ === */
+/* === ProductsView: Thanh lọc & Danh sách Thiết bị === */
 .lp-catalog-container {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 28px 24px 56px;
+  padding: 32px 24px 72px;
+  width: 100%;
 }
 
 .lp-breadcrumb {
-  color: #6B7280;
-  font-size: 0.78rem;
-  margin-bottom: 10px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  margin-bottom: 12px;
 }
 
 .lp-breadcrumb strong {
-  color: var(--color-bark);
+  color: var(--ink-primary);
+  font-weight: 500;
 }
 
 .lp-catalog-title {
   font-family: var(--font-display);
-  font-size: 2rem;
-  color: var(--color-bark);
-  margin-bottom: 5px;
+  font-size: clamp(28px, 3.4vw, 38px);
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin: 0 0 6px;
 }
 
 .lp-catalog-subtitle {
-  color: #6B7280;
-  font-size: 0.86rem;
+  color: var(--ink-secondary);
+  font-size: 14.5px;
 }
 
 .lp-catalog-count {
-  color: #6B7280;
-  font-size: 0.82rem;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
 }
 
 .lp-catalog-count strong {
-  color: var(--color-bark);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
 }
 
 .lp-filter-card {
-  background: var(--color-surface);
+  background: var(--bg-stone);
   border-radius: var(--radius-panel);
-  padding: 16px 18px;
-  margin-bottom: 20px;
-  border: 1px solid var(--color-bone);
+  padding: 18px;
+  margin-bottom: 28px;
+  border: 1px solid var(--line-hair);
 }
 
 .lp-filter-label {
-  font-size: 0.7rem;
-  color: var(--color-bark);
+  font-size: 12px;
+  color: var(--ink-secondary);
   display: block;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+  font-weight: 500;
 }
 
 .lp-filter-date {
-  min-height: 42px;
-  border: 1px solid var(--color-bone);
-  border-radius: 8px 0 0 8px;
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control) 0 0 var(--radius-control);
   padding: 6px 10px;
-  font-size: 0.85rem;
-  background: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-paper);
   min-width: 0;
 }
 
 .lp-filter-hour {
-  min-height: 42px;
-  border: 1px solid var(--color-bone);
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
   border-left: 0;
-  border-radius: 0 8px 8px 0;
+  border-radius: 0 var(--radius-control) var(--radius-control) 0;
   padding: 6px 8px;
-  font-size: 0.82rem;
-  background: var(--color-parchment);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  background: var(--bg-stone);
 }
 
 .lp-filter-arrow {
-  color: var(--color-bone);
+  color: var(--ink-muted);
   padding-bottom: 10px;
 }
 
 .lp-filter-days-pill {
-  background: var(--color-sage);
-  color: #ffffff;
-  padding: 10px 14px;
-  border-radius: 8px;
-  font-size: 0.82rem;
-  font-weight: 700;
+  background: var(--accent-cobalt-soft);
+  color: var(--accent-cobalt);
+  border: 1px solid #C2D4E3;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  font-weight: 500;
   font-family: var(--font-mono);
   align-self: flex-end;
-  height: 42px;
+  height: 40px;
   display: flex;
   align-items: center;
 }
@@ -983,158 +935,178 @@
 .lp-filter-search-icon {
   position: absolute;
   left: 11px;
-  top: 12px;
-  color: #6B7280;
+  top: 11px;
+  color: var(--ink-muted);
   pointer-events: none;
 }
 
 .lp-filter-search-input {
   width: 100%;
-  min-height: 42px;
-  border: 1px solid var(--color-bone);
-  border-radius: 8px;
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
   padding: 7px 12px 7px 36px;
-  font-size: 0.9rem;
-  background: #ffffff;
+  font-size: 14px;
+  background: var(--bg-paper);
 }
 
 .lp-filter-select {
-  min-height: 42px;
-  border: 1px solid var(--color-bone);
-  border-radius: 8px;
+  min-height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
   padding: 7px 28px 7px 10px;
-  background: #ffffff;
-  font-size: 0.85rem;
+  background: var(--bg-paper);
+  font-size: 13.5px;
 }
 
 .lp-cat-pill {
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.8rem;
-  border: 1px solid var(--color-bone);
-  background: #ffffff;
-  color: var(--color-bark);
+  padding: 6px 13px;
+  border-radius: var(--radius-control);
+  font-size: 13px;
+  border: 1px solid var(--line-hair);
+  background: var(--bg-paper);
+  color: var(--ink-secondary);
   cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+}
+
+.lp-cat-pill:hover {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
 }
 
 .lp-cat-pill.is-active {
-  border-color: var(--color-forest);
-  background: var(--color-forest);
-  color: #ffffff;
+  border-color: var(--bg-ink);
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
 }
 
 .lp-filter-reset {
   margin-left: auto;
   min-height: 34px;
-  padding: 4px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--color-bone);
-  background: var(--color-parchment);
+  padding: 5px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper);
+  color: var(--ink-primary);
   cursor: pointer;
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.lp-filter-reset:hover {
+  border-color: var(--ink-primary);
 }
 
 .lp-date-warning {
-  background: #FEF3C7;
-  border-radius: 8px;
+  background: var(--status-warn-bg);
+  border-radius: var(--radius-control);
   padding: 10px 16px;
   margin-bottom: 16px;
-  font-size: 0.82rem;
-  color: #92400E;
-  border: 1px solid #FCD34D;
+  font-size: 13px;
+  color: var(--status-warn);
+  border: 1px solid #EBD7BA;
 }
 
 .lp-empty-card {
-  background: #ffffff;
-  border: 1px solid var(--color-bone);
-  border-radius: 16px;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
   padding: 48px 24px;
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 
 .lp-empty-icon {
-  width: 52px;
-  height: 52px;
-  margin: 0 auto 12px;
-  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  margin: 0 auto 14px;
+  border-radius: var(--radius-control);
   display: grid;
   place-items: center;
-  background: var(--color-parchment);
-  color: var(--color-forest);
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
+  color: var(--ink-primary);
 }
 
 .lp-empty-title {
-  font-size: 1.1rem;
-  color: var(--color-bark);
-  margin-bottom: 6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink-primary);
+  margin-bottom: 8px;
 }
 
 .lp-empty-desc {
-  color: #6B7280;
-  font-size: 0.84rem;
-  margin-bottom: 14px;
+  color: var(--ink-secondary);
+  font-size: 14px;
+  margin-bottom: 18px;
 }
 
 .lp-empty-btn {
-  border: 0;
-  border-radius: 8px;
-  padding: 9px 14px;
-  background: var(--color-forest);
-  color: #ffffff;
+  border: 1px solid var(--bg-ink);
+  border-radius: var(--radius-control);
+  padding: 9px 18px;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 500;
+  font-size: 13.5px;
 }
 
 .lp-rent-btn {
-  background: var(--color-forest);
-  color: #ffffff;
-  padding: 9px 15px;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
+  min-height: 36px;
+  padding: 6px 14px;
   border-radius: var(--radius-control);
-  border: none;
+  border: 1px solid var(--bg-ink);
   cursor: pointer;
-  font-size: 0.84rem;
-  font-weight: 700;
-  transition: background-color 0.16s ease, opacity 0.16s ease;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 150ms ease, border-color 150ms ease;
 }
 
 .lp-rent-btn:hover:not(:disabled) {
-  background: var(--color-moss);
+  background: var(--bg-ink-hover);
 }
 
 .lp-rent-btn.is-in-cart {
-  background: var(--color-amber);
+  background: var(--accent-cobalt);
+  border-color: var(--accent-cobalt);
 }
 
 .lp-rent-btn:disabled {
   cursor: not-allowed;
-  opacity: 0.5;
-  box-shadow: none;
+  opacity: 0.45;
 }
 
-/* === ProductDetailView: Tổng quan & Đặt thuê === */
-/* width: 100% + min-width: 0 giữ khung chi tiết nằm gọn trong <main> flex-col trên mobile 390px */
+/* === ProductDetailView: Bố cục 60/40 Monolith === */
 .lp-detail-container {
   width: 100%;
   min-width: 0;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 24px;
+  padding: 28px 24px 72px;
 }
 
 .lp-detail-back {
   background: none;
   border: none;
   cursor: pointer;
-  color: var(--color-forest);
-  font-weight: 600;
-  margin-bottom: 20px;
-  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  margin-bottom: 24px;
+  font-size: 13.5px;
+  padding: 0;
+}
+
+.lp-detail-back:hover {
+  color: var(--accent-cobalt);
 }
 
 .lp-detail-grid {
-  grid-template-columns: 1fr 380px;
+  grid-template-columns: 1.3fr 0.9fr;
 }
 
 .lp-detail-grid > * {
@@ -1142,10 +1114,11 @@
 }
 
 .lp-detail-hero-box {
-  border-radius: 14px;
+  border-radius: var(--radius-panel);
   overflow: hidden;
-  height: 360px;
-  background: var(--color-parchment);
+  aspect-ratio: 4 / 3;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
 }
 
 .lp-detail-hero-img {
@@ -1155,258 +1128,284 @@
 }
 
 .lp-detail-thumb {
-  width: 72px;
-  height: 54px;
+  width: 80px;
+  height: 60px;
   object-fit: cover;
-  border-radius: 8px;
-  border: 2px solid var(--color-bone);
+  border-radius: var(--radius-control);
+  border: 1.5px solid transparent;
+  opacity: 0.72;
+  transition: opacity 150ms ease, border-color 150ms ease;
 }
 
-.lp-detail-thumb.is-active {
-  border-color: var(--color-forest);
+.lp-detail-thumb.is-active,
+.lp-detail-thumb:hover {
+  border-color: var(--ink-primary);
+  opacity: 1;
 }
 
 .lp-detail-photo-note {
-  color: #6B7280;
-  font-size: 0.72rem;
-  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 12.5px;
+  margin-top: 10px;
 }
 
 .lp-detail-cat {
-  font-size: 0.75rem;
-  color: var(--color-moss);
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 4px;
+  font-size: 13px;
+  color: var(--ink-muted);
+  font-weight: 500;
+  margin-bottom: 6px;
 }
 
 .lp-detail-title {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  color: var(--color-bark);
+  font-size: clamp(26px, 2.8vw, 34px);
+  font-weight: 400;
+  color: var(--ink-primary);
   line-height: 1.2;
-  margin-bottom: 8px;
+  margin: 0 0 8px;
 }
 
 .lp-detail-meta {
-  font-size: 0.82rem;
-  color: #6B7280;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
   margin-bottom: 8px;
 }
 
 .lp-detail-stars {
-  color: #F59E0B;
+  color: #8A5308;
 }
 
 .lp-detail-rating {
-  font-size: 0.8rem;
-  color: #9CA3AF;
+  font-size: 13px;
+  color: var(--ink-muted);
 }
 
 .lp-detail-desc {
-  color: #6B7280;
-  line-height: 1.6;
-  margin-bottom: 16px;
+  color: var(--ink-secondary);
+  line-height: 1.65;
+  font-size: 14.5px;
+  margin-bottom: 20px;
 }
 
 .lp-detail-price-box {
-  background: var(--color-parchment);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-bottom: 16px;
-  border: 1px solid var(--color-bone);
+  background: var(--bg-stone);
+  border-radius: var(--radius-panel);
+  padding: 16px 18px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line-hair);
 }
 
 .lp-detail-price-label {
-  color: #6B7280;
-  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-size: 13.5px;
 }
 
 .lp-detail-price-val {
   font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-forest);
-  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-size: 17px;
 }
 
 .lp-detail-price-unit {
-  font-size: 0.75rem;
+  font-size: 12.5px;
   font-weight: 400;
+  color: var(--ink-muted);
 }
 
 .lp-detail-deposit-val {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 14px;
+  color: var(--ink-primary);
 }
 
 .lp-detail-subtotal-box {
-  border-top: 1px dashed var(--color-bone);
-  margin-top: 8px;
-  padding-top: 8px;
+  border-top: 1px dashed var(--line-strong);
+  margin-top: 10px;
+  padding-top: 10px;
 }
 
 .lp-detail-subtotal-val {
   font-family: var(--font-mono);
-  font-weight: 700;
-  color: var(--color-amber);
+  font-weight: 600;
+  color: var(--accent-cobalt);
 }
 
 .lp-detail-subdeposit-val {
   font-family: var(--font-mono);
-  font-size: 0.85rem;
+  font-size: 13.5px;
 }
 
 .lp-detail-avail-banner {
-  background: var(--color-parchment);
-  color: var(--color-bark);
-  border-radius: 8px;
+  background: var(--bg-stone);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-control);
   padding: 10px 14px;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
 .lp-detail-avail-banner.is-available {
-  background: #DCFCE7;
-  color: #15803D;
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border-color: #CEE3D7;
 }
 
 .lp-detail-avail-banner.is-unavailable {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: var(--status-out-bg);
+  color: var(--status-out);
+  border-color: #EBCACA;
 }
 
 .lp-detail-avail-text {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 13.5px;
+  font-weight: 500;
 }
 
 .lp-detail-qty-label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-bark);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 .lp-detail-qty-btn {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  border: 1px solid var(--color-bone);
-  background: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-paper);
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 500;
+}
+
+.lp-detail-qty-btn:hover:not(:disabled) {
+  background: var(--bg-stone);
+  border-color: var(--ink-primary);
 }
 
 .lp-detail-qty-btn:disabled {
   cursor: not-allowed;
+  opacity: 0.45;
 }
 
 .lp-detail-qty-val {
   font-family: var(--font-mono);
-  font-weight: 700;
-  width: 24px;
+  font-weight: 600;
+  width: 28px;
   text-align: center;
 }
 
 .lp-detail-qty-warn {
-  font-size: 0.78rem;
-  color: #DC2626;
+  font-size: 12.5px;
+  color: var(--status-out);
 }
 
 .lp-detail-add-btn {
   width: 100%;
-  background: var(--color-forest);
-  color: #ffffff;
-  padding: 14px;
-  border-radius: 10px;
-  border: none;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
+  min-height: 46px;
+  padding: 12px 18px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--bg-ink);
   cursor: pointer;
-  font-weight: 700;
-  font-size: 1rem;
-  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 14.5px;
+  margin-bottom: 10px;
+  transition: background-color 150ms ease;
+}
+
+.lp-detail-add-btn:hover:not(:disabled) {
+  background: var(--bg-ink-hover);
 }
 
 .lp-detail-add-btn:disabled {
-  background: #9CA3AF;
+  background: var(--line-strong);
+  border-color: var(--line-strong);
+  color: var(--ink-secondary);
   cursor: not-allowed;
 }
 
 .lp-detail-error {
-  font-size: 0.78rem;
-  color: #DC2626;
+  font-size: 12.5px;
+  color: var(--status-out);
   text-align: center;
   margin-bottom: 6px;
 }
 
 .lp-detail-date-hint {
-  font-size: 0.78rem;
-  color: var(--color-amber);
+  font-size: 12.5px;
+  color: var(--status-warn);
   text-align: center;
 }
 
 .lp-detail-note {
   margin-top: 16px;
-  background: #EFF6FF;
-  border-radius: 8px;
-  padding: 10px 14px;
-  font-size: 0.78rem;
-  color: #1E40AF;
+  background: var(--accent-cobalt-soft);
+  border: 1px solid #C2D4E3;
+  border-radius: var(--radius-control);
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--accent-cobalt);
+  line-height: 1.5;
 }
 
-/* === ProductDetailView: Khối Tabs Thông số, Phụ kiện & Chính sách === */
-/* Ràng buộc max-width/min-width để thanh tab cuộn ngang nội bộ thay vì làm tràn trang */
+/* === ProductDetailView: Tabs Thông số, Phụ kiện & Chính sách === */
 .lp-tabs-card {
   max-width: 100%;
   min-width: 0;
-  margin-top: 32px;
-  background: #ffffff;
-  border-radius: 16px;
-  border: 1px solid var(--color-bone);
+  margin-top: 40px;
+  background: var(--bg-paper);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line-hair);
   overflow: hidden;
 }
 
 .lp-tabs-bar {
   max-width: 100%;
   min-width: 0;
-  background: var(--color-parchment);
-  padding: 0 16px;
+  background: var(--bg-stone);
+  border-bottom: 1px solid var(--line-hair);
+  padding: 0 18px;
   overflow-x: auto;
 }
 
 .lp-tab-btn {
-  padding: 14px 20px;
-  font-size: 0.88rem;
-  font-weight: 700;
+  padding: 14px 18px;
+  font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
   background: none;
   border: none;
-  border-bottom: 3px solid transparent;
-  color: #6B7280;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-secondary);
   display: flex;
   align-items: center;
   gap: 8px;
   white-space: nowrap;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  transition: color 150ms ease, border-color 150ms ease;
 }
 
 .lp-tab-btn.is-active {
-  border-bottom-color: var(--color-forest);
-  color: var(--color-forest);
+  border-bottom-color: var(--ink-primary);
+  color: var(--ink-primary);
 }
 
 .lp-tab-badge {
-  font-size: 0.68rem;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #E5E7EB;
-  color: #6B7280;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-stone-deep);
+  color: var(--ink-secondary);
 }
 
 .lp-tab-btn.is-active .lp-tab-badge {
-  background: rgba(27, 63, 47, 0.12);
-  color: var(--color-forest);
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
 }
 
 .lp-tabs-body {
@@ -1414,9 +1413,10 @@
 }
 
 .lp-tab-heading {
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink-primary);
   margin-bottom: 12px;
 }
 
@@ -1429,9 +1429,9 @@
 }
 
 .lp-tab-sub {
-  font-size: 0.82rem;
-  color: #6B7280;
-  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+  margin-bottom: 16px;
 }
 
 .lp-specs-grid {
@@ -1439,62 +1439,62 @@
 }
 
 .lp-spec-card {
-  background: var(--color-parchment);
-  border-radius: 10px;
+  background: var(--bg-stone);
+  border-radius: var(--radius-control);
   padding: 12px 14px;
-  border: 1px solid var(--color-bone);
+  border: 1px solid var(--line-hair);
 }
 
 .lp-spec-label {
-  font-size: 0.75rem;
-  color: #6B7280;
+  font-size: 12px;
+  color: var(--ink-muted);
   margin-bottom: 3px;
 }
 
 .lp-spec-value {
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-primary);
 }
 
 .lp-acc-card {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  background: #F9FAFB;
-  border: 1px solid #E5E7EB;
-  border-radius: 10px;
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-control);
   padding: 12px 14px;
 }
 
 .lp-acc-check {
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--color-forest);
-  color: #ffffff;
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-tag);
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
   display: grid;
   place-items: center;
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: 11px;
+  font-weight: 600;
   flex-shrink: 0;
 }
 
 .lp-acc-name {
-  font-weight: 700;
-  font-size: 0.86rem;
-  color: var(--color-bark);
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--ink-primary);
 }
 
 .lp-acc-qty {
-  font-size: 0.76rem;
-  color: var(--color-forest);
-  font-weight: 600;
+  font-size: 12.5px;
+  color: var(--accent-cobalt);
+  font-weight: 500;
 }
 
 .lp-acc-note {
-  font-size: 0.72rem;
-  color: #6B7280;
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 .lp-policy-cols {
@@ -1502,108 +1502,103 @@
 }
 
 .lp-policy-box {
-  border-radius: 10px;
-  padding: 14px 16px;
+  border-radius: var(--radius-control);
+  padding: 16px;
 }
 
 .lp-policy-box--green {
-  background: #F0FDF4;
-  border: 1px solid #BBF7D0;
+  background: var(--status-ok-bg);
+  border: 1px solid #CEE3D7;
 }
 
 .lp-policy-box--blue {
-  background: #EFF6FF;
-  border: 1px solid #BFDBFE;
+  background: var(--accent-cobalt-soft);
+  border: 1px solid #C2D4E3;
 }
 
 .lp-policy-box-title {
-  font-weight: 700;
-  font-size: 0.88rem;
-  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
 }
 
 .lp-policy-box--green .lp-policy-box-title {
-  color: #166534;
+  color: var(--status-ok);
 }
 
 .lp-policy-box--blue .lp-policy-box-title {
-  color: #1E40AF;
+  color: var(--accent-cobalt);
 }
 
 .lp-policy-list {
   margin: 0;
   padding-left: 18px;
-  font-size: 0.8rem;
-  line-height: 1.6;
-}
-
-.lp-policy-box--green .lp-policy-list {
-  color: #14532D;
-}
-
-.lp-policy-box--blue .lp-policy-list {
-  color: #1E3A8A;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-primary);
 }
 
 .lp-policy-warn {
-  background: #FFFBEB;
-  border: 1px solid #FDE68A;
-  border-radius: 10px;
+  background: var(--status-warn-bg);
+  border: 1px solid #EBD7BA;
+  border-radius: var(--radius-control);
   padding: 12px 16px;
-  font-size: 0.8rem;
-  color: #92400E;
+  font-size: 13px;
+  color: var(--status-warn);
 }
 
 /* === ProductDetailView: Đánh giá khách hàng === */
 .lp-reviews-section {
-  margin-top: 40px;
-  border-top: 1px solid var(--color-bone);
-  padding-top: 28px;
+  margin-top: 44px;
+  border-top: 1px solid var(--line-hair);
+  padding-top: 32px;
 }
 
 .lp-reviews-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  color: var(--color-bark);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--ink-primary);
   margin-bottom: 4px;
 }
 
 .lp-reviews-sub {
-  color: #6B7280;
-  font-size: 0.85rem;
+  color: var(--ink-secondary);
+  font-size: 14px;
 }
 
 .lp-reviews-score-box {
-  background: var(--color-parchment);
-  padding: 8px 16px;
-  border-radius: 10px;
-  border: 1px solid var(--color-bone);
+  background: var(--bg-stone);
+  padding: 10px 16px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-hair);
 }
 
 .lp-reviews-score-num {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--color-bark);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink-primary);
   font-family: var(--font-mono);
 }
 
 .lp-reviews-score-stars {
-  color: #F59E0B;
-  font-size: 0.9rem;
+  color: #8A5308;
+  font-size: 13.5px;
 }
 
 .lp-reviews-score-count {
-  font-size: 0.72rem;
-  color: #6B7280;
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 .lp-reviews-empty {
-  background: var(--color-parchment);
-  border-radius: 12px;
-  padding: 24px;
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
+  border-radius: var(--radius-panel);
+  padding: 28px;
   text-align: center;
-  color: #6B7280;
-  font-size: 0.9rem;
+  color: var(--ink-secondary);
+  font-size: 14px;
 }
 
 .lp-reviews-grid {
@@ -1611,10 +1606,10 @@
 }
 
 .lp-review-card {
-  background: #ffffff;
-  border-radius: 12px;
+  background: var(--bg-paper);
+  border-radius: var(--radius-panel);
   padding: 18px;
-  border: 1px solid var(--color-bone);
+  border: 1px solid var(--line-hair);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1628,36 +1623,36 @@
 }
 
 .lp-review-author {
-  font-weight: 700;
-  font-size: 0.9rem;
-  color: var(--color-bark);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-primary);
 }
 
 .lp-review-verified {
-  font-size: 0.68rem;
-  background: #ECFDF5;
-  color: #059669;
-  padding: 1px 6px;
-  border-radius: 4px;
-  font-weight: 600;
+  font-size: 11px;
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  padding: 2px 6px;
+  border-radius: var(--radius-tag);
+  font-weight: 500;
 }
 
 .lp-review-meta {
-  font-size: 0.72rem;
-  color: #9CA3AF;
+  font-size: 12px;
+  color: var(--ink-muted);
 }
 
 .lp-review-stars {
-  color: #F59E0B;
-  font-size: 0.85rem;
+  color: #8A5308;
+  font-size: 13px;
   flex-shrink: 0;
 }
 
 .lp-review-comment {
-  font-size: 0.85rem;
-  color: var(--color-bark);
+  font-size: 14px;
+  color: var(--ink-secondary);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 .lp-review-photos {
@@ -1671,18 +1666,18 @@
   width: 72px;
   height: 72px;
   object-fit: cover;
-  border-radius: 8px;
-  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line-hair);
   cursor: pointer;
 }
 
 .lp-review-reply {
-  background: var(--color-success-bg);
-  border-radius: 10px;
+  background: var(--bg-stone);
+  border-radius: var(--radius-control);
   padding: 10px 12px;
-  font-size: 0.8rem;
-  color: var(--color-success-text);
-  border: 1px solid color-mix(in srgb, var(--color-success) 25%, white);
+  font-size: 13px;
+  color: var(--ink-primary);
+  border: 1px solid var(--line-hair);
 }
 
 .lp-review-reply-head {
@@ -1690,105 +1685,109 @@
   justify-content: space-between;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 0.72rem;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 600;
   margin-bottom: 4px;
 }
 
 .lp-review-reply-brand {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
 }
 
 .lp-review-reply-badge {
-  background: var(--color-forest);
-  color: #ffffff;
+  background: var(--bg-ink);
+  color: var(--ink-inverse);
   padding: 1px 6px;
-  border-radius: 3px;
-  font-size: 0.68rem;
+  border-radius: var(--radius-tag);
+  font-size: 11px;
 }
 
 .lp-review-reply-date {
-  color: #64748B;
+  color: var(--ink-muted);
   font-weight: 400;
 }
 
 .lp-review-reply-body {
-  line-height: 1.45;
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
-/* === Responsive Tablet & Mobile (<= 900px, <= 640px) === */
-@media (max-width: 900px) {
-  .lp-hero-photo {
-    min-height: 320px;
-  }
-
-  .lp-booking-heading {
-    width: 100%;
-    padding-right: 0;
-    border-right: none;
-  }
-
-  .lp-detail-grid {
+/* === Responsive Tablet & Mobile === */
+@media (max-width: 1024px) {
+  .lp-hero-top {
     grid-template-columns: 1fr;
+    gap: 18px;
   }
 
+  .lp-booking-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-booking-cell {
+    border-bottom: 1px solid var(--line-hair);
+  }
+
+  .lp-steps-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .lp-step-card,
+  .lp-step-card:not(:first-child) {
+    border-right: none;
+    border-bottom: 1px solid var(--line-hair);
+    padding: 22px 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .lp-detail-grid,
   .lp-policy-cols {
     grid-template-columns: 1fr;
+  }
+
+  .lp-section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 }
 
 @media (max-width: 640px) {
-  .lp-hero-photo {
-    min-height: 260px;
-    border-radius: 20px;
+  .lp-hero {
+    padding: 24px 16px 32px;
   }
 
-  .lp-hero-cert {
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
-    max-width: none;
-    padding: 12px 14px;
+  .lp-hero-frame {
+    aspect-ratio: 4 / 3;
+    min-height: 220px;
   }
 
-  .lp-booking-wrap {
-    margin-top: -28px;
-    padding: 0 16px;
+  .lp-booking-grid {
+    grid-template-columns: 1fr;
   }
 
-  .lp-booking-card {
-    padding: 14px 16px;
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .lp-booking-field {
-    width: 100%;
-  }
-
-  .lp-booking-date {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .lp-booking-arrow {
-    display: none;
-  }
-
-  .lp-booking-period-pill {
-    width: 100%;
-    justify-content: center;
+  .lp-booking-cell {
+    border-right: none;
   }
 
   .lp-booking-submit {
     width: 100%;
-    text-align: center;
   }
 
   .lp-cat-section {
-    padding: 36px 16px 24px;
+    padding: 28px 16px 24px;
+  }
+
+  .lp-cat-carousel {
+    padding: 0 4px;
+  }
+
+  .lp-cat-arrow {
+    width: 32px;
+    height: 32px;
+    font-size: 1.15rem;
   }
 
   .lp-featured-section,
@@ -1798,21 +1797,20 @@
     padding-right: 16px;
   }
 
-  .lp-featured-header {
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
   .lp-steps-section {
-    padding: 44px 16px;
-  }
-
-  .lp-policy-section {
     padding: 40px 16px;
   }
 
+  .lp-steps-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-policy-section {
+    padding: 36px 16px;
+  }
+
   .lp-faq-section {
-    padding: 0 16px 48px;
+    padding: 16px 16px 52px;
   }
 
   .lp-filter-card {
@@ -1845,29 +1843,12 @@
     min-width: 0;
   }
 
-  .lp-detail-hero-box {
-    height: 240px;
-  }
-
   .lp-tabs-body {
     padding: 16px;
   }
-
-  .lp-reviews-header {
-    flex-wrap: wrap;
-    gap: 12px;
-  }
-
-  .lp-booking-head-col {
-    width: 100%;
-    padding-right: 0;
-    padding-bottom: 10px;
-    border-right: none;
-    border-bottom: 1px solid var(--color-bone);
-  }
 }
 
-/* Signature Moment 1 (Mobile Sticky Rental Bar): Chỉ hiển thị < 768px, chừa khoảng phải cho nút Chatbot */
+/* Signature Moment 1 (Mobile Sticky Rental Bar) */
 .lp-mobile-dock {
   display: none;
 }
@@ -1880,7 +1861,7 @@
   .lp-mobile-dock {
     position: fixed;
     left: 12px;
-    right: 82px;
+    right: 80px;
     bottom: 16px;
     z-index: 30;
     display: flex;
@@ -1889,10 +1870,9 @@
     gap: 10px;
     padding: 10px 12px;
     border-radius: var(--radius-panel);
-    background: rgba(20, 51, 38, 0.96);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    box-shadow: 0 10px 24px rgba(14, 34, 25, 0.28);
+    background: var(--bg-ink);
+    color: var(--ink-inverse);
+    border: 1px solid var(--bg-ink);
   }
 
   .lp-mobile-dock-info {
@@ -1902,14 +1882,14 @@
   }
 
   .lp-mobile-dock-days {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink-inverse);
   }
 
   .lp-mobile-dock-sub {
-    font-size: 0.68rem;
-    color: #C8D6CE;
+    font-size: 11px;
+    color: #C8C8C0;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1917,13 +1897,13 @@
 
   .lp-mobile-dock-cta {
     flex-shrink: 0;
-    padding: 8px 12px;
+    padding: 7px 12px;
     border-radius: var(--radius-control);
     border: none;
-    background: var(--color-amber);
-    color: #ffffff;
-    font-size: 0.78rem;
-    font-weight: 700;
+    background: var(--bg-paper);
+    color: var(--ink-primary);
+    font-size: 12px;
+    font-weight: 500;
     cursor: pointer;
   }
 }

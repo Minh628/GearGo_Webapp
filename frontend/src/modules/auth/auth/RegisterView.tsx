@@ -125,12 +125,14 @@ export function RegisterView() {
   if (success && createdCustomer) {
     return (
       <div className="auth-page">
-        <div className="auth-wrapper text-center">
+        <div className="auth-wrapper">
           <div className="auth-success-card">
-            <div className="auth-success-icon">✓</div>
-            <h2 className="auth-title">Đăng ký thành công!</h2>
+            <div className="auth-success-icon">
+              <Icon name="check" size={20} />
+            </div>
+            <h2 className="auth-title">Đăng ký thành công</h2>
             <p className="auth-subtitle mb-6">
-              Chào mừng <strong>{createdCustomer.name}</strong> đến với GearGo! Mã khách hàng của bạn là <strong>{createdCustomer.id}</strong>.
+              Chào mừng <strong>{createdCustomer.name}</strong> đến với GearGo. Mã khách hàng của bạn là <strong className="font-mono-num">{createdCustomer.id}</strong>.
             </p>
             <div className="flex flex-col gap-2.5">
               <button
@@ -146,7 +148,7 @@ export function RegisterView() {
                 }}
                 className="btn btn-primary btn-lg btn-full"
               >
-                Đăng nhập ngay với tài khoản mới →
+                Đăng nhập ngay với tài khoản mới
               </button>
               <button
                 type="button"
@@ -166,11 +168,8 @@ export function RegisterView() {
     <div className="auth-page">
       <div className="auth-wrapper auth-wrapper-wide">
         <div className="auth-header">
-          <div className="auth-icon-badge">
-            <Icon name="tent" size={26} />
-          </div>
           <h1 className="auth-title">Tạo tài khoản GearGo</h1>
-          <p className="auth-subtitle">Nhận ngay ưu đãi cho lần thuê đầu tiên</p>
+          <p className="auth-subtitle">Lưu thông tin nhận đồ và theo dõi tiền cọc hoàn lại cho mọi chuyến đi.</p>
         </div>
 
         <div className="auth-card">
@@ -224,14 +223,14 @@ export function RegisterView() {
                 onChange={(e) => set("agree", e.target.checked)}
               />
               <span>
-                Tôi đồng ý với <span className="text-forest font-semibold">Điều khoản dịch vụ</span> và{" "}
-                <span className="text-forest font-semibold">Chính sách bảo mật</span> của GearGo.
+                Tôi đồng ý với <span className="text-[var(--ink-primary)] font-medium">Điều khoản dịch vụ</span> và{" "}
+                <span className="text-[var(--ink-primary)] font-medium">Chính sách bảo mật</span> của GearGo.
               </span>
             </label>
             {errors.agree && <div className="form-error-msg">{errors.agree}</div>}
 
             {errors.general && (
-              <div role="alert" className="form-error-msg text-center p-2 rounded auth-general-error">
+              <div role="alert" className="auth-general-error">
                 {errors.general}
               </div>
             )}
@@ -240,7 +239,7 @@ export function RegisterView() {
               {loading ? "Đang tạo tài khoản..." : "Tạo tài khoản"}
             </button>
 
-            <p className="text-center text-sm text-gray-500 mt-2">
+            <div className="pt-4 mt-1 border-t border-[var(--line-hair)] text-[13.5px] text-[var(--ink-secondary)]">
               Đã có tài khoản?{" "}
               <button
                 type="button"
@@ -249,7 +248,7 @@ export function RegisterView() {
               >
                 Đăng nhập
               </button>
-            </p>
+            </div>
           </form>
         </div>
       </div>

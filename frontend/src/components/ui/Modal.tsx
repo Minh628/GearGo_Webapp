@@ -51,21 +51,21 @@ export default function Modal({
       role="dialog"
       aria-modal="true"
       aria-labelledby={headlineId}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/45"
     >
-      <div className={`bg-white rounded-2xl shadow-2xl w-full ${maxWidthClass} max-h-[90vh] flex flex-col overflow-hidden transform transition-all`}>
+      <div className={`bg-white rounded-[var(--radius-panel)] border border-[var(--line-ink)] w-full ${maxWidthClass} max-h-[90vh] flex flex-col overflow-hidden`}>
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-bone)]">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--line-hair)]">
           <div>
-            <h2 id={headlineId} className="text-lg font-bold text-[var(--color-bark)] font-[family-name:var(--font-display)]">
+            <h2 id={headlineId} className="text-lg font-medium text-[var(--ink-primary)] font-[family-name:var(--font-display)]">
               {title}
             </h2>
-            {description && <p className="text-xs text-gray-500 mt-0.5">{description}</p>}
+            {description && <p className="text-xs text-[var(--ink-secondary)] mt-0.5">{description}</p>}
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="w-11 h-11 rounded-full flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-gray-100 transition-colors cursor-pointer"
+            className="w-10 h-10 rounded-[var(--radius-control)] flex items-center justify-center text-[var(--ink-secondary)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-stone)] transition-colors cursor-pointer"
             aria-label="Đóng"
           >
             <Icon name="close" size={18} />
@@ -77,7 +77,7 @@ export default function Modal({
 
         {/* Footer */}
         {footer && (
-          <div className="flex items-center justify-end gap-3 px-6 py-4 bg-[var(--color-parchment)] border-t border-[var(--color-bone)]">
+          <div className="flex items-center justify-end gap-3 px-6 py-4 bg-[var(--bg-stone)] border-t border-[var(--line-hair)]">
             {footer}
           </div>
         )}

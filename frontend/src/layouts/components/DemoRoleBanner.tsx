@@ -12,34 +12,34 @@ export default function DemoRoleBanner() {
   if (realApi) return null;
 
   return (
-    <div className="bg-[var(--color-parchment)] border-b border-[var(--color-bone)] py-1.5 px-4 text-xs text-[var(--color-bark)]">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3 flex-wrap">
+    <div className="bg-[var(--bg-stone)] border-b border-[var(--line-hair)] py-1.5 px-4 text-xs text-[var(--ink-primary)]">
+      <div className="max-w-[1280px] mx-auto flex items-center justify-between gap-3 flex-wrap">
         <div className="flex items-center gap-2 text-[0.72rem]">
-          <span className="inline-flex items-center gap-1.5 font-bold text-[var(--color-forest)]">
+          <span className="inline-flex items-center gap-1.5 font-medium text-[var(--ink-primary)]">
             <Icon name="shield" size={14} />
-            <span>Chế độ demo · {role === "customer" ? "Khách hàng" : role === "staff" ? "Nhân viên" : "Quản trị viên"}</span>
+            <span>Chế độ demo — {role === "customer" ? "Khách hàng" : role === "staff" ? "Nhân viên" : "Quản trị viên"}</span>
           </span>
-          <span className="text-[var(--color-bone)]">|</span>
-          <span className="text-gray-500 hidden sm:inline">Dữ liệu prototype — thanh toán & AI là mô phỏng</span>
+          <span className="text-[var(--line-strong)]">|</span>
+          <span className="text-[var(--ink-muted)] hidden sm:inline">Dữ liệu mô phỏng tại trình duyệt</span>
           {newOrderId && (
-            <span className="text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-              ✓ Đơn mới: {newOrderId}
+            <span className="font-mono-num text-[var(--status-ok)] font-medium bg-[var(--status-ok-bg)] px-2 py-0.5 rounded-[var(--radius-tag)] border border-[#CEE3D7]">
+              Đơn mới: {newOrderId}
             </span>
           )}
         </div>
 
         {/* Role Quick Switcher & Reset */}
         <div className="flex items-center gap-2 ml-auto">
-          <div className="flex items-center gap-1 bg-white/70 p-0.5 rounded-lg border border-[var(--color-bone)]">
-            <span className="text-[0.68rem] text-gray-500 px-1.5 font-medium hidden md:inline">Vai trò:</span>
+          <div className="flex items-center gap-1 bg-white p-0.5 rounded-[var(--radius-control)] border border-[var(--line-hair)]">
+            <span className="text-[0.68rem] text-[var(--ink-muted)] px-1.5 font-medium hidden md:inline">Vai trò:</span>
             {(["customer", "staff", "admin"] as Role[]).map((r) => (
               <button
                 key={r}
                 onClick={() => setRole(r)}
-                className={`px-2 py-0.5 rounded text-[0.72rem] font-bold transition-all cursor-pointer ${
+                className={`px-2 py-0.5 rounded-[var(--radius-tag)] text-[0.72rem] font-medium transition-colors cursor-pointer ${
                   role === r
-                    ? "bg-[var(--color-amber)] text-white shadow-2xs"
-                    : "text-gray-600 hover:text-[var(--color-bark)]"
+                    ? "bg-[var(--bg-ink)] text-white"
+                    : "text-[var(--ink-secondary)] hover:text-[var(--ink-primary)]"
                 }`}
               >
                 {r === "customer" ? "Khách" : r === "staff" ? "NV" : "Admin"}
@@ -50,7 +50,7 @@ export default function DemoRoleBanner() {
           <button
             type="button"
             onClick={() => setConfirmResetOpen(true)}
-            className="flex items-center gap-1 text-[0.72rem] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2 py-0.5 rounded-lg transition-colors cursor-pointer"
+            className="flex items-center gap-1 text-[0.72rem] font-medium text-[var(--status-out)] bg-[var(--status-out-bg)] hover:border-[var(--status-out)] border border-[#EBCACA] px-2 py-0.5 rounded-[var(--radius-control)] transition-colors cursor-pointer"
             title="Đặt lại toàn bộ dữ liệu demo"
           >
             <Icon name="refresh" size={12} />

@@ -69,9 +69,9 @@ export function ComboCustomizerPanel(props: ComboCustomizerPanelProps) {
       </div>
 
       {/* Signature Moment 2: Dải kiểm tra độ đầy đủ bộ đồ & quy mô tải cốp */}
-      <div className="cb-kit-readiness" aria-label="Tóm tắt cấu hình bộ đồ">
+      <div className={`cb-kit-readiness${items.length === 0 ? " is-empty" : ""}`} aria-label="Tóm tắt cấu hình bộ đồ">
         <div className="cb-kit-readiness-item">
-          <Icon name="check" size={14} />
+          <Icon name={items.length === 0 ? "alert-circle" : "check"} size={14} />
           <span>
             Sẵn kho <strong className="font-mono-num">{items.length}/{preset.slots.length}</strong> hạng mục mẫu
           </span>

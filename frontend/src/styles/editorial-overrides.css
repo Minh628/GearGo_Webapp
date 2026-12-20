@@ -1,0 +1,204 @@
+/* ==========================================================================
+   GearGo Snow Peak Editorial — Architectural Surface Alignment Layer
+   Chuẩn hóa bo góc sắc gọn (2px), triệt tiêu bóng mờ đồng loạt và đồng nhất
+   nhịp chữ Lora / Be Vietnam Pro / IBM Plex Mono cho toàn bộ các view lớn
+   (.cp-*, .so-*, .adm-*, .recon-*) mà không làm thay đổi cấu trúc/selector.
+   ========================================================================== */
+
+/* 1. Bề mặt thẻ, bảng, thanh công cụ & khung nội dung: phẳng, viền hairline, không shadow */
+.cp-card,
+.cp-card--lg,
+.cp-card--empty,
+.cp-cart-schedule-box,
+.cp-cart-item-card,
+.cp-summary-card,
+.so-card,
+.so-card-panel,
+.so-card-panel-lg,
+.so-empty-panel,
+.so-filter-bar,
+.adm-card,
+.adm-toolbar,
+.adm-table-wrap,
+.adm-detail-panel,
+.adm-empty-box,
+.recon-sheet,
+.recon-action-panel,
+.recon-refunds-box {
+  border-radius: var(--radius-panel);
+  box-shadow: none;
+  border-color: var(--line-hair);
+}
+
+.cp-card--shadow,
+.cp-card--soft-shadow,
+.cp-card--elevated {
+  box-shadow: none;
+}
+
+.cp-summary-card {
+  background: var(--bg-stone);
+  border-color: var(--line-ink);
+}
+
+/* 2. Hộp thoại Modal trên Customer Portal, Staff & Reconciliation */
+.cp-modal-overlay,
+.recon-modal-backdrop {
+  background: rgba(17, 17, 17, 0.48);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.cp-modal-box,
+.cp-modal-box--sm,
+.cp-modal-box--460-lg,
+.cp-modal-box--md,
+.recon-modal-card {
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line-ink);
+  box-shadow: none;
+}
+
+/* 3. Tiêu đề biên tập Lora tiết chế (không bold 800 gây nặng nề) */
+.so-page-title,
+.so-section-heading,
+.so-section-title,
+.adm-page-title,
+.adm-card-title,
+.recon-header-title,
+.cp-summary-title,
+.cp-modal-auth-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink-primary);
+  letter-spacing: -0.016em;
+}
+
+/* 4. Form inputs, selects, buttons & filter pills sắc gọn kiến trúc */
+.cp-cart-date-input,
+.cp-cart-hour-select,
+.cp-promo-input,
+.cp-checkout-input,
+.cp-checkout-input--note,
+.cp-btn-checkout,
+.cp-modal-btn-primary,
+.cp-modal-btn-secondary,
+.so-pill-btn,
+.so-tab-btn,
+.so-subtab-btn,
+.so-filter-tab-btn,
+.so-search-input,
+.so-select,
+.so-select-sm,
+.so-filter-input,
+.so-btn-primary,
+.so-btn-primary-lg,
+.so-btn-primary-md,
+.so-btn-primary-sm,
+.so-btn-primary-sm-rounded,
+.so-btn-primary-contact,
+.so-btn-primary-modal,
+.so-btn-primary-xs,
+.so-btn-primary-confirm,
+.so-btn-submit-lg,
+.so-btn-submit-full,
+.so-btn-amber-auto,
+.so-btn-amber-sm,
+.so-btn-amber-pill,
+.so-btn-amber-modal,
+.adm-field,
+.adm-field--compact,
+.adm-field--sm,
+.adm-search-input,
+.adm-select,
+.adm-date-range,
+.adm-date-input,
+.adm-input-with-icon,
+.recon-close-btn,
+.recon-print-btn,
+.recon-confirm-btn,
+.recon-btn-settle,
+.recon-btn-lock,
+.recon-btn-print-a4,
+.recon-btn-adjust {
+  border-radius: var(--radius-control);
+}
+
+.so-pill-btn,
+.so-tab-btn,
+.so-subtab-btn,
+.so-filter-tab-btn {
+  font-weight: 500;
+}
+
+.so-pill-btn.is-active,
+.so-tab-btn.is-active,
+.so-subtab-btn.is-active,
+.so-filter-tab-btn.is-active {
+  background: var(--bg-ink);
+  border-color: var(--bg-ink);
+  color: var(--ink-inverse);
+}
+
+/* 5. Đổi màu nền zebra & hover bảng quản trị sang đá vôi lạnh */
+.adm-table thead tr {
+  background: var(--bg-stone);
+  color: var(--ink-secondary);
+}
+
+.adm-table--zebra tbody tr:nth-child(even) {
+  background: var(--bg-stone);
+}
+
+.adm-table tbody tr.is-selected {
+  background: var(--accent-cobalt-soft);
+}
+
+.adm-version-pill,
+.recon-uc-badge {
+  border-radius: var(--radius-tag);
+  background: var(--bg-ink);
+}
+
+.adm-pill,
+.adm-pill--round {
+  border-radius: var(--radius-tag);
+  font-weight: 500;
+}
+
+/* 6. Làm dịu các nút/thẻ màu cam cũ trong luồng Staff/Recon sang xanh Cobalt hoặc mực đen */
+.so-btn-amber-auto,
+.so-btn-amber-sm,
+.so-btn-amber-modal {
+  background: var(--accent-cobalt);
+  color: var(--ink-inverse);
+}
+
+.so-btn-amber-auto:hover,
+.so-btn-amber-sm:hover,
+.so-btn-amber-modal:hover {
+  background: var(--accent-cobalt-hover);
+}
+
+/* 7. Chuẩn hóa bo góc kiến trúc cho banner cảnh báo, hàng đơn tổng quan & nút Admin/Staff */
+.so-overdue-banner-overview,
+.so-overdue-banner,
+.so-alert-item,
+.so-overview-order-row,
+.so-btn-danger-sm,
+.so-btn-danger-action,
+.so-btn-danger-modal,
+.so-btn-danger-modal-md,
+.adm-btn-primary,
+.adm-btn-secondary,
+.adm-btn-danger,
+.adm-btn-amber {
+  border-radius: var(--radius-control);
+  box-shadow: none;
+}
+
+.so-status-pill,
+.so-badge-partial,
+.so-badge-overdue {
+  border-radius: var(--radius-tag);
+}

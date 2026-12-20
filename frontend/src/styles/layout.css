@@ -1,5 +1,6 @@
 /* ==========================================================================
    GearGo Layout Shell, Navigation, Footer & Responsive Rules
+   Snow Peak Editorial
    ========================================================================== */
 
 .icon-label {
@@ -18,15 +19,16 @@
 }
 
 .site-footer {
-  background: var(--color-bark);
-  color: var(--color-cream);
+  background: var(--bg-stone);
+  color: var(--ink-primary);
+  border-top: 1px solid var(--line-hair);
   margin-top: auto;
 }
 
 .site-footer-grid {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 48px 24px;
+  padding: 56px 24px 40px;
   display: grid;
   grid-template-columns: 1.4fr repeat(3, 1fr);
   gap: 36px;
@@ -36,41 +38,34 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: #c7d1cb;
+  color: var(--ink-secondary);
   cursor: pointer;
   text-align: left;
 }
 
 .site-footer button:hover {
-  color: white;
+  color: var(--ink-primary);
 }
 
+/* Hero editorial trên trang chủ — 2 cột bất đối xứng phía trên, ảnh tràn ngang phía dưới */
 .hero-grid {
   display: grid;
-  grid-template-columns: 1fr 0.9fr;
-  align-items: center;
-  gap: 56px;
+  grid-template-columns: 1.25fr 0.75fr;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
 }
 
 .hero-photo {
   position: relative;
-  min-height: 440px;
-  border-radius: 24px;
+  width: 100%;
+  aspect-ratio: 21 / 9;
+  min-height: 280px;
+  max-height: 520px;
   overflow: hidden;
-  box-shadow: 0 18px 48px rgba(23, 46, 35, 0.24);
+  background: var(--bg-stone-deep);
 }
 
-.hero-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: inherit;
-  pointer-events: none;
-}
-
-/* Khung bố cục nội bộ (Staff/Admin) dùng chung với Tailwind flex-col trong DashboardLayout.tsx.
-   Không đặt display: grid ở đây để tránh xung đột làm lệch DemoRoleBanner và Sidebar. */
+/* Khung bố cục nội bộ (Staff/Admin) dùng chung với Tailwind flex-col trong DashboardLayout.tsx */
 .internal-shell {
   width: 100%;
   min-width: 0;
@@ -89,11 +84,12 @@
 @media (max-width: 900px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 20px;
   }
 
   .hero-photo {
-    min-height: 320px;
+    aspect-ratio: 16 / 10;
+    min-height: 240px;
   }
 
   .site-footer-grid {
@@ -143,12 +139,12 @@
     position: fixed;
     z-index: 250;
     inset: 0 0 0 auto;
-    width: min(88vw, 360px);
+    width: min(88vw, 340px);
     padding: 20px;
-    background: white;
+    background: var(--bg-paper);
+    border-left: 1px solid var(--line-hair);
     flex-direction: column;
     gap: 8px;
-    box-shadow: -12px 0 28px rgba(23, 46, 35, 0.16);
   }
 
   .customer-mobile-drawer button {
@@ -168,7 +164,8 @@
   }
 
   .hero-photo {
-    min-height: 260px;
+    aspect-ratio: 4 / 3;
+    min-height: 220px;
   }
 
   .mobile-stack {

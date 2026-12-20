@@ -1,30 +1,29 @@
 /* ==========================================================================
-   GearGo Surfaces: Cards, KPI, Badges, Modals, Data Table & Search Bar
+   GearGo Surfaces — Snow Peak Editorial
+   Khung phẳng đường kẻ hairline kiến trúc, loại bỏ bóng mờ & bo góc đại trà.
    ========================================================================== */
 
 /* ─── Thẻ Card & Khối giao diện ─────────────────────────────────────────── */
 .card-panel {
-  background: var(--color-surface);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
   border-radius: var(--radius-panel);
   padding: 20px;
-  box-shadow: 0 1px 2px rgba(14, 34, 25, 0.04);
 }
 
 .card-panel-muted {
-  background: var(--color-parchment);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-stone);
+  border: 1px solid var(--line-hair);
   border-radius: var(--radius-panel);
   padding: 20px;
 }
 
-/* Thẻ chỉ số KPI theo kiểu phiếu thông số gọn, số liệu tabular-nums */
+/* Thẻ chỉ số KPI theo kiểu phiếu sổ kho, số liệu IBM Plex Mono tabular-nums */
 .kpi-card {
-  background: var(--color-surface);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
   border-radius: var(--radius-panel);
   padding: 18px 20px;
-  box-shadow: 0 1px 2px rgba(14, 34, 25, 0.03);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -34,23 +33,22 @@
 
 .kpi-card .kpi-label {
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-sage);
-  letter-spacing: 0.01em;
+  font-weight: 500;
+  color: var(--ink-secondary);
 }
 
 .kpi-card .kpi-value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 1.55rem;
-  font-weight: 700;
-  color: var(--color-bark);
-  line-height: 1.15;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.18;
 }
 
 .kpi-card .kpi-sub {
   font-size: 0.78rem;
-  color: var(--color-sage);
+  color: var(--ink-muted);
 }
 
 /* ─── Huy hiệu trạng thái (Badges) ──────────────────────────────────────── */
@@ -58,42 +56,41 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 9px;
+  padding: 3px 8px;
   border-radius: var(--radius-tag);
   font-size: 0.74rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  font-weight: 500;
   white-space: nowrap;
 }
 
 .badge-success {
-  background: var(--color-success-bg);
-  color: var(--color-success-text);
-  border: 1px solid #C6E6D0;
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+  border: 1px solid #CEE3D7;
 }
 
 .badge-warning {
-  background: #FDF1EB;
-  color: #8F330C;
-  border: 1px solid #F2C9B5;
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+  border: 1px solid #EBD7BA;
 }
 
 .badge-danger {
-  background: #FEF2F2;
-  color: #991B1B;
-  border: 1px solid #FECACA;
+  background: var(--status-out-bg);
+  color: var(--status-out);
+  border: 1px solid #EBCACA;
 }
 
 .badge-info {
-  background: #EBF4F7;
-  color: #164E63;
-  border: 1px solid #C4DFE8;
+  background: var(--accent-cobalt-soft);
+  color: var(--accent-cobalt);
+  border: 1px solid #C2D4E3;
 }
 
 .badge-neutral {
-  background: var(--color-parchment);
-  color: var(--color-bark);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-stone);
+  color: var(--ink-secondary);
+  border: 1px solid var(--line-hair);
 }
 
 /* ─── Hộp thoại Modal & Drawer ──────────────────────────────────────────── */
@@ -101,9 +98,7 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(17, 35, 27, 0.6);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(17, 17, 17, 0.48);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -112,19 +107,18 @@
 .modal-container {
   width: min(100%, 720px);
   max-height: 90vh;
-  background: #ffffff;
-  border-radius: 20px;
-  border: 1px solid var(--color-bone);
-  box-shadow: 0 20px 48px rgba(17, 35, 27, 0.22);
+  background: var(--bg-paper);
+  border-radius: var(--radius-panel);
+  border: 1px solid var(--line-ink);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: modalEnter 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: modalEnter 180ms var(--ease-calm);
 }
 
 .modal-header {
-  padding: 20px 24px;
-  border-bottom: 1px solid var(--color-bone);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line-hair);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -134,8 +128,8 @@
 .modal-title {
   font-family: var(--font-display);
   font-size: 1.25rem;
-  font-weight: 700;
-  color: var(--color-bark);
+  font-weight: 500;
+  color: var(--ink-primary);
   margin: 0;
 }
 
@@ -146,9 +140,9 @@
 }
 
 .modal-footer {
-  padding: 16px 24px;
-  border-top: 1px solid var(--color-bone);
-  background: var(--color-parchment);
+  padding: 14px 24px;
+  border-top: 1px solid var(--line-hair);
+  background: var(--bg-stone);
   display: flex;
   justify-content: flex-end;
   gap: 10px;
@@ -156,11 +150,10 @@
 
 /* ─── Bảng dữ liệu (Data Table) ─────────────────────────────────────────── */
 .table-wrapper {
-  background: var(--color-surface);
-  border: 1px solid var(--color-bone);
+  background: var(--bg-paper);
+  border: 1px solid var(--line-hair);
   border-radius: var(--radius-panel);
   overflow: hidden;
-  box-shadow: 0 1px 2px rgba(14, 34, 25, 0.03);
 }
 
 .table-scroll {
@@ -175,20 +168,19 @@
 }
 
 .data-table th {
-  background: var(--color-parchment);
-  color: var(--color-forest);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  background: var(--bg-stone);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
   padding: 11px 16px;
-  border-bottom: 1px solid var(--color-bone);
+  border-bottom: 1px solid var(--line-hair);
   white-space: nowrap;
 }
 
 .data-table td {
   padding: 13px 16px;
-  border-bottom: 1px solid var(--color-bone);
-  color: var(--color-charcoal);
+  border-bottom: 1px solid var(--line-hair);
+  color: var(--ink-primary);
   vertical-align: middle;
 }
 
@@ -197,7 +189,7 @@
 }
 
 .data-table tr:hover td {
-  background: rgba(236, 234, 227, 0.55);
+  background: var(--bg-stone);
 }
 
 /* ─── Phân trang & Thanh tìm kiếm ────────────────────────────────────────── */
@@ -206,13 +198,13 @@
   width: 100%;
 }
 .search-bar-wrap input {
-  padding-left: 38px;
+  padding-left: 36px;
 }
 .search-bar-wrap .search-icon {
   position: absolute;
   left: 12px;
   top: 50%;
   transform: translateY(-50%);
-  color: #9CA3AF;
+  color: var(--ink-muted);
   pointer-events: none;
 }

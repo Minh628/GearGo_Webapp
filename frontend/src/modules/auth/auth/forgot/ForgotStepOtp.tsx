@@ -1,5 +1,4 @@
 import type { FormEvent } from "react";
-import Icon from "../../../../components/Icon";
 
 interface ForgotStepOtpProps {
   contact: string;
@@ -31,21 +30,21 @@ export function ForgotStepOtp({
 }: ForgotStepOtpProps) {
   return (
     <div className="auth-page">
-      <div className="auth-wrapper text-center">
-        <div className="auth-card text-center">
-          <div className="auth-icon-badge auth-icon-badge--moss">
-            <Icon name="shield" size={26} />
-          </div>
+      <div className="auth-wrapper">
+        <div className="auth-header">
           <h2 className="auth-title">Nhập mã xác minh OTP</h2>
-          <p className="auth-subtitle mb-4">
+          <p className="auth-subtitle">
             Mã OTP gồm 6 chữ số đã được gửi đến <strong>{contact}</strong>.
           </p>
-          <div className="policy-banner text-xs mb-4">
-            💡 Mã thử nghiệm demo: <strong>123456</strong> (hoặc mã 6 số trong email gửi đến)
+        </div>
+
+        <div className="auth-card">
+          <div className="policy-banner mb-5">
+            Mã thử nghiệm demo: <strong className="font-mono-num">123456</strong> (hoặc nhập mã 6 số trong email vừa nhận).
           </div>
 
           <form onSubmit={(e) => void onSubmit(e)} className="auth-form">
-            <div className="form-group mb-4">
+            <div className="form-group">
               <label className="form-label">Mã OTP (6 số)</label>
               <input
                 autoFocus
@@ -61,28 +60,28 @@ export function ForgotStepOtp({
               />
               {err && <div className="form-error-msg">{err}</div>}
               {notice && (
-                <div role="status" className="mt-2 text-xs text-[var(--color-success-text)] bg-[var(--color-success-bg)] border border-[var(--color-bone)] rounded-lg px-3 py-2">
+                <div role="status" className="mt-2 text-xs text-[var(--status-ok)] bg-[var(--status-ok-bg)] border border-[#CEE3D7] rounded-[var(--radius-control)] px-3 py-2">
                   {notice}
                 </div>
               )}
             </div>
 
-            <button type="submit" disabled={loading} className="btn btn-primary btn-lg btn-full mb-3">
-              {loading ? "Đang xác minh..." : "Xác minh mã OTP →"}
+            <button type="submit" disabled={loading} className="btn btn-primary btn-lg btn-full mt-1">
+              {loading ? "Đang xác minh..." : "Xác minh mã OTP"}
             </button>
 
-            <div className="flex justify-between items-center text-xs text-gray-500">
+            <div className="flex justify-between items-center pt-4 mt-1 border-t border-[var(--line-hair)] text-xs">
               <button
                 type="button"
                 onClick={() => void onResendOtp()}
-                className="auth-link text-xs"
+                className="auth-link"
               >
                 Gửi lại mã OTP
               </button>
               <button
                 type="button"
                 onClick={onChangeContact}
-                className="auth-link text-xs"
+                className="auth-link"
               >
                 Đổi email / SĐT
               </button>

@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import type { CurrentUserProfile } from "../hooks/useAppStoreState";
 import { PermissionsProvider } from "../features/permissions/PermissionsContext";
@@ -99,19 +99,28 @@ export function AppRouterView({
   permissionNotice,
   dismissPermissionNotice,
 }: AppRouterViewProps) {
+  const { pathname } = useLocation();
+
+  // Luôn cuộn về đầu trang khi chuyển tuyến đường (bỏ qua môi trường jsdom không hỗ trợ scrollTo)
+  useEffect(() => {
+    if (typeof window !== "undefined" && !/jsdom/i.test(window.navigator?.userAgent ?? "")) {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname]);
+
   return (
     <>
       {permissionNotice && (
         <div
           role="status"
-          className="fixed bottom-4 right-4 z-[60] max-w-md rounded-2xl border border-amber-300 bg-[#FFFDF7] p-4 shadow-lg text-[#11231B] flex items-start gap-3"
+          className="fixed bottom-4 right-4 z-[60] max-w-md rounded-[var(--radius-panel)] border border-[var(--line-ink)] bg-[var(--bg-paper)] p-4 text-[var(--ink-primary)] flex items-start gap-3"
         >
-          <Icon name="alert-circle" className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+          <Icon name="alert-circle" className="w-5 h-5 text-[var(--accent-cobalt)] shrink-0 mt-0.5" />
           <div className="flex-1 text-sm leading-relaxed">{permissionNotice}</div>
           <button
             type="button"
             onClick={dismissPermissionNotice}
-            className="text-xs font-semibold px-2 py-1 rounded-lg hover:bg-stone-100 text-stone-600"
+            className="text-xs font-medium px-2.5 py-1 rounded-[var(--radius-control)] border border-[var(--line-hair)] hover:bg-[var(--bg-stone)] text-[var(--ink-secondary)] cursor-pointer"
           >
             Đóng
           </button>

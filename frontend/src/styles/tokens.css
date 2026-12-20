@@ -1,40 +1,65 @@
 /* ==========================================================================
-   GearGo Design Tokens — Alpine Fieldcraft (WCAG 2.2 AA)
-   Giữ nguyên tên biến --color-* hiện hữu để toàn bộ 71 màn hình tự đồng bộ.
+   GearGo Design Tokens — Snow Peak Editorial (Japanese Outdoor Craft)
+   Ánh xạ chuẩn WCAG 2.2 AA (>= 4.5:1) vào tên biến --color-* hiện hữu
+   để toàn bộ 71 màn hình (Khách hàng, Auth, Staff, Admin) đồng bộ triệt để.
    ========================================================================== */
 
 @theme {
-  --font-display: 'Bricolage Grotesque', 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Bảng màu Alpine Fieldcraft: tương phản chữ/CTA >= 5.0:1 */
-  --color-bark: #0E2219;
-  --color-forest: #143326;
-  --color-moss: #24533F;
-  --color-fern: #2F5E6E;
-  --color-sage: #586E62;
-  --color-amber: #BE4A17;
-  --color-amber-hover: #9F3C11;
-  --color-amber-glow: #E26D36;
-  --color-clay: #B4382D;
-  --color-cream: #F5F4F0;
-  --color-parchment: #ECEAE3;
-  --color-bone: #DCD9CF;
-  --color-charcoal: #121E18;
-  --color-warning: #B45309;
-  --color-info: #25586B;
-  --color-success: #15803D;
-  --color-success-bg: #EEF8F1;
-  --color-success-text: #14532D;
-  --color-danger: #B91C1C;
+  /* Bảng màu Snow Peak Editorial: giấy trắng, đá vôi lạnh, mực đen & xanh Cobalt */
+  --color-bark: #111111;
+  --color-forest: #111111;
+  --color-moss: #292927;
+  --color-fern: #1D4E78;
+  --color-sage: #575753;
+  --color-amber: #1D4E78;
+  --color-amber-hover: #143959;
+  --color-amber-glow: #1D4E78;
+  --color-clay: #9B2C2C;
+  --color-cream: #FFFFFF;
+  --color-parchment: #F6F6F3;
+  --color-bone: #E4E4DE;
+  --color-charcoal: #141414;
+  --color-warning: #8A5308;
+  --color-info: #1D4E78;
+  --color-success: #1D5C3F;
+  --color-success-bg: #EFF7F2;
+  --color-success-text: #1D5C3F;
+  --color-danger: #9B2C2C;
   --color-surface: #FFFFFF;
-  --color-border-subtle: #C9C5B9;
+  --color-border-subtle: #C8C8C0;
 
-  /* Phân cấp bo góc kỹ thuật rõ ràng thay vì bo tròn đồng loạt */
-  --radius-panel: 12px;
-  --radius-control: 8px;
-  --radius-tag: 4px;
+  /* Alias tương thích trực tiếp với bản mẫu prototype/css/tokens.css */
+  --bg-paper: #FFFFFF;
+  --bg-stone: #F6F6F3;
+  --bg-stone-deep: #ECECE6;
+  --bg-ink: #111111;
+  --bg-ink-hover: #292927;
+  --ink-primary: #141414;
+  --ink-secondary: #575753;
+  --ink-muted: #6C6C67;
+  --ink-inverse: #FFFFFF;
+  --line-hair: #E4E4DE;
+  --line-strong: #C8C8C0;
+  --line-ink: #141414;
+  --accent-cobalt: #1D4E78;
+  --accent-cobalt-hover: #143959;
+  --accent-cobalt-soft: #EEF4F9;
+  --status-ok: #1D5C3F;
+  --status-ok-bg: #EFF7F2;
+  --status-warn: #8A5308;
+  --status-warn-bg: #FBF5EB;
+  --status-out: #9B2C2C;
+  --status-out-bg: #FCF1F1;
+
+  /* Đường bo sắc gọn kiến trúc thay cho thẻ bo tròn đồng loạt kiểu AI */
+  --radius-panel: 2px;
+  --radius-control: 2px;
+  --radius-tag: 2px;
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -44,13 +69,14 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
     font-family: var(--font-body);
-    background-color: var(--color-cream);
-    color: var(--color-charcoal);
+    background-color: var(--bg-paper);
+    color: var(--ink-primary);
     -webkit-font-smoothing: antialiased;
   }
 
@@ -58,19 +84,26 @@
     overflow: hidden;
   }
 
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    letter-spacing: -0.02em;
+  /* Đảm bảo thuộc tính HTML [hidden] luôn thắng mọi khai báo display: flex/grid */
+  [hidden] {
+    display: none !important;
   }
 
-  /* Đặt trong @layer base để không ghi đè utility text-xs / font-bold của Tailwind v4 */
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    color: var(--ink-primary);
+  }
+
+  /* Đặt trong @layer base để không ghi đè utility của Tailwind v4 */
   button, input, select, textarea {
     font: inherit;
   }
 
   button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible,
   a:focus-visible, summary:focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-amber) 65%, white);
+    outline: 2px solid var(--accent-cobalt);
     outline-offset: 2px;
   }
 
@@ -90,5 +123,5 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: var(--color-bone); border-radius: 3px; }
-::-webkit-scrollbar-thumb:hover { background: var(--color-sage); }
+::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink-muted); }

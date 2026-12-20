@@ -1,5 +1,4 @@
 import type { FormEvent } from "react";
-import Icon from "../../../../components/Icon";
 
 interface ForgotStepResetProps {
   contact: string;
@@ -31,11 +30,8 @@ export function ForgotStepReset({
     <div className="auth-page">
       <div className="auth-wrapper">
         <div className="auth-header">
-          <div className="auth-icon-badge">
-            <Icon name="shield" size={26} />
-          </div>
           <h1 className="auth-title">Đặt mật khẩu mới</h1>
-          <p className="auth-subtitle">Xác minh thành công cho {contact}. Nhập mật khẩu mới an toàn.</p>
+          <p className="auth-subtitle">Xác minh thành công cho <strong>{contact}</strong>. Nhập mật khẩu mới bên dưới.</p>
         </div>
 
         <div className="auth-card">

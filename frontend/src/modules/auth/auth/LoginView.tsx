@@ -16,55 +16,71 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
     <div className="auth-page">
       <div className="auth-wrapper">
         <div className="auth-header">
-          <div className="auth-icon-badge">
-            <Icon name={vm.isStaffPortal ? "shield" : "tent"} size={26} />
-          </div>
+          {vm.isStaffPortal && (
+            <span className="auth-portal-tag">Cổng vận hành nội bộ</span>
+          )}
           <h1 className="auth-title">
             {vm.isStaffPortal ? "Đăng nhập Nhân viên (Staff)" : "Đăng nhập GearGo"}
           </h1>
           <p className="auth-subtitle">
             {vm.isStaffPortal
-              ? "Cổng vận hành & quản trị nội bộ cửa hàng GearGo"
-              : "Trải nghiệm dịch vụ thuê thiết bị dã ngoại hàng đầu"}
+              ? "Xác thực tài khoản kho và quản trị để mở bàn làm việc."
+              : "Nhập email hoặc số điện thoại để theo dõi lịch thuê và đơn hàng."}
           </p>
         </div>
 
         <div className="auth-card">
           {vm.lockedAccount && (
-            <div className="auth-locked-alert">
+            <div className="auth-locked-alert" role="alert">
               <div className="auth-locked-alert-title">
-                <span>🔒</span> Tài khoản của bạn hiện đang bị khóa!
+                <Icon name="alert-circle" size={16} />
+                <span>Tài khoản hiện đang bị khóa</span>
               </div>
               <p className="auth-locked-alert-reason">
                 <strong>Lý do:</strong> {vm.lockedAccount.reason}
               </p>
               <div className="auth-locked-alert-support">
-                Vui lòng liên hệ Hotline <strong>1900 6868</strong> hoặc gửi email tới <strong>support@geargo.vn</strong> để được nhân viên hỗ trợ đối soát và mở khóa.
+                Liên hệ Hotline <strong>1900 6868</strong> hoặc email <strong>support@geargo.vn</strong> để đối soát và mở khóa.
               </div>
             </div>
           )}
 
           <form onSubmit={vm.submit} className="auth-form">
             <div className="form-group">
-              <label className="form-label">Email hoặc Số điện thoại *</label>
+              <label htmlFor="auth-account-input" className="form-label">Email hoặc Số điện thoại *</label>
               <input
+                id="auth-account-input"
+                name="username"
                 type="text"
+                autoComplete="username"
                 autoFocus
                 value={vm.accountInput}
                 onChange={(e) => {
                   vm.setAccountInput(e.target.value);
                   vm.resetFeedback();
                 }}
-                placeholder={vm.isStaffPortal ? "VD: staff@geargo.vn hoặc 0901000002" : "VD: customer@geargo.vn hoặc 0901000003"}
+                placeholder={vm.isStaffPortal ? "staff@geargo.vn hoặc 0901000002" : "customer@geargo.vn hoặc 0901000003"}
                 className={`form-input ${vm.err ? "form-input-error" : ""}`}
               />
             </div>
 
             <div className="form-group">
-              <label className="form-label">Mật khẩu *</label>
+              <div className="form-label">
+                <label htmlFor="auth-password-input">Mật khẩu *</label>
+                <button
+                  type="button"
+                  onClick={() => navigate("/forgot-password")}
+                  className="auth-link text-xs"
+                >
+                  Quên mật khẩu?
+                </button>
+              </div>
               <div className="auth-pwd-wrapper">
                 <input
+                  id="auth-password-input"
+                  name="password"
                   type={vm.showPass ? "text" : "password"}
+                  autoComplete="current-password"
                   value={vm.pass}
                   onChange={(e) => {
                     vm.setPass(e.target.value);
@@ -84,62 +100,54 @@ export function LoginView({ portal = "customer" }: LoginViewProps) {
             </div>
 
             {vm.err && (
-              <div className="form-error-msg">
+              <div className="form-error-msg" role="alert">
                 <div>{vm.err}</div>
                 {vm.wrongPortalHint === "staff" && (
                   <button
                     type="button"
                     onClick={() => navigate("/staff/login")}
-                    className="auth-link text-xs font-bold mt-1 underline"
+                    className="auth-link text-xs mt-1.5 inline-block"
                   >
-                    Chuyển tới cổng Nhân viên (/staff/login) →
+                    Chuyển tới cổng Nhân viên (/staff/login)
                   </button>
                 )}
                 {vm.wrongPortalHint === "customer" && (
                   <button
                     type="button"
                     onClick={() => navigate("/login")}
-                    className="auth-link text-xs font-bold mt-1 underline"
+                    className="auth-link text-xs mt-1.5 inline-block"
                   >
-                    Chuyển tới cổng Khách hàng (/login) →
+                    Chuyển tới cổng Khách hàng (/login)
                   </button>
                 )}
               </div>
             )}
 
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => navigate("/forgot-password")}
-                className="auth-link text-xs font-semibold"
-              >
-                Quên mật khẩu?
-              </button>
-            </div>
-
             <button type="submit" disabled={vm.isSubmitting} className="btn btn-primary btn-lg btn-full mt-2">
               {vm.isSubmitting
                 ? "Đang xác thực..."
                 : vm.isStaffPortal
-                ? "Đăng nhập cổng Staff →"
-                : "Đăng nhập hệ thống →"}
+                ? "Đăng nhập cổng Staff"
+                : "Đăng nhập hệ thống"}
             </button>
 
-            {!vm.isStaffPortal ? (
-              <p className="text-center text-sm text-gray-500 mt-2">
-                Chưa có tài khoản?{" "}
-                <button type="button" onClick={() => navigate("/register")} className="auth-link">
-                  Đăng ký ngay
-                </button>
-              </p>
-            ) : (
-              <p className="text-center text-sm text-gray-500 mt-2">
-                Bạn là khách thuê đồ?{" "}
-                <button type="button" onClick={() => navigate("/login")} className="auth-link">
-                  Về trang đăng nhập khách
-                </button>
-              </p>
-            )}
+            <div className="pt-4 mt-1 border-t border-[var(--line-hair)] text-[13.5px] text-[var(--ink-secondary)]">
+              {!vm.isStaffPortal ? (
+                <p className="m-0">
+                  Chưa có tài khoản?{" "}
+                  <button type="button" onClick={() => navigate("/register")} className="auth-link">
+                    Đăng ký ngay
+                  </button>
+                </p>
+              ) : (
+                <p className="m-0">
+                  Bạn là khách thuê đồ?{" "}
+                  <button type="button" onClick={() => navigate("/login")} className="auth-link">
+                    Về trang đăng nhập khách
+                  </button>
+                </p>
+              )}
+            </div>
           </form>
         </div>
       </div>

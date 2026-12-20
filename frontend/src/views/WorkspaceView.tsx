@@ -123,7 +123,7 @@ export default function WorkspaceView() {
     { key: "suppliers", label: "Nhà cung cấp", icon: "truck", perm: Permissions.NhaCungCap_Xem, render: () => <SuppliersTab app={app} /> },
     { key: "staff", label: "Nhân viên", icon: "users", perm: Permissions.NhanVien_Xem, render: () => <StaffAccountsTab app={app} /> },
     { key: "customers", label: "Khách hàng", icon: "user", perm: Permissions.TaiKhoan_Xem, render: () => <CustomersTab app={app} /> },
-    { key: "reviews", label: "Đánh giá", icon: "sparkles", perm: Permissions.DanhGia_Xem, render: () => <ReviewsTab app={app} /> },
+    { key: "reviews", label: "Đánh giá", icon: "clipboard", perm: Permissions.DanhGia_Xem, render: () => <ReviewsTab app={app} /> },
     { key: "promotions", label: "Khuyến mãi", icon: "tag", perm: Permissions.KhuyenMai_Xem, render: () => <PromotionsTab app={app} /> },
     { key: "policies", label: "Chính sách thuê", icon: "shield", perm: Permissions.ChinhSach_Xem, render: () => <PoliciesTab app={app} /> },
     { key: "notifications", label: "Thông báo HT", icon: "bell", perm: Permissions.ThongBao_Xem, render: () => <NotificationsTab app={app} /> },
