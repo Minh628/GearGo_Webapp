@@ -6,7 +6,8 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
   const getPage = useSubsystemPage("phan_he_01_tai_khoan_nhan_vien");
   const stamp = String(Date.now());
   const regEmail = `pw_reg_${stamp}@geargo.test`;
-  const regPhone = `09${stamp.slice(-8)}`;
+  const regPhone = `098${stamp.slice(-7)}`;
+  const staffPhone = `097${stamp.slice(-7)}`;
   const staffSuffix = stamp.slice(-5);
 
   test("UC1.1 - Đăng ký tài khoản mới (kèm kiểm tra mật khẩu không khớp) & lưu PostgreSQL", async () => {
@@ -166,7 +167,7 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
     await expect(addModal).toBeVisible();
     await addModal.locator("input").nth(1).fill(`nv_pw_${staffSuffix}`);
     await addModal.getByPlaceholder("VD: Trần Văn Bình").fill(`Nhân Viên Test ${staffSuffix}`);
-    await addModal.getByPlaceholder("0909...").fill(`091${stamp.slice(-7)}`);
+    await addModal.getByPlaceholder("0909...").fill(staffPhone);
     await addModal.getByPlaceholder("binh.tv@geargo.vn").fill(`nv.pw.${staffSuffix}@geargo.vn`);
     await addModal.locator('input[type="checkbox"]').nth(0).check();
     await addModal.locator('input[type="checkbox"]').nth(1).check();
