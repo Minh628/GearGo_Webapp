@@ -30,7 +30,7 @@ export default defineConfig({
   expect: {
     timeout: 10_000,
   },
-  // Chạy tuần tự 1 worker để đảm bảo dữ liệu SQL Server nhất quán giữa các bước tạo/sửa/xóa
+  // Chạy tuần tự 1 worker để đảm bảo dữ liệu PostgreSQL nhất quán giữa các bước tạo/sửa/xóa
   fullyParallel: false,
   workers: 1,
   retries: 1,

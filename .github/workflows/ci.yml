@@ -66,7 +66,7 @@ jobs:
         run: npm run build
 
   # ── Job 3: Kiểm thử E2E Playwright 10 phân hệ, SHARD thành 5 matrix jobs song song ────
-  # Mỗi matrix job khởi 1 SQL Server container riêng (chi phí resource chấp nhận được trên runner free)
+  # Mỗi matrix job khởi 1 PostgreSQL container riêng (chi phí resource chấp nhận được trên runner free)
   # và chạy --shard=INDEX/5 cho project=frontend. Backend API (34 case nhẹ) chỉ chạy ở shard=1 để tiết kiệm.
   playwright-e2e:
     name: Playwright E2E (shard ${{ matrix.shard }}/5)

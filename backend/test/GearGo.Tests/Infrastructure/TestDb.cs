@@ -97,7 +97,7 @@ public sealed class PhamVi : IDisposable
 }
 
 /// <summary>
-/// DbContext cho SQLite: giữ nguyên model thật, chỉ đổi các kiểu cột riêng SQL Server ("nvarchar(max)") sang TEXT
+/// DbContext cho SQLite: giữ nguyên model thật, chỉ đổi các kiểu cột riêng PostgreSQL/cũ ("nvarchar(max)") sang TEXT
 /// để EnsureCreated chạy được. Không sửa mapping/migration của ứng dụng.
 /// </summary>
 public sealed class SqliteTestDbContext : ApplicationDbContext

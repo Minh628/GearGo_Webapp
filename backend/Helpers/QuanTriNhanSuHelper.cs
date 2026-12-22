@@ -19,7 +19,7 @@ internal static class QuanTriNhanSuHelper
 
     /// <summary>
     /// Khóa (UPDLOCK, HOLDLOCK) toàn bộ nhóm quản trị viên trong transaction hiện tại để hai yêu cầu
-    /// đồng thời không cùng làm mất hết quản trị viên. Provider khác SQL Server (test) dựa vào transaction.
+    /// đồng thời không cùng làm mất hết quản trị viên. Dựa vào transaction của PostgreSQL/test provider.
     /// </summary>
     public static Task KhoaNhomQuanTriAsync(ApplicationDbContext ctx, CancellationToken ct)
         => Task.CompletedTask;

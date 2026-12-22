@@ -8,7 +8,7 @@ Nền tảng quản lý và cho thuê thiết bị dã ngoại & cắm trại (*
 
 | Thành phần | Công nghệ chính |
 |---|---|
-| **Backend** | ASP.NET Core Web API (`.NET 10`), Entity Framework Core 9, PostgreSQL (`UseNpgsql`, hỗ trợ SQL Server 2022 qua `docker-compose.yml`), JWT Bearer + ASP.NET Core Identity (RBAC động `[RequirePermission]`), `DonThueExpirationJob` (quét hết hạn giữ chỗ 15 phút), Chatbot AI Proxy (`POST /api/chatbot/messages` + `PromptInjectionGuard` + `ChatbotRateLimiter`) |
+| **Backend** | ASP.NET Core Web API (`.NET 10`), Entity Framework Core 9, PostgreSQL (`UseNpgsql`), JWT Bearer + ASP.NET Core Identity (RBAC động `[RequirePermission]`), `DonThueExpirationJob` (quét hết hạn giữ chỗ 15 phút), Chatbot AI Proxy (`POST /api/chatbot/messages` + `PromptInjectionGuard` + `ChatbotRateLimiter`) |
 | **Frontend** | React 19, TypeScript 5.7, Vite 8, Tailwind CSS 4, **React Router v7 (`react-router` Declarative Mode)**, trang Combo (`/combos`), Floating AI Chatbot Widget (`PublicLayout`) |
 | **AI & Automation** | `n8n` self-host + `pgvector/pgvector:pg16` (internal-only) + Google Gemini (cấu hình động `GEMINI_MODEL`, `GEMINI_EMBEDDING_MODEL`) cho Chatbot RAG & Email (`integrations/n8n/`) |
 | **Kiểm thử** | xUnit (`backend/test/GearGo.Tests`), Vitest (`frontend`), Playwright E2E + Security Smoke (`tests/playwright`) |
@@ -20,20 +20,20 @@ Nền tảng quản lý và cho thuê thiết bị dã ngoại & cắm trại (*
 
 - **.NET SDK 10** (`dotnet --version` ≥ 10)
 - **Node.js ≥ 20** (`npm` / `pnpm`)
-- **Docker & Docker Compose** (SQL Server 2022)
+- **Docker & Docker Compose** (PostgreSQL 16)
 - **Python ≥ 3.10** *(tùy chọn, dùng để build/audit tài liệu Chương 7)*
 
 ---
 
 ## 3. Hướng dẫn khởi chạy dự án
 
-### Bước 1: Cơ sở dữ liệu (PostgreSQL mặc định / SQL Server Docker)
-- **PostgreSQL (mặc định đang cấu hình trong `backend/Program.cs`):** cấu hình `ConnectionStrings__Postgres` trong `.env` hoặc `backend/appsettings.json`.
-- **SQL Server 2022 (Docker tùy chọn qua `docker-compose.yml` gốc):**
+### Bước 1: Cơ sở dữ liệu (PostgreSQL)
+- **PostgreSQL (mặc định đang cấu hình trong `backend/Program.cs`):** cấu hình `ConnectionStrings__DefaultConnection` trong `.env` hoặc `backend/appsettings.json`.
+- **PostgreSQL 16 (Docker qua `docker-compose.yml` gốc):**
 ```powershell
 docker compose up -d
 ```
-- Container: `geargo-sql` (SQL Server 2022 Developer) · Host port: **`11433`** → Container port: `1433`
+- Container: `geargo-postgres` (PostgreSQL 16) · Host port: **`5432`** → Container port: `5432`
 - Dừng container: `docker compose down` · Xóa dữ liệu volume: `docker compose down -v`
 
 ### Bước 1b (Tùy chọn): Khởi chạy n8n Email & Chatbot AI RAG (`pgvector:pg16`)

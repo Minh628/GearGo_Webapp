@@ -9,7 +9,7 @@ test.describe.serial("Frontend PH1: Quản lý Tài khoản & Nhân viên (UC1.1
   const regPhone = `09${stamp.slice(-8)}`;
   const staffSuffix = stamp.slice(-5);
 
-  test("UC1.1 - Đăng ký tài khoản mới (kèm kiểm tra mật khẩu không khớp) & lưu SQL Server", async () => {
+  test("UC1.1 - Đăng ký tài khoản mới (kèm kiểm tra mật khẩu không khớp) & lưu PostgreSQL", async () => {
     const page = getPage();
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await pauseForViewer(page, 700);

@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Script kiểm thử tự động toàn diện cho Task W4-T1 của Tuấn Kiệt:
  * - Nhận trả nhiều đợt và kết luận mất (UC12)
  * - Chạy: node backend/test/week4/test_w4_tuankiet.mjs
@@ -97,11 +97,13 @@ async function runTests() {
   console.log(`${colors.bold}${colors.cyan}=== BẮT ĐẦU KIỂM THỬ WEEK 4 - TUẤN KIỆT (W4-T1: NHẬN TRẢ NHIỀU ĐỢT & KẾT LUẬN MẤT) ===${colors.reset}\n`);
 
   const sqlReset = 'DELETE FROM CHI_TIET_NHAN_TRA WHERE ma_phieu_nhan_tra > 1; DELETE FROM PHIEU_NHAN_TRA WHERE ma_phieu_nhan_tra > 1; UPDATE PHIEU_NHAN_TRA SET trang_thai = \'Nhap\', thoi_diem_chot = NULL WHERE ma_phieu_nhan_tra = 1; UPDATE CHI_TIET_NHAN_TRA SET ket_luan = \'CanVeSinh\', trang_thai_xu_ly = \'ChoXuLy\' WHERE ma_chi_tiet_nhan_tra = 1; UPDATE DON_THUE SET trang_thai = \'DangThue\' WHERE ma_don_thue = 1;';
+  const pgUser = process.env.POSTGRES_USER || 'geargo';
+  const pgDb = process.env.POSTGRES_DB || 'GearGoDb';
   try {
-    execSync(`sqlcmd -S localhost -U sa -P "GearGo@123" -C -d GearGoDb -Q "${sqlReset}"`, { stdio: 'ignore' });
+    execSync(`psql -U "${pgUser}" -d "${pgDb}" -c "${sqlReset}"`, { stdio: 'ignore' });
   } catch {
     try {
-      execSync(`docker exec -i geargo-sql /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P "GearGo@123" -C -d GearGoDb -Q "${sqlReset}"`, { stdio: 'ignore' });
+      execSync(`docker exec -i geargo-postgres psql -U "${pgUser}" -d "${pgDb}" -c "${sqlReset}"`, { stdio: 'ignore' });
     } catch {}
   }
 

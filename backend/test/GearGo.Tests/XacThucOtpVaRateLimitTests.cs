@@ -27,7 +27,7 @@ public class TestApplicationDbContext : ApplicationDbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
-        // Chuẩn hóa các kiểu cột SQL Server (nvarchar(max)) tương thích với SQLite in-memory
+        // Chuẩn hóa các kiểu cột không tương thích (nvarchar(max)) cho SQLite in-memory
         foreach (var entity in modelBuilder.Model.GetEntityTypes())
         {
             foreach (var property in entity.GetProperties())

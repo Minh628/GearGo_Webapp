@@ -1,17 +1,20 @@
 services:
-  sqlserver:
-    image: mcr.microsoft.com/mssql/server:2022-latest
-    container_name: geargo-sql
+  postgres:
+    image: postgres:16
+    container_name: geargo-postgres
     environment:
-      - ACCEPT_EULA=Y
-      - SA_PASSWORD=GearGo@123
-      - MSSQL_PID=Developer
+      - POSTGRES_DB=${POSTGRES_DB:-GearGoDb}
+      - POSTGRES_USER=${POSTGRES_USER:-geargo}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-GearGo@123}
     ports:
-      # Map host:container. Dùng 11433 phía host để tránh đụng SQL Server khác
-      # đang nghe 1433 trên máy (local install hoặc container khác).
-      - "11433:1433"
+      - "5432:5432"
     volumes:
-      - geargo_db_data:/var/opt/mssql
+      - geargo_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-geargo} -d $${POSTGRES_DB:-GearGoDb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
     restart: unless-stopped
 
 volumes:

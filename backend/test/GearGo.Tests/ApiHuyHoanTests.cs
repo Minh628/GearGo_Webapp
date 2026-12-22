@@ -1,4 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
@@ -22,7 +22,7 @@ namespace GearGo.Tests;
 
 /// <summary>
 /// Kiểm thử qua HTTP: route, policy JWT, ExceptionHandlingMiddleware ({maLoi, thongDiep, chiTiet}) và mã trạng thái.
-/// Database là SQLite in-memory thay cho SQL Server; job nền bị tắt để không chạy song song với test.
+/// Database là SQLite in-memory thay cho PostgreSQL; job nền bị tắt để không chạy song song với test.
 /// </summary>
 public class ApiHuyHoanTests : IDisposable
 {

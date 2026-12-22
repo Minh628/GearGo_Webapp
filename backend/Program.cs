@@ -41,7 +41,7 @@ builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles;
-        // Chuẩn hóa DateTime Kind=Unspecified từ SQL Server thành UTC để client JS không bị lệch 7 tiếng
+        // Chuẩn hóa DateTime Kind=Unspecified từ PostgreSQL thành UTC để client JS không bị lệch 7 tiếng
         options.JsonSerializerOptions.Converters.Add(new UtcDateTimeJsonConverter());
         options.JsonSerializerOptions.Converters.Add(new UtcNullableDateTimeJsonConverter());
         // RC-1 / Batch 1 foundation: serialize mọi C# enum ra chuỗi để Frontend mapper không bị lệch
@@ -72,7 +72,7 @@ builder.Services.AddSwaggerGen(options =>
 });
 
 // ── 2. Database Context ───────────────────────────────────────────────────────
-// Cấu hình kết nối SQL Server thông qua Entity Framework Core
+// Cấu hình kết nối PostgreSQL thông qua Entity Framework Core
 builder.Services.AddDbContext<ApplicationDbContext>(opt =>
     opt.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
@@ -433,7 +433,7 @@ app.Run();
 public partial class Program { }
 
 /// <summary>
-/// Chuẩn hóa DateTime Kind=Unspecified (đọc từ SQL Server) sang UTC khi serialize JSON
+/// Chuẩn hóa DateTime Kind=Unspecified (đọc từ PostgreSQL) sang UTC khi serialize JSON
 /// để trình duyệt khách hàng không hiểu nhầm là giờ địa phương.
 /// </summary>
 file sealed class UtcDateTimeJsonConverter : System.Text.Json.Serialization.JsonConverter<DateTime>
