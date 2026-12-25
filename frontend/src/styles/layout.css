@@ -19,9 +19,9 @@
 }
 
 .site-footer {
-  background: var(--bg-stone);
-  color: var(--ink-primary);
-  border-top: 1px solid var(--line-hair);
+  background: var(--camp-pine-dark);
+  color: var(--bg-paper);
+  border-top: 4px solid var(--camp-sun);
   margin-top: auto;
 }
 
@@ -38,13 +38,15 @@
   border: 0;
   padding: 0;
   background: transparent;
-  color: var(--ink-secondary);
+  color: rgba(251, 248, 241, 0.78);
   cursor: pointer;
   text-align: left;
+  transition: color 160ms ease, transform 160ms ease;
 }
 
 .site-footer button:hover {
-  color: var(--ink-primary);
+  color: var(--camp-sun);
+  transform: translateX(3px);
 }
 
 /* Hero editorial trên trang chủ — 2 cột bất đối xứng phía trên, ảnh tràn ngang phía dưới */

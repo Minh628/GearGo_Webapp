@@ -1,4 +1,4 @@
-/* GearGo Floating Chatbot Widget — Snow Peak Editorial (Desktop 380x560 | Mobile <=480px full-screen) */
+/* GearGo Floating Chatbot Widget — Retro Camp Pop (Desktop 380x560 | Mobile <=480px full-screen) */
 
 .cw-root {
   position: fixed;
@@ -10,37 +10,44 @@
 
 .cw-launcher {
   position: relative;
-  width: 52px;
-  height: 52px;
-  border-radius: var(--radius-control);
-  border: 1px solid var(--bg-ink);
-  background: var(--bg-ink);
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  border: 2px solid #9E3B00;
+  background: var(--camp-flame);
   color: var(--ink-inverse);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 150ms ease;
+  box-shadow: var(--shadow-pop-flame);
+  transition: transform 200ms var(--ease-bounce), background-color 160ms ease;
 }
 .cw-launcher:hover {
-  background: var(--bg-ink-hover);
+  background: var(--camp-flame-hover);
+  transform: translateY(-3px) scale(1.04);
 }
-.cw-launcher-open { background: var(--bg-ink); }
+.cw-launcher-open {
+  background: var(--camp-pine);
+  border-color: var(--camp-pine-dark);
+  box-shadow: 0 3px 0 var(--camp-pine-dark);
+}
 .cw-launcher-badge {
   position: absolute;
   top: 6px;
   right: 6px;
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background-color: var(--accent-cobalt);
-  border: 1.5px solid var(--ink-inverse);
+  background-color: var(--camp-sun);
+  border: 2px solid #FFFFFF;
+  animation: rcPulseDot 2.1s infinite;
 }
 
 .cw-panel {
   position: fixed;
   right: 24px;
-  bottom: 86px;
+  bottom: 92px;
   width: 380px;
   height: 560px;
   max-width: calc(100vw - 32px);
@@ -48,11 +55,12 @@
   display: flex;
   flex-direction: column;
   background: var(--bg-paper);
-  border: 1px solid var(--line-ink);
-  border-radius: var(--radius-panel);
+  border: 2px solid var(--camp-pine);
+  border-radius: 18px;
+  box-shadow: var(--shadow-soft-lg);
   overflow: hidden;
   z-index: 46;
-  animation: cwSlideUp 160ms var(--ease-calm);
+  animation: modalEnter 260ms var(--ease-bounce);
 }
 @keyframes cwSlideUp {
   from { opacity: 0; transform: translateY(6px); }

@@ -79,13 +79,13 @@ export default function DashboardTopbar({
 
   return (
     <>
-      <header className="bg-[var(--bg-paper)] border-b border-[var(--line-hair)] px-3 sm:px-6 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30 max-w-full">
+      <header className="bg-[rgba(251,248,241,0.95)] backdrop-blur-md border-b-2 border-[var(--line-hair)] px-3 sm:px-6 h-[64px] sm:h-[68px] flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-30 max-w-full">
         {/* Title & Breadcrumb — ẩn phụ đề trên < sm để tiêu đề tab đọc trọn vẹn trên 375px */}
         <div className="min-w-0 flex-1">
-          <div className="hidden sm:block text-[11.5px] font-normal text-[var(--ink-muted)] truncate">
+          <div className="hidden sm:block text-[11.5px] font-semibold text-[var(--camp-flame)] truncate">
             {subtitle}
           </div>
-          <h2 className="font-[family-name:var(--font-display)] font-medium text-[15px] sm:text-[19px] text-[var(--ink-primary)] leading-tight truncate">
+          <h2 className="font-[family-name:var(--font-display)] font-extrabold text-[15px] sm:text-[20px] text-[var(--camp-pine-dark)] leading-tight truncate">
             {title}
           </h2>
         </div>

@@ -93,20 +93,25 @@ export default function PublicHeader({
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[rgba(255,255,255,0.96)] backdrop-blur-md border-b border-[var(--line-hair)]">
-      {/* Header Snow Peak Editorial: giấy trắng đường kẻ mảnh, giữ gọn trong khung 375px */}
+    <header className="sticky top-0 z-40 bg-[rgba(251,248,241,0.94)] backdrop-blur-md border-b-2 border-[var(--line-hair)]">
+      {/* Header Retro Camp Pop: kem ấm, logo 3 chấm màu biểu trưng, link active gạch cam lửa */}
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 h-[68px] flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Brand Wordmark + Desktop Nav */}
         <div className="flex items-center gap-6 lg:gap-9 min-w-0">
           <Link
             to="/"
-            className="inline-flex items-baseline gap-2.5 p-0 text-left select-none min-w-0 no-underline"
+            className="inline-flex items-center gap-2.5 p-0 text-left select-none min-w-0 no-underline group"
             aria-label="Về trang chủ GearGo"
           >
-            <span className="font-[family-name:var(--font-display)] text-[var(--ink-primary)] text-[22px] font-medium leading-none tracking-[-0.02em] whitespace-nowrap">
+            <span className="inline-flex items-center gap-1 shrink-0 transition-transform duration-200 group-hover:scale-110" aria-hidden="true">
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--camp-flame)]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--camp-sun)]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--camp-pine)]" />
+            </span>
+            <span className="font-[family-name:var(--font-display)] text-[var(--camp-pine-dark)] text-[22px] font-extrabold leading-none tracking-[-0.03em] whitespace-nowrap">
               GearGo
             </span>
-            <span className="hidden sm:inline-block text-xs text-[var(--ink-muted)] border-l border-[var(--line-hair)] pl-2.5 whitespace-nowrap">
+            <span className="hidden sm:inline-block text-xs font-medium text-[var(--ink-secondary)] border-l border-[var(--line-strong)] pl-2.5 whitespace-nowrap">
               Thuê đồ dã ngoại
             </span>
           </Link>
@@ -119,10 +124,10 @@ export default function PublicHeader({
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `py-1.5 text-[14px] border-b-[1.5px] transition-colors no-underline whitespace-nowrap ${
+                  `py-1.5 text-[14px] border-b-[2.5px] transition-colors no-underline whitespace-nowrap ${
                     isActive
-                      ? "text-[var(--ink-primary)] font-medium border-[var(--ink-primary)]"
-                      : "text-[var(--ink-secondary)] border-transparent hover:text-[var(--ink-primary)]"
+                      ? "text-[var(--camp-pine-dark)] font-bold border-[var(--camp-flame)]"
+                      : "text-[var(--ink-secondary)] font-medium border-transparent hover:text-[var(--camp-flame)]"
                   }`
                 }
               >

@@ -1,27 +1,29 @@
 /* ==========================================================================
-   GearGo Surfaces — Snow Peak Editorial
-   Khung phẳng đường kẻ hairline kiến trúc, loại bỏ bóng mờ & bo góc đại trà.
+   GearGo Surfaces — Retro Camp Pop
+   Thẻ bo tròn mềm, bóng ấm nhẹ, KPI có viền màu nhấn trên đầu và badge pill rực.
    ========================================================================== */
 
 /* ─── Thẻ Card & Khối giao diện ─────────────────────────────────────────── */
 .card-panel {
-  background: var(--bg-paper);
-  border: 1px solid var(--line-hair);
+  background: #FFFFFF;
+  border: 1.5px solid var(--line-hair);
   border-radius: var(--radius-panel);
   padding: 20px;
+  box-shadow: var(--shadow-card);
 }
 
 .card-panel-muted {
   background: var(--bg-stone);
-  border: 1px solid var(--line-hair);
+  border: 1.5px solid var(--line-hair);
   border-radius: var(--radius-panel);
   padding: 20px;
 }
 
-/* Thẻ chỉ số KPI theo kiểu phiếu sổ kho, số liệu IBM Plex Mono tabular-nums */
+/* Thẻ chỉ số KPI color-block retro, số liệu IBM Plex Mono tabular-nums */
 .kpi-card {
-  background: var(--bg-paper);
-  border: 1px solid var(--line-hair);
+  background: #FFFFFF;
+  border: 1.5px solid var(--line-hair);
+  border-top: 4px solid var(--camp-pine);
   border-radius: var(--radius-panel);
   padding: 18px 20px;
   display: flex;
@@ -29,19 +31,30 @@
   gap: 6px;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 220ms var(--ease-bounce), box-shadow 200ms ease;
 }
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-pop);
+}
+
+.kpi-card:nth-child(4n + 2) { border-top-color: var(--camp-flame); }
+.kpi-card:nth-child(4n + 3) { border-top-color: var(--camp-sun); }
+.kpi-card:nth-child(4n + 4) { border-top-color: var(--camp-river); }
 
 .kpi-card .kpi-label {
   font-size: 0.78rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-secondary);
 }
 
 .kpi-card .kpi-value {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 1.5rem;
-  font-weight: 600;
+  font-size: 1.55rem;
+  font-weight: 700;
   color: var(--ink-primary);
   line-height: 1.18;
 }
@@ -56,35 +69,35 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 3px 8px;
+  padding: 4px 10px;
   border-radius: var(--radius-tag);
   font-size: 0.74rem;
-  font-weight: 500;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 .badge-success {
   background: var(--status-ok-bg);
   color: var(--status-ok);
-  border: 1px solid #CEE3D7;
+  border: 1px solid #9AD9B0;
 }
 
 .badge-warning {
   background: var(--status-warn-bg);
   color: var(--status-warn);
-  border: 1px solid #EBD7BA;
+  border: 1px solid #F6CF86;
 }
 
 .badge-danger {
   background: var(--status-out-bg);
   color: var(--status-out);
-  border: 1px solid #EBCACA;
+  border: 1px solid #F5B2B2;
 }
 
 .badge-info {
-  background: var(--accent-cobalt-soft);
-  color: var(--accent-cobalt);
-  border: 1px solid #C2D4E3;
+  background: var(--camp-river-soft);
+  color: var(--camp-river);
+  border: 1px solid #A8CEE6;
 }
 
 .badge-neutral {
@@ -98,7 +111,9 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(17, 17, 17, 0.48);
+  background: rgba(20, 59, 33, 0.52);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -107,13 +122,14 @@
 .modal-container {
   width: min(100%, 720px);
   max-height: 90vh;
-  background: var(--bg-paper);
-  border-radius: var(--radius-panel);
-  border: 1px solid var(--line-ink);
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 2px solid var(--camp-pine);
+  box-shadow: var(--shadow-soft-lg);
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  animation: modalEnter 180ms var(--ease-calm);
+  animation: modalEnter 260ms var(--ease-bounce);
 }
 
 .modal-header {

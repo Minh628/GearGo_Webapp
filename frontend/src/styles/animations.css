@@ -1,47 +1,68 @@
 /* ==========================================================================
-   GearGo Visual Effects & Calm Motion — Snow Peak Editorial
-   Cắt bỏ hoàn toàn chấm phát sáng (glow), nâng card giả và bóng mờ đồng loạt.
+   GearGo Animations & Tactile Motion — Retro Camp Pop
+   Animation CSS thuần (0 thư viện nặng), sinh động nhưng mượt mà,
+   luôn tôn trọng @media (prefers-reduced-motion: reduce).
    ========================================================================== */
 
+/* 1. Thẻ nổi đàn hồi khi di chuột */
 .card-hover-lift {
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: transform 240ms var(--ease-bounce), border-color 180ms ease, box-shadow 220ms var(--ease-calm);
 }
 
 .card-hover-lift:hover {
-  border-color: var(--line-strong) !important;
+  transform: translateY(-4px);
+  border-color: var(--camp-pine) !important;
+  box-shadow: var(--shadow-pop);
 }
 
+/* 2. Bề mặt kính ấm dùng cho Header / Sticky bar */
 .glass-panel {
-  background: rgba(255, 255, 255, 0.96);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(251, 248, 241, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .glass-dark {
-  background: rgba(17, 17, 17, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(20, 59, 33, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
-/* Giữ class cho tương thích ngược nhưng dùng chỉ dấu phẳng tiết chế, không phát sáng */
+/* 3. Badge nhấp nháy tinh tế biểu thị trạng thái sẵn sàng / mở cửa */
 .glow-badge {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-}
-.glow-badge::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--status-ok);
+  gap: 7px;
 }
 
-@keyframes modalEnter {
+.glow-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22C55E;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
+  animation: rcPulseDot 2.1s infinite;
+}
+
+@keyframes rcPulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
+  }
+}
+
+/* 4. Vào cảnh Hero & Stagger */
+@keyframes rcFadeUp {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(20px);
   }
   to {
     opacity: 1;
@@ -49,9 +70,153 @@
   }
 }
 
+@keyframes rcScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes rcFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(1deg);
+  }
+}
+
+@keyframes rcShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* 5. Băng chữ chạy ngang Retro Camp (Marquee) */
+@keyframes rcMarquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.rc-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: var(--camp-sun);
+  color: var(--ink-primary);
+  border-top: 2px solid var(--camp-pine);
+  border-bottom: 2px solid var(--camp-pine);
+  padding: 11px 0;
+  user-select: none;
+}
+
+.rc-marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 0;
+  animation: rcMarquee 26s linear infinite;
+}
+
+.rc-marquee:hover .rc-marquee-track {
+  animation-play-state: paused;
+}
+
+.rc-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding-right: 36px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.rc-marquee-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--camp-flame);
+  flex-shrink: 0;
+}
+
+/* 6. Stagger entrance cho Hero & Auth */
+.rc-anim-up {
+  animation: rcFadeUp 620ms var(--ease-calm) both;
+}
+
+.rc-anim-scale {
+  animation: rcScaleIn 700ms var(--ease-calm) both;
+}
+
+.rc-delay-1 { animation-delay: 80ms; }
+.rc-delay-2 { animation-delay: 160ms; }
+.rc-delay-3 { animation-delay: 240ms; }
+.rc-delay-4 { animation-delay: 320ms; }
+
+.rc-float {
+  animation: rcFloat 4.2s ease-in-out infinite;
+}
+
+/* 7. Scroll reveal (gắn qua hook useScrollReveal) */
+.rc-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 560ms var(--ease-calm), transform 560ms var(--ease-calm);
+}
+
+.rc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 8. Chuyển nội dung tab Staff/Admin mượt */
+.rc-tab-enter {
+  animation: rcFadeUp 300ms var(--ease-calm) both;
+}
+
+/* 9. Nút bấm có độ đàn hồi vui tay */
+@media (hover: hover) {
+  .btn:not(:disabled):active,
+  .lp-hero-btn-primary:active,
+  .lp-hero-btn-secondary:active,
+  .cp-btn-checkout:active,
+  .so-btn-primary:active,
+  .adm-btn-primary:active {
+    transform: translateY(2px) scale(0.985);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
+  }
+  .rc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
   *, *::before, *::after {
     transition-duration: 0.01ms !important;

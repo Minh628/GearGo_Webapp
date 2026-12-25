@@ -1,30 +1,28 @@
-# GearGo Design System — Snow Peak Editorial (DESIGN.md)
+# GearGo Design System — Retro Camp Pop (DESIGN.md)
 
-Hệ thống thiết kế chuẩn hóa cho nền tảng thuê thiết bị cắm trại & dã ngoại GearGo theo hướng **Snow Peak Editorial** (Japanese Outdoor Craft × Architectural Spec-Sheet), triển khai đồng bộ toàn bộ 71 màn hình (Khách hàng, Chatbot, Auth 2 cột, Staff Ops và Admin Dashboard).
+Hệ thống thiết kế chuẩn hóa cho nền tảng thuê thiết bị cắm trại & dã ngoại GearGo theo hướng **Retro Camp Pop** (lấy cảm hứng từ `Topo Designs` × `CHUMS`: vui tươi, color-block thập niên 70–80, chuyển động đàn hồi CSS thuần), triển khai đồng bộ toàn bộ Auth, Khách hàng, Chatbot, Staff Ops và Admin Dashboard.
 
 ## 1. Brand Identity & Atmosphere
-- **Phong cách chủ đạo:** Snow Peak Editorial — bề mặt giấy trắng tinh gọn, đường kẻ hairline `1px`, độ tương phản mực đen rõ ràng và xanh Cobalt tiết chế, tôn tối đa ảnh thực địa và thông số kỹ thuật thiết bị.
-- **Anti-AI-Slop Rules:**
-  - Loại bỏ hoàn toàn nền kem vàng, xanh rêu trang trí, màu cam đại trà, bóng mờ đồng loạt, chấm phát sáng, biểu tượng `sparkles` và mũi tên `→` trang trí.
-  - Dùng đường bo kiến trúc `2px` (`--radius-panel`, `--radius-control`, `--radius-tag`) và ranh giới `1px solid var(--line-hair)` thay cho card bo tròn mềm lặp lại.
-  - Ánh xạ tập trung vào bảng token trong `frontend/src/styles/tokens.css` kết hợp tầng chuẩn hóa bề mặt `frontend/src/styles/editorial-overrides.css` để bảo toàn Zero-Behavior-Change cho toàn bộ selector kiểm thử.
+- **Phong cách chủ đạo:** Retro Camp Pop — nền kem ấm `#FBF8F1`, xanh thông `#1E5631`, cam lửa trại `#E85D04`, vàng mù tạt `#F4B400`, xanh sông `#1B4F72`.
+- **Hình khối & Chiều sâu:** Bo góc mềm (`--radius-panel: 14px`, `--radius-control: 10px`, `--radius-tag: 999px`), đổ bóng cứng/mềm pha tông xanh thông/cam lửa.
+- **Tập trung tầng CSS:** `tokens.css` + `animations.css` + `editorial-overrides.css` + `retro-sections.css` để giữ Zero-Behavior-Change cho toàn bộ selector kiểm thử.
 
 ## 2. Typography
-- **Display / Heading (`--font-display`):** `Lora`, Georgia, serif (`font-weight: 500`, `letter-spacing: -0.018em` — sắc thái biên tập tinh tế, hỗ trợ dấu tiếng Việt rõ nét).
-- **Body / Interface (`--font-body`):** `Be Vietnam Pro`, sans-serif (tối ưu đọc dài và bảng dữ liệu vận hành tiếng Việt ở mọi cỡ chữ).
-- **Mono / Price & Equipment Code (`--font-mono`):** `IBM Plex Mono`, monospace kèm lớp `.font-mono-num` (`font-variant-numeric: tabular-nums`) cho giá thuê, tiền cọc, số lượng tồn kho và mã thiết bị.
+- **Display / Heading (`--font-display`):** `Bricolage Grotesque` (weight 600–800, subset `vietnamese` chính thức trên Google Fonts).
+- **Body / Interface (`--font-body`):** `Be Vietnam Pro`, sans-serif.
+- **Mono / Price & Equipment Code (`--font-mono`):** `IBM Plex Mono`, monospace kèm `.font-mono-num` (`tabular-nums`).
 
 ## 3. Color Tokens (WCAG 2.2 AA ≥ 4.5:1)
-- **Paper / Surface (`--bg-paper`, `--color-cream`, `--color-surface`):** `#FFFFFF`
-- **Limestone Muted (`--bg-stone`, `--color-parchment`):** `#F6F6F3` (`--bg-stone-deep`: `#ECECE6`)
-- **Hairline Border (`--line-hair`, `--color-bone`):** `#E4E4DE` (`--line-strong`: `#C8C8C0`)
-- **Primary Ink (`--ink-primary`, `--color-charcoal`):** `#141414` (`--bg-ink` / `--color-forest`: `#111111`, hover `#292927`)
-- **Secondary / Muted Ink (`--ink-secondary` / `--ink-muted`):** `#575753` / `#6C6C67`
-- **Accent / Alpine Cobalt (`--accent-cobalt`, `--color-amber`, `--color-info`):** `#1D4E78` (hover `#143959`, soft `#EEF4F9`)
-- **Semantic Status:** Success `#1D5C3F` (bg `#EFF7F2`), Warning `#8A5308` (bg `#FBF5EB`), Danger `#9B2C2C` (bg `#FCF1F1`).
+- **Canvas (`--bg-paper`):** `#FBF8F1` · **Surface:** `#FFFFFF` · **Stone (`--bg-stone`):** `#F3EFE4`
+- **Primary Ink (`--ink-primary`):** `#20241E` · **Secondary:** `#4E584B` · **Muted:** `#656E61`
+- **Camp Pine (`--camp-pine` / `--bg-ink`):** `#1E5631` (`--camp-pine-dark`: `#143B21`)
+- **Camp Flame (`--camp-flame`):** `#E85D04` (hover `#C44D00`)
+- **Camp Sun (`--camp-sun`):** `#F4B400` (hover `#DDA200`)
+- **Camp River (`--camp-river`):** `#1B4F72` · **Camp Teal:** `#0F766E`
+- **Semantic Status:** OK `#1E6B3E` · Warn `#B45309` · Danger `#B91C1C`
 
-## 4. Layout & Signature Moments
-1. **Auth 2 cột kiến trúc (`AuthLayout.tsx`):** Tự tách biệt cổng Khách hàng (ảnh thực địa rừng thông) và cổng Nhân viên `/staff/*` (bảng vận hành mực đen `#111111`).
-2. **Floating Date & Availability Dock:** Thanh chọn lịch thuê đồng bộ ngày nhận/trả, block 24h và tồn kho khả dụng thật (Hero, `/products` và thanh tóm tắt dính đáy mobile).
-3. **Combo / Kit Builder trực quan:** Hiển thị quy mô nhóm & tải cốp (`packScale`), trạng thái sẵn kho hạng mục mẫu và bảng tổng hợp thuê/cọc dạng spec-sheet `tabular-nums`.
-4. **Staff Ops & Admin Hairline Workspace:** Thẻ KPI giấy trắng hairline `1px`, bảng dữ liệu sắc nét và Desktop/Mobile sidebar Portal tách biệt không nhân đôi ở `375px`.
+## 4. Signature Moments & Motion
+1. **Hero vào cảnh stagger + Marquee Retro Camp:** Dải chữ chạy ngang vàng nắng ngay dưới thanh đặt lịch.
+2. **Auth 2 cột color-block:** Cổng Khách xanh thông + ảnh bo góc viền vàng; cổng Nhân viên xanh sông đậm.
+3. **Sidebar Staff & Admin nổi bật:** Nền xanh thông đậm, viền vàng, tab đang chọn vàng mù tạt.
+4. **Animation CSS thuần (tôn trọng `prefers-reduced-motion`):** Hover nảy đàn hồi (`cubic-bezier(0.34, 1.56, 0.64, 1)`), pulse badge mở cửa, modal scale-in và scroll-reveal qua `IntersectionObserver`.

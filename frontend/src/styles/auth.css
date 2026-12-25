@@ -27,38 +27,44 @@
 }
 
 .auth-portal-tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
   font-size: 12px;
-  font-weight: 500;
-  color: var(--accent-cobalt);
-  background: var(--accent-cobalt-soft);
-  border: 1px solid #C2D4E3;
-  padding: 2px 9px;
+  font-weight: 700;
+  color: var(--camp-pine-dark);
+  background: var(--camp-sun);
+  border: 1.5px solid var(--camp-pine);
+  padding: 4px 12px;
   border-radius: var(--radius-tag);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 0 rgba(30, 86, 49, 0.25);
 }
 
 .auth-title {
   font-family: var(--font-display);
-  font-size: clamp(26px, 3vw, 32px);
-  font-weight: 400;
+  font-size: clamp(28px, 3.2vw, 34px);
+  font-weight: 800;
   color: var(--ink-primary);
   margin: 0 0 8px;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
 }
 
 .auth-subtitle {
   color: var(--ink-secondary);
-  font-size: 14px;
+  font-size: 14.5px;
   line-height: 1.55;
   margin: 0;
 }
 
 .auth-card {
-  background: var(--bg-paper);
-  border-top: 1px solid var(--line-hair);
-  padding: 24px 0 0;
+  background: #FFFFFF;
+  border: 2px solid var(--camp-pine);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow-pop);
 }
 
 .auth-form {
