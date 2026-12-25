@@ -193,10 +193,11 @@ public class GioThueBoDoTests
         var seed = await TestHelpers.SeedCoBanAsync(db);
         var gioSvc = TaoGioThueService(db);
 
-        var lichA_Nhan = new DateTime(2026, 12, 24, 8, 0, 0, DateTimeKind.Utc);
-        var lichA_Tra = new DateTime(2026, 12, 26, 8, 0, 0, DateTimeKind.Utc);
-        var lichB_Nhan = new DateTime(2026, 12, 28, 8, 0, 0, DateTimeKind.Utc);
-        var lichB_Tra = new DateTime(2026, 12, 30, 8, 0, 0, DateTimeKind.Utc);
+        var baseDate = DateTime.UtcNow.Date;
+        var lichA_Nhan = baseDate.AddDays(2).AddHours(8);
+        var lichA_Tra = baseDate.AddDays(4).AddHours(8);
+        var lichB_Nhan = baseDate.AddDays(6).AddHours(8);
+        var lichB_Tra = baseDate.AddDays(8).AddHours(8);
 
         await gioSvc.ThemBoDoAsync(seed.KhachTk.MaTaiKhoan, new ThemBoDoRequest
         {

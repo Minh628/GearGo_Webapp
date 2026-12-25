@@ -8,4 +8,8 @@ public interface IChatbotProxyService
         ChatMessageRequest req,
         string actorKey,
         CancellationToken ct = default);
+
+    Task<ChatbotReingestResponse> KichHoatReingestAsync(
+        string reason,
+        CancellationToken ct = default);
 }

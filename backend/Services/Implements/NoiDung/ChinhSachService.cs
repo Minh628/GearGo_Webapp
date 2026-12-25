@@ -16,11 +16,16 @@ public class ChinhSachService : IChinhSachService
 {
     private readonly ApplicationDbContext _context;
     private readonly ILogger<ChinhSachService> _logger;
+    private readonly IChatbotProxyService? _chatbotProxy;
 
-    public ChinhSachService(ApplicationDbContext context, ILogger<ChinhSachService> logger)
+    public ChinhSachService(
+        ApplicationDbContext context,
+        ILogger<ChinhSachService> logger,
+        IChatbotProxyService? chatbotProxy = null)
     {
         _context = context;
         _logger = logger;
+        _chatbotProxy = chatbotProxy;
     }
 
     public async Task<Result<PagedResult<ChinhSachResponse>>> LayDanhSachAsync(int trang = 1, int kichThuoc = 20, CancellationToken ct = default)
@@ -110,7 +115,7 @@ public class ChinhSachService : IChinhSachService
             return Result<ChinhSachResponse>.Loi(DomainConstants.Errors.Forbidden, "Quản trị viên chưa có hồ sơ nhân viên để làm người tạo chính sách.");
 
         var json = ChinhSachValidator.VietJson(request.NoiDung);
-        return await TransactionExecutionWrapper.ExecuteInTransactionAsync(_context, async () =>
+        var result = await TransactionExecutionWrapper.ExecuteInTransactionAsync(_context, async () =>
         {
             var maxPhienBan = await _context.ChinhSachs.OrderByDescending(c => c.PhienBan).Select(c => (int?)c.PhienBan).FirstOrDefaultAsync(ct) ?? 0;
             var cs = new ChinhSach
@@ -134,6 +139,31 @@ public class ChinhSachService : IChinhSachService
             var hieuLuc = request.ThoiDiemApDung <= now ? HieuLucChinhSach.HienHanh : HieuLucChinhSach.TuongLai;
             return Result<ChinhSachResponse>.Ok(MapResponse(cs, hieuLuc));
         }, _logger, IsolationLevel.Serializable);
+
+        // Kích hoạt đồng bộ RAG Chính sách hoàn toàn SAU KHI transaction đã commit (0 giữ DB tx khi gọi mạng)
+        if (result.ThanhCong && _chatbotProxy != null)
+        {
+            _ = TriggerReingestSauCommitAsync(result.DuLieu?.PhienBan ?? 0);
+        }
+
+        return result;
+    }
+
+    private async Task TriggerReingestSauCommitAsync(int phienBan)
+    {
+        try
+        {
+            using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(3));
+            var res = await _chatbotProxy!.KichHoatReingestAsync($"chinh_sach_v{phienBan}", cts.Token);
+            if (!res.Ok && res.ErrorCode != "CHAT_REINGEST_NOT_CONFIGURED")
+            {
+                _logger.LogWarning("Auto re-ingest sau khi tạo chính sách v{Version} không thành công: {Message}", phienBan, res.Message);
+            }
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Lỗi không mong muốn khi auto re-ingest sau khi tạo chính sách v{Version}", phienBan);
+        }
     }
 
     public async Task<Result<ChinhSachCuaDonResponse>> LayChinhSachCuaDonAsync(long maDonThue, long actor, CancellationToken ct = default)

@@ -61,6 +61,14 @@ export function setAuthToken(token: string | null): void {
   }
 }
 
+export const DEFAULT_TIMEOUT_MS = 15_000;
+export const DEFAULT_BLOB_TIMEOUT_MS = 30_000;
+
+export interface ApiRequestOptions {
+  timeoutMs?: number;
+  signal?: AbortSignal;
+}
+
 export class ApiError extends Error {
   status: number;
   code?: string;
@@ -75,7 +83,52 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<{ data: T; status: number }> {
+/**
+ * Bọc fetch bằng AbortController để tránh treo vô hạn khi mạng/n8n chậm;
+ * đồng thời giữ nguyên tín hiệu hủy từ caller nếu có truyền options.signal.
+ */
+async function fetchWithTimeout(
+  url: string,
+  init: RequestInit,
+  timeoutMs: number,
+  externalSignal?: AbortSignal
+): Promise<Response> {
+  const controller = new AbortController();
+  let timedOut = false;
+
+  const onExternalAbort = () => controller.abort(externalSignal?.reason);
+  if (externalSignal) {
+    if (externalSignal.aborted) {
+      controller.abort(externalSignal.reason);
+    } else {
+      externalSignal.addEventListener("abort", onExternalAbort, { once: true });
+    }
+  }
+
+  const effectiveTimeout = Math.max(1, timeoutMs);
+  const timer = setTimeout(() => {
+    timedOut = true;
+    controller.abort();
+  }, effectiveTimeout);
+
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } catch (err) {
+    if (timedOut) {
+      throw new ApiError("Yêu cầu quá thời gian chờ. Vui lòng thử lại.", 408, "REQUEST_TIMEOUT");
+    }
+    throw err;
+  } finally {
+    clearTimeout(timer);
+    externalSignal?.removeEventListener("abort", onExternalAbort);
+  }
+}
+
+async function request<T>(
+  path: string,
+  init: RequestInit = {},
+  options?: ApiRequestOptions
+): Promise<{ data: T; status: number }> {
   const token = getAuthToken();
   const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;
   const headers: Record<string, string> = {
@@ -84,11 +137,16 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<{ data:
     ...(init.headers as Record<string, string> | undefined),
   };
 
-  const response = await fetch(`${API_BASE}${path}`, {
-    ...init,
-    headers,
-    credentials: "include",
-  });
+  const response = await fetchWithTimeout(
+    `${API_BASE}${path}`,
+    {
+      ...init,
+      headers,
+      credentials: "include",
+    },
+    options?.timeoutMs ?? DEFAULT_TIMEOUT_MS,
+    options?.signal ?? init.signal ?? undefined
+  );
 
   if (response.status === 204) {
     return { data: undefined as T, status: 204 };
@@ -139,13 +197,21 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<{ data:
 /**
  * Tải tệp nhị phân (CSV/PDF) kèm JWT Bearer token và tự tách tên tệp từ Content-Disposition.
  */
-async function requestBlob(path: string): Promise<{ blob: Blob; fileName: string }> {
+async function requestBlob(
+  path: string,
+  options?: ApiRequestOptions
+): Promise<{ blob: Blob; fileName: string }> {
   const token = getAuthToken();
-  const response = await fetch(`${API_BASE}${path}`, {
-    method: "GET",
-    headers: token ? { Authorization: `Bearer ${token}` } : {},
-    credentials: "include",
-  });
+  const response = await fetchWithTimeout(
+    `${API_BASE}${path}`,
+    {
+      method: "GET",
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      credentials: "include",
+    },
+    options?.timeoutMs ?? DEFAULT_BLOB_TIMEOUT_MS,
+    options?.signal
+  );
 
   if (!response.ok) {
     let msg = `Lỗi tải tệp HTTP ${response.status}`;
@@ -183,16 +249,16 @@ async function requestBlob(path: string): Promise<{ blob: Blob; fileName: string
 }
 
 export const apiClient = {
-  get: <T>(path: string) => request<T>(path, { method: "GET" }),
-  getBlob: (path: string) => requestBlob(path),
-  post: <T>(path: string, body?: unknown) =>
-    request<T>(path, { method: "POST", body: body !== undefined ? JSON.stringify(body) : undefined }),
-  postFormData: <T>(path: string, formData: FormData) =>
-    request<T>(path, { method: "POST", body: formData }),
-  put: <T>(path: string, body?: unknown) =>
-    request<T>(path, { method: "PUT", body: body !== undefined ? JSON.stringify(body) : undefined }),
-  patch: <T>(path: string, body?: unknown) =>
-    request<T>(path, { method: "PATCH", body: body !== undefined ? JSON.stringify(body) : undefined }),
-  del: <T>(path: string) => request<T>(path, { method: "DELETE" }),
+  get: <T>(path: string, options?: ApiRequestOptions) => request<T>(path, { method: "GET" }, options),
+  getBlob: (path: string, options?: ApiRequestOptions) => requestBlob(path, options),
+  post: <T>(path: string, body?: unknown, options?: ApiRequestOptions) =>
+    request<T>(path, { method: "POST", body: body !== undefined ? JSON.stringify(body) : undefined }, options),
+  postFormData: <T>(path: string, formData: FormData, options?: ApiRequestOptions) =>
+    request<T>(path, { method: "POST", body: formData }, options),
+  put: <T>(path: string, body?: unknown, options?: ApiRequestOptions) =>
+    request<T>(path, { method: "PUT", body: body !== undefined ? JSON.stringify(body) : undefined }, options),
+  patch: <T>(path: string, body?: unknown, options?: ApiRequestOptions) =>
+    request<T>(path, { method: "PATCH", body: body !== undefined ? JSON.stringify(body) : undefined }, options),
+  del: <T>(path: string, options?: ApiRequestOptions) => request<T>(path, { method: "DELETE" }, options),
 };
 

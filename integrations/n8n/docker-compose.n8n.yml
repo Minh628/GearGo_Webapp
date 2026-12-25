@@ -44,11 +44,12 @@ services:
       - EMAIL_FROM=${EMAIL_FROM:-no-reply@geargo.vn}
       # Override giá trị credential "GearGo SMTP" lúc runtime bằng env var
       - CREDENTIALS_OVERWRITE_DATA=${N8N_SMTP_CREDS:-{}}
-      # [INV-04] Cấu hình động Gemini & Chatbot RAG qua .env — cấm hardcode tên model trong workflow JSON
+      # [INV-04] Cấu hình động Gemini & Chatbot Hybrid qua .env — cấm hardcode tên model trong workflow JSON
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - GEMINI_MODEL=${GEMINI_MODEL:-gemini-2.5-flash}
-      - GEMINI_EMBEDDING_MODEL=${GEMINI_EMBEDDING_MODEL:-text-embedding-004}
+      - GEMINI_EMBEDDING_MODEL=${GEMINI_EMBEDDING_MODEL:-gemini-embedding-001}
       - CHATBOT_N8N_API_KEY=${CHATBOT_N8N_API_KEY:-}
+      - GEARGO_BACKEND_URL=${GEARGO_BACKEND_URL:-http://host.docker.internal:5000}
       - PGVECTOR_HOST=pgvector
       - PGVECTOR_PORT=5432
       - PGVECTOR_DB=${PGVECTOR_DB:-geargo_rag}

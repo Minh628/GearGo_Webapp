@@ -134,19 +134,59 @@ test.describe.serial("TASK-05 [P1] — Chatbot Proxy & n8n RAG Security Smoke (S
     expect(() => JSON.parse(ingestRaw)).not.toThrow();
     expect(() => JSON.parse(chatRaw)).not.toThrow();
 
-    // [SEC-03] Workflow ingest chỉ đọc 4 nguồn tin cậy — CẤM truy vấn bảng DANH_GIA
-    expect(ingestRaw).toContain("SAN_PHAM");
+    // [SEC-03 & Hybrid] Workflow ingest chỉ đọc 3 nguồn ít biến động tin cậy — CẤM SAN_PHAM & DANH_GIA
+    expect(ingestRaw).not.toMatch(/FROM\s+"?SAN_PHAM"?/i);
+    expect(ingestRaw).not.toMatch(/FROM\s+"?DANH_GIA"?/i);
     expect(ingestRaw).toContain("DANH_MUC_SAN_PHAM");
     expect(ingestRaw).toContain("CHINH_SACH");
     expect(ingestRaw).toContain("geargo_faq_chinh_sach.md");
-    expect(ingestRaw).not.toMatch(/FROM\s+"?DANH_GIA"?/i);
+    expect(ingestRaw).toContain("outputDimensionality");
+    expect(ingestRaw).toContain("DELETE FROM rag_documents");
+    expect(ingestRaw).toContain("!expectedKey || receivedKey !== expectedKey");
+
+    // [Hybrid] Workflow chat dùng fail-closed key, PGVector chat_history, Live Catalog API và 768d embedding
+    expect(chatRaw).toContain("!expectedKey || receivedKey !== expectedKey");
+    expect(chatRaw).toContain("chat_history");
+    expect(chatRaw).toContain("/api/chatbot/internal/catalog-search");
+    expect(chatRaw).toContain("outputDimensionality");
 
     // [INV-04] Không hardcode tên model Gemini trong cả 2 workflow JSON
     expect(ingestRaw).toContain("$env.GEMINI_EMBEDDING_MODEL");
     expect(chatRaw).toContain("$env.GEMINI_MODEL");
     expect(chatRaw).toContain("$env.GEMINI_EMBEDDING_MODEL");
-    expect(ingestRaw).not.toMatch(/gemini-\d|text-embedding-\d/i);
-    expect(chatRaw).not.toMatch(/gemini-\d|text-embedding-\d/i);
+    expect(ingestRaw).not.toMatch(/gemini-\d|text-embedding-\d|gemini-embedding-\d/i);
+    expect(chatRaw).not.toMatch(/gemini-\d|text-embedding-\d|gemini-embedding-\d/i);
+  });
+
+  test("Hybrid Auth Guard — Internal Catalog API fail-closed 401 & Re-ingest chặn khách/ẩn danh", async ({
+    request,
+  }) => {
+    // 1. Gọi /api/chatbot/internal/catalog-search không có key hoặc key sai -> phải trả 401
+    const noKeyRes = await request.post(`${API_URL}/api/chatbot/internal/catalog-search`, {
+      data: { keyword: "leu", maxPrice: 500000 },
+    });
+    expect(noKeyRes.status(), "Thiếu X-N8N-API-KEY phải bị chặn 401").toBe(401);
+    const noKeyBody = (await noKeyRes.json()) as { maLoi?: string };
+    expect(noKeyBody.maLoi).toBe("CHAT_INTERNAL_UNAUTHORIZED");
+
+    const wrongKeyRes = await request.post(`${API_URL}/api/chatbot/internal/catalog-search`, {
+      headers: { "X-N8N-API-KEY": "invalid-secret-key" },
+      data: { keyword: "leu" },
+    });
+    expect(wrongKeyRes.status(), "Sai X-N8N-API-KEY phải bị chặn 401").toBe(401);
+
+    // 2. Gọi /api/chatbot/reingest ẩn danh -> 401; gọi bằng tài khoản khách -> 403
+    const anonReingest = await request.post(`${API_URL}/api/chatbot/reingest`, {
+      data: { reason: "unauthorized_test" },
+    });
+    expect(anonReingest.status(), "Ẩn danh gọi reingest phải trả 401").toBe(401);
+
+    const customer = await loginApi(request, "customer");
+    const customerReingest = await request.post(`${API_URL}/api/chatbot/reingest`, {
+      headers: authHeaders(customer.token),
+      data: { reason: "customer_forbidden_test" },
+    });
+    expect(customerReingest.status(), "Khách hàng không có quyền ChinhSach.Quan phải trả 403").toBe(403);
   });
 
   test("SEC-08 Rate-Limit (>20 req/phút → 429 VUOT_GIOI_HAN_CHAT + Retry-After) & Concurrent Safety", async ({
@@ -170,27 +210,32 @@ test.describe.serial("TASK-05 [P1] — Chatbot Proxy & n8n RAG Security Smoke (S
       expect([200, 429]).toContain(r.status());
     }
 
-    // 2. Bắn tuần tự vượt ngưỡng 20 req/phút của actor customer -> phải nhận 429 + Retry-After
+    // 2. Bắn vượt ngưỡng 20 req/phút của actor customer với sessionId tách biệt (để test đúng sliding window
+    // 20 req/phút kể cả khi n8n tắt khiến mỗi request fallback tốn ~4s TCP refuse trên Windows)
+    const burst = await Promise.all(
+      Array.from({ length: 22 }, (_, i) =>
+        request.post(`${API_URL}/api/chatbot/messages`, {
+          headers,
+          data: {
+            sessionId: `sess_rate_${i}_${uniqueSuffix().slice(0, 8)}`,
+            message: `Tư vấn thiết bị lần ${i + 1}`,
+          },
+        })
+      )
+    );
+
     let hit429 = false;
     let retryAfterHeader = "";
     let errorCode = "";
 
-    for (let i = 0; i < 25; i++) {
-      const res = await request.post(`${API_URL}/api/chatbot/messages`, {
-        headers,
-        data: {
-          sessionId: `sess_rate_${i}_${uniqueSuffix().slice(0, 8)}`,
-          message: `Tư vấn thiết bị lần ${i + 1}`,
-        },
-      });
-      if (res.status() === 429) {
+    for (const res of burst) {
+      expect([200, 429]).toContain(res.status());
+      if (res.status() === 429 && !hit429) {
         hit429 = true;
         retryAfterHeader = res.headers()["retry-after"] ?? "";
         const body = (await res.json()) as { maLoi?: string };
         errorCode = body.maLoi ?? "";
-        break;
       }
-      expect(res.status()).toBe(200);
     }
 
     expect(hit429, "Vượt 20 req/phút phải trả 429 Too Many Requests").toBe(true);

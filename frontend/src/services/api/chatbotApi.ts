@@ -29,14 +29,19 @@ export interface ChatMessageResponse {
 
 /**
  * Gửi tin nhắn tư vấn tới Backend Proxy Chatbot.
- * Chỉ gửi đúng 2 trường allowlist (sessionId, message) theo thiết kế bảo mật TASK-05.
+ * Chỉ gửi đúng 2 trường allowlist (sessionId, message) và cấu hình timeout 35s
+ * khớp ngân sách 3 tầng: FE 35s > BE 30s > n8n <= 25s.
  */
 export async function sendChatMessage(
   req: ChatMessageRequest
 ): Promise<ChatMessageResponse> {
-  const { data } = await apiClient.post<ChatMessageResponse>("/api/chatbot/messages", {
-    sessionId: req.sessionId,
-    message: req.message,
-  });
+  const { data } = await apiClient.post<ChatMessageResponse>(
+    "/api/chatbot/messages",
+    {
+      sessionId: req.sessionId,
+      message: req.message,
+    },
+    { timeoutMs: 35_000 }
+  );
   return unwrapResult<ChatMessageResponse>(data);
 }

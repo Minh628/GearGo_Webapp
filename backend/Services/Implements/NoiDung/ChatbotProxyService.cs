@@ -117,8 +117,15 @@ public sealed class ChatbotProxyService : IChatbotProxyService
                 return await BuildFallbackResponseAsync(ct);
             }
 
-            // [SEC-08] Gọi HTTP ra n8n hoàn toàn ngoài DB transaction với timeout tường minh (mặc định 20s)
-            var n8nResult = await CallN8nWebhookAsync(sessionId, sanitizedMessage, ct);
+            // Gửi kèm danh mục hiển thị để bước Intent của n8n nhận diện đúng tên danh mục thật
+            var visibleCategories = await _db.DanhMucSanPhams.AsNoTracking()
+                .Where(d => d.TrangThai == "HienThi")
+                .OrderBy(d => d.ThuTuHienThi)
+                .Select(d => d.TenDanhMuc)
+                .ToListAsync(ct);
+
+            // [SEC-08] Gọi HTTP ra n8n hoàn toàn ngoài DB transaction với timeout tường minh (mặc định 30s)
+            var n8nResult = await CallN8nWebhookAsync(sessionId, sanitizedMessage, visibleCategories, ct);
             if (n8nResult == null)
             {
                 return await BuildFallbackResponseAsync(ct);
@@ -149,26 +156,62 @@ public sealed class ChatbotProxyService : IChatbotProxyService
         }
     }
 
+    public async Task<ChatbotReingestResponse> KichHoatReingestAsync(string reason, CancellationToken ct = default)
+    {
+        if (string.IsNullOrWhiteSpace(_options.ReingestWebhookUrl))
+            return new ChatbotReingestResponse { Ok = false, ErrorCode = "CHAT_REINGEST_NOT_CONFIGURED", Message = "Chưa cấu hình webhook đồng bộ tri thức AI (CHATBOT_REINGEST_WEBHOOK_URL)." };
+
+        // Gọi HTTP ra n8n ngoài DB transaction với timeout ngắn (mặc định 5s)
+        var timeoutSeconds = Math.Clamp(_options.ReingestTimeoutSeconds, 1, 30);
+        using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
+        var safeReason = string.IsNullOrWhiteSpace(reason) ? "manual" : reason.Trim();
+
+        try
+        {
+            using var httpRequest = new HttpRequestMessage(HttpMethod.Post, _options.ReingestWebhookUrl);
+            if (!string.IsNullOrWhiteSpace(_options.ApiKey))
+                httpRequest.Headers.Add("X-N8N-API-KEY", _options.ApiKey);
+            httpRequest.Content = new StringContent(JsonSerializer.Serialize(new { reason = safeReason }), Encoding.UTF8, "application/json");
+
+            using var resp = await _httpClient.SendAsync(httpRequest, timeoutCts.Token);
+            if (!resp.IsSuccessStatusCode)
+            {
+                _logger.LogWarning("n8n re-ingest webhook trả HTTP {StatusCode} (reason={Reason})", (int)resp.StatusCode, safeReason);
+                return new ChatbotReingestResponse { Ok = false, ErrorCode = "CHAT_REINGEST_FAILED", Message = $"Đồng bộ tri thức AI thất bại (HTTP {(int)resp.StatusCode})." };
+            }
+
+            var parsed = await resp.Content.ReadFromJsonAsync<ChatbotReingestResponse>(JsonOptions, timeoutCts.Token);
+            return parsed is { Ok: true }
+                ? parsed
+                : new ChatbotReingestResponse { Ok = true, Message = "Đã kích hoạt đồng bộ tri thức AI thành công.", Timestamp = DateTimeOffset.UtcNow };
+        }
+        catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+        {
+            _logger.LogWarning("n8n re-ingest webhook quá thời gian chờ ({Timeout}s)", timeoutSeconds);
+            return new ChatbotReingestResponse { Ok = false, ErrorCode = "CHAT_REINGEST_TIMEOUT", Message = "Yêu cầu đồng bộ tri thức AI quá thời gian chờ." };
+        }
+        catch (Exception ex) when (ex is HttpRequestException or JsonException or InvalidOperationException)
+        {
+            _logger.LogWarning(ex, "Lỗi kết nối webhook đồng bộ tri thức AI");
+            return new ChatbotReingestResponse { Ok = false, ErrorCode = "CHAT_REINGEST_FAILED", Message = "Không thể kết nối dịch vụ đồng bộ tri thức AI." };
+        }
+    }
+
     private async Task<N8nChatResponseDto?> CallN8nWebhookAsync(
-        string sessionId,
-        string cleanMessage,
-        CancellationToken ct)
+        string sessionId, string cleanMessage, IReadOnlyList<string> categories, CancellationToken ct)
     {
         var timeoutSeconds = Math.Clamp(_options.TimeoutSeconds, 1, 60);
         using var timeoutCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
         timeoutCts.CancelAfter(TimeSpan.FromSeconds(timeoutSeconds));
-
         try
         {
             using var httpRequest = new HttpRequestMessage(HttpMethod.Post, _options.ChatWebhookUrl);
             if (!string.IsNullOrWhiteSpace(_options.ApiKey))
                 httpRequest.Headers.Add("X-N8N-API-KEY", _options.ApiKey);
-
-            var payload = new { sessionId, message = cleanMessage };
             httpRequest.Content = new StringContent(
-                JsonSerializer.Serialize(payload),
-                Encoding.UTF8,
-                "application/json");
+                JsonSerializer.Serialize(new { sessionId, message = cleanMessage, categories }),
+                Encoding.UTF8, "application/json");
 
             using var resp = await _httpClient.SendAsync(httpRequest, timeoutCts.Token);
             if (!resp.IsSuccessStatusCode)
@@ -176,7 +219,6 @@ public sealed class ChatbotProxyService : IChatbotProxyService
                 _logger.LogWarning("n8n chatbot webhook trả HTTP {StatusCode} cho session {Session}", (int)resp.StatusCode, sessionId);
                 return null;
             }
-
             return await resp.Content.ReadFromJsonAsync<N8nChatResponseDto>(JsonOptions, timeoutCts.Token);
         }
         catch (OperationCanceledException) when (!ct.IsCancellationRequested)
@@ -192,76 +234,48 @@ public sealed class ChatbotProxyService : IChatbotProxyService
         }
     }
 
-    private async Task<IReadOnlyList<ChatProductCardDto>> ResolveAllowedProductsAsync(
-        List<long>? requestedIds,
-        CancellationToken ct)
+    private async Task<IReadOnlyList<ChatProductCardDto>> ResolveAllowedProductsAsync(List<long>? requestedIds, CancellationToken ct)
     {
-        if (requestedIds == null || requestedIds.Count == 0)
-            return Array.Empty<ChatProductCardDto>();
-
-        var maxCards = Math.Clamp(_options.MaxProductCards, 1, 8);
-        var distinctIds = requestedIds
-            .Where(id => id > 0)
-            .Distinct()
-            .Take(maxCards)
-            .ToList();
-
-        if (distinctIds.Count == 0)
-            return Array.Empty<ChatProductCardDto>();
+        if (requestedIds == null || requestedIds.Count == 0) return Array.Empty<ChatProductCardDto>();
+        var distinctIds = requestedIds.Where(id => id > 0).Distinct().Take(Math.Clamp(_options.MaxProductCards, 1, 8)).ToList();
+        if (distinctIds.Count == 0) return Array.Empty<ChatProductCardDto>();
 
         // Chỉ trả sản phẩm đang kinh doanh thực tế từ PostgreSQL (chặn LLM bịa ID hoặc lộ SP tạm ngưng)
         var rows = await _db.SanPhams.AsNoTracking()
             .Where(s => distinctIds.Contains(s.MaSanPham) && s.TrangThaiKinhDoanh == TrangThaiKinhDoanh.DangKinhDoanh)
             .Select(s => new
             {
-                s.MaSanPham,
-                s.TenSanPham,
-                s.GiaThueMoiNgay,
-                s.MucCocMoiThietBi,
-                HinhAnh = s.HinhAnhs
-                    .OrderByDescending(h => h.LaAnhChinh)
-                    .ThenBy(h => h.ThuTu)
-                    .Select(h => h.DuongDan)
-                    .FirstOrDefault()
+                s.MaSanPham, s.TenSanPham, s.GiaThueMoiNgay, s.MucCocMoiThietBi,
+                HinhAnh = s.HinhAnhs.OrderByDescending(h => h.LaAnhChinh).ThenBy(h => h.ThuTu).Select(h => h.DuongDan).FirstOrDefault()
             })
             .ToListAsync(ct);
 
         var map = rows.ToDictionary(r => r.MaSanPham);
-        var cards = new List<ChatProductCardDto>(rows.Count);
-        foreach (var id in distinctIds)
+        return distinctIds.Where(map.ContainsKey).Select(id =>
         {
-            if (!map.TryGetValue(id, out var sp)) continue;
-            cards.Add(new ChatProductCardDto
+            var sp = map[id];
+            return new ChatProductCardDto
             {
-                MaSanPham = sp.MaSanPham,
-                TenSanPham = sp.TenSanPham,
-                GiaThueNgay = sp.GiaThueMoiNgay,
-                TienCoc = sp.MucCocMoiThietBi,
+                MaSanPham = sp.MaSanPham, TenSanPham = sp.TenSanPham,
+                GiaThueNgay = sp.GiaThueMoiNgay, TienCoc = sp.MucCocMoiThietBi,
                 HinhAnh = sp.HinhAnh ?? "/images/categories/combo.jpg",
                 DuongDan = $"/products/{sp.MaSanPham}"
-            });
-        }
-
-        return cards;
+            };
+        }).ToList();
     }
 
     private static IReadOnlyList<string> SanitizeQuickReplies(List<string>? rawReplies)
     {
-        if (rawReplies == null || rawReplies.Count == 0)
-            return DefaultQuickReplies;
-
+        if (rawReplies == null || rawReplies.Count == 0) return DefaultQuickReplies;
         var list = new List<string>(MaxQuickReplies);
         foreach (var item in rawReplies)
         {
             var cleaned = PromptInjectionGuard.SanitizeOutput(item);
             if (string.IsNullOrWhiteSpace(cleaned)) continue;
-            if (cleaned.Length > MaxQuickReplyLength)
-                cleaned = cleaned[..MaxQuickReplyLength].TrimEnd();
-            if (!list.Contains(cleaned, StringComparer.OrdinalIgnoreCase))
-                list.Add(cleaned);
+            if (cleaned.Length > MaxQuickReplyLength) cleaned = cleaned[..MaxQuickReplyLength].TrimEnd();
+            if (!list.Contains(cleaned, StringComparer.OrdinalIgnoreCase)) list.Add(cleaned);
             if (list.Count >= MaxQuickReplies) break;
         }
-
         return list.Count > 0 ? list : DefaultQuickReplies;
     }
 
@@ -270,10 +284,8 @@ public sealed class ChatbotProxyService : IChatbotProxyService
         ct.ThrowIfCancellationRequested();
         return Task.FromResult(new ChatMessageResponse
         {
-            Reply = FallbackReply,
-            QuickReplies = DefaultQuickReplies,
-            Products = Array.Empty<ChatProductCardDto>(),
-            Fallback = true
+            Reply = FallbackReply, QuickReplies = DefaultQuickReplies,
+            Products = Array.Empty<ChatProductCardDto>(), Fallback = true
         });
     }
 }
